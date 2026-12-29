@@ -40,8 +40,8 @@ with sync_playwright() as p:
             if name.startswith('audio/'):
                 return route.abort() if 'missing' in name else route.fulfill(body=buf.getvalue(), content_type='audio/wav')
             body = open(str(ROOT / name), encoding='utf-8').read()
-            if name == 'firebase-config.js' and configured[0]:
-                body = body.replace('apiKey: ""', 'apiKey: "x"')
+            if name == 'firebase-config.js' and not configured[0]:
+                body = re.sub(r'apiKey: ".*?"', 'apiKey: ""', body)
             return route.fulfill(body=body, content_type='text/javascript' if name.endswith('.js') else 'text/html; charset=utf-8')
         route.abort()
     ctx.route('**/*', serve)
