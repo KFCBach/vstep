@@ -8,53 +8,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Bricolage+Grotesque:wght@700&display=swap">
 <style>
-/* layout: one column; a 0-10 score ruler leads, then the three stages side by side */
-:root{--bg:#f4f7f8;--card:#fff;--ink:#15262d;--muted:#52666e;--line:#d5e0e3;--accent:#0b6e75;--s1:#cfe8e6;--s2:#8fcac7;--s3:#0b6e75;--on3:#fff;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Be Vietnam Pro",system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1e;--card:#16252b;--ink:#e6eff1;--muted:#9db1b8;--line:#2b4047;--accent:#6fd0d0;--s1:#1f3d40;--s2:#2d6165;--s3:#6fd0d0;--on3:#0f1a1e;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1a1e;--card:#16252b;--ink:#e6eff1;--muted:#9db1b8;--line:#2b4047;--accent:#6fd0d0;--s1:#1f3d40;--s2:#2d6165;--s3:#6fd0d0;--on3:#0f1a1e;color-scheme:dark}
+/* layout: a dark banner with the score scale as rising steps, then one column. Pale teal, teal and amber always mean B1, B2 and C1 */
+:root{--bg:#f4f7f8;--card:#fff;--ink:#15262d;--muted:#52666e;--line:#d5e0e3;--accent:#0b6e75;--s1:#cfe8e6;--s2:#7cc2be;--s3:#f2b53c;--on1:#15262d;--on2:#0c2b2f;--on3:#2b1d00;--bad:#b23a0b;--tint:#eaf3f3;--w:1100px;--shadow:0 1px 2px #0a3b4114,0 6px 20px #0a3b410d;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Be Vietnam Pro",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1e;--card:#16252b;--ink:#e6eff1;--muted:#9db1b8;--line:#2b4047;--accent:#6fd0d0;--s1:#1f3d40;--s2:#6db5b2;--s3:#f2b53c;--on1:#e6eff1;--bad:#ff9a6b;--tint:#1b2f35;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1e;--card:#16252b;--ink:#e6eff1;--muted:#9db1b8;--line:#2b4047;--accent:#6fd0d0;--s1:#1f3d40;--s2:#6db5b2;--s3:#f2b53c;--on1:#e6eff1;--bad:#ff9a6b;--tint:#1b2f35;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
-main,header,footer,nav div{max-width:960px;margin:0 auto;padding-inline:20px}
+main,footer,nav div{max-width:var(--w);margin:0 auto;padding-inline:20px}
 h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
 h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 8px}
-h2{font-size:1.6rem;margin:56px 0 12px}
+h2{font-size:clamp(1.6rem,4vw,2rem);margin:72px 0 12px}
 h3{margin:0;font-size:1.25rem}
 a{color:var(--accent)}
 a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 p{max-width:65ch}
-section{scroll-margin-top:60px}
+small{color:var(--muted)}
+section{scroll-margin-top:calc(var(--navh,60px) + 20px)}
+footer{margin-top:64px;padding-block:20px 32px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-nav{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
-nav div{display:flex;flex-wrap:wrap;gap:4px 20px;padding-block:10px;font-size:.9rem}
-header{padding-top:40px}
-.ruler{display:grid;grid-template-columns:40fr 20fr 25fr 15fr;margin-top:28px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
-.ruler div{padding:14px 8px;min-width:0;background:var(--card)}
-.ruler b{display:block;font:700 1.3rem var(--display)}
-.ruler span{font-size:.8rem;font-variant-numeric:tabular-nums}
-.ruler .b1{background:var(--s1)}.ruler .b2{background:var(--s2)}.ruler .c1{background:var(--s3);color:var(--on3)}
+nav{position:sticky;top:env(safe-area-inset-top,0);background:var(--card);border-bottom:1px solid var(--line);z-index:1}
+nav div{display:flex;flex-wrap:wrap;gap:4px;padding-block:8px;font-size:.95rem}
+nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:var(--ink);text-decoration:none}
+nav a:not(.btn):hover{background:var(--tint)}
+#tabs a:first-child{margin-left:-14px}
+#nav-pathway{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-block:0 4px;font-size:.875rem}
+#nav-pathway a{color:var(--muted);flex:none}#nav-pathway a:first-child{margin-left:-14px}
+#account{display:inline-flex;align-items:center;gap:10px;margin-left:auto;color:var(--muted)}
+header{background:#083c42;color:#fff;padding:clamp(40px,8vw,80px) max(20px,(100% - var(--w))/2 + 20px) 0}
+header h1{font-size:clamp(2.3rem,7vw,4.2rem);max-width:14ch;letter-spacing:-.02em}
+header p{font-size:1.1rem;color:#cfe3e4}
+header .row{margin:24px 0 0}
+header .btn{background:#f2b53c;border-color:#f2b53c;color:#2b1d00}
+header .btn.ghost{background:transparent;border-color:#7ea9ac;color:#fff}
+header a:focus-visible{outline-color:#fff}
+/* column widths are the real share of the 0-10 scale; each level is a step up */
+.ruler{display:grid;grid-template-columns:40fr 20fr 25fr 15fr;align-items:end;gap:3px;margin-top:clamp(28px,5vw,48px);overflow:hidden}
+.ruler div{padding:14px clamp(8px,2vw,18px);min-width:0;height:var(--h);border-radius:8px 8px 0 0;animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+.ruler b{display:block;font:700 clamp(1.4rem,4vw,2.2rem)/1.1 var(--display)}
+.ruler span{display:block;font-size:.85rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.ruler .b0{--h:76px;background:#14525a}.ruler .b1{--h:112px;background:#cfe8e6;color:#15262d;animation-delay:.08s}.ruler .b2{--h:156px;background:#7cc2be;color:#0c2b2f;animation-delay:.16s}.ruler .c1{--h:208px;background:#f2b53c;color:#2b1d00;animation-delay:.24s}
+@keyframes rise{from{transform:translateY(100%)}}
 </style>
 <nav aria-label="Main"><div id="tabs"><a href="#pathway" data-v="pathway">Pathway</a><a href="#tests" data-v="tests">Tests</a><a href="#progress" data-v="progress">My progress</a><a href="#teacher" data-v="teacher" id="teacher-tab" class="btn" hidden>Teacher view</a><span id="account"></span></div><div id="nav-run" class="bar" hidden></div><div id="nav-pathway"><a href="#exam">The exam</a><a href="#start">Where to start</a><a href="#stages">Stages</a><a href="#week">Weekly routine</a><a href="#ready">Readiness</a></div></nav>
 <div id="view-pathway">
 <header>
 <h1>VSTEP learning pathway: B1 to C1</h1>
 <p>One VSTEP.3-5 test covers three levels. Your score out of 10 sets which one you get.</p>
+<p class="row"><a class="btn" href="#test">Take the reading test</a><a class="btn ghost" href="#stages">See the three stages</a></p>
 <div class="ruler" role="img" aria-label="Score scale: below 4.0 no level, B1 from 4.0, B2 from 6.0, C1 from 8.5">
-<div><b>—</b><span>below 4.0</span></div>
+<div class="b0"><b>0</b><span>no level below 4.0</span></div>
 <div class="b1"><b>B1</b><span>from 4.0</span></div>
 <div class="b2"><b>B2</b><span>from 6.0</span></div>
 <div class="c1"><b>C1</b><span>from 8.5</span></div>
 </div>
-<p><small><a href="https://en.wikipedia.org/wiki/Vietnamese_Standardized_Test_of_English_Proficiency">Source for score bands</a></small></p>
 </header>
 <main>
+<p><small><a href="https://en.wikipedia.org/wiki/Vietnamese_Standardized_Test_of_English_Proficiency">Source for score bands</a></small></p>
 <style>
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:480px;background:var(--card)}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.scroll:not(:has(tr)){display:none}
+table{border-collapse:collapse;width:100%;min-width:480px}
+@media (max-width:600px){main table{min-width:0;font-size:.92rem}}
+th,td{text-align:left;padding:13px clamp(10px,2vw,18px);border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--tint);font-size:.875rem;font-weight:600;color:var(--muted)}
+main td:first-child{font-weight:600}
+.hours::after{content:"";display:block;height:6px;width:calc(var(--n)*28px);max-width:100%;margin-top:4px;border-radius:3px;background:var(--accent)}
 td{font-variant-numeric:tabular-nums}
 </style>
 <section id="exam">
@@ -81,11 +103,12 @@ td{font-variant-numeric:tabular-nums}
 <p>If you score well below 3.0, build A2 basics first. This is a rule of thumb, not an official threshold.</p>
 </section>
 <style>
-.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.stages article{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--s1);border-radius:8px;padding:18px}
-.stages article:nth-child(2){border-top-color:var(--s2)}.stages article:nth-child(3){border-top-color:var(--s3)}
-dt{font-weight:600;margin-top:12px}dd{margin:0;color:var(--muted)}
-.gate{margin:16px 0 0;font-weight:600;color:var(--accent)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:24px}
+.stages article{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.stages h3{padding:18px 20px;background:var(--s1);color:var(--on1);font-size:1.4rem}
+.stages article:nth-child(2) h3{background:var(--s2);color:var(--on2)}.stages article:nth-child(3) h3{background:var(--s3);color:var(--on3)}
+dl{margin:0;padding:4px 20px 18px}dt{font-weight:600;margin-top:14px}dd{margin:0;color:var(--muted)}
+.gate{margin:auto 0 0;padding:14px 20px;font-weight:600;color:var(--accent);background:var(--tint)}
 </style>
 <section id="stages">
 <h2>Three stages</h2>
@@ -119,15 +142,18 @@ dt{font-weight:600;margin-top:12px}dd{margin:0;color:var(--muted)}
 <p>Split time evenly at first. After each practice test, move an hour towards your weakest skill.</p>
 <div class="scroll"><table>
 <tr><th>Activity</th><th>Hours</th><th>What to do</th></tr>
-<tr><td>Listening</td><td>1.5</td><td>One timed part, then replay and check the transcript</td></tr>
-<tr><td>Reading</td><td>1.5</td><td>Two timed passages at 15 minutes each; log missed words</td></tr>
-<tr><td>Writing</td><td>2</td><td>One email or essay; get feedback and rewrite it</td></tr>
-<tr><td>Speaking</td><td>1.5</td><td>Record all 3 parts; listen back and repeat one</td></tr>
-<tr><td>Vocabulary and grammar</td><td>1.5</td><td>Spaced review, 15 minutes most days</td></tr>
+<tr><td>Listening</td><td class="hours" style="--n:1.5">1.5</td><td>One timed part, then replay and check the transcript</td></tr>
+<tr><td>Reading</td><td class="hours" style="--n:1.5">1.5</td><td>Two timed passages at 15 minutes each; log missed words</td></tr>
+<tr><td>Writing</td><td class="hours" style="--n:2">2</td><td>One email or essay; get feedback and rewrite it</td></tr>
+<tr><td>Speaking</td><td class="hours" style="--n:1.5">1.5</td><td>Record all 3 parts; listen back and repeat one</td></tr>
+<tr><td>Vocabulary and grammar</td><td class="hours" style="--n:1.5">1.5</td><td>Spaced review, 15 minutes most days</td></tr>
 </table></div>
 </section>
 <style>
-#checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+#checks{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+#checks label:last-child{border-bottom:0}#checks label:hover{background:var(--tint)}
+#ready progress{display:block;width:100%;height:10px;margin-top:20px;accent-color:var(--accent)}#count{font-weight:600;margin:8px 0}
+#checks label{display:flex;gap:12px;align-items:flex-start;padding:13px 18px;border-bottom:1px solid var(--line);cursor:pointer}
 #checks input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--accent)}
 #checks input:checked+span{color:var(--muted);text-decoration:line-through}
 </style>
@@ -143,6 +169,7 @@ dt{font-weight:600;margin-top:12px}dd{margin:0;color:var(--muted)}
 <label><input type="checkbox" id="c6"><span>Speaking practised under the 12-minute limit</span></label>
 <label><input type="checkbox" id="c7"><span>Test centre, date, fee and ID requirements confirmed</span></label>
 </div>
+<progress id="done" value="0" aria-labelledby="count"></progress>
 <p id="count" role="status"></p>
 </section>
 </main>
@@ -150,34 +177,40 @@ dt{font-weight:600;margin-top:12px}dd{margin:0;color:var(--muted)}
 </div>
 <style>
 [hidden]{display:none!important}
-.wrap{max-width:1140px;margin:0 auto;padding:24px 20px 56px}
-#tabs a[aria-current]{font-weight:600;text-decoration-thickness:3px}
-#tabs{align-items:center}#teacher-tab{margin-left:auto;display:inline-flex;align-items:center}#teacher-tab[aria-current]{box-shadow:0 0 0 2px var(--ink)}
+.wrap{max-width:var(--w);margin:0 auto;padding:40px 20px 72px}.wrap h2{margin-top:48px}
+#tabs a[aria-current]:not(.btn){font-weight:600;color:var(--accent);background:var(--tint)}
+#tabs{align-items:center}#teacher-tab{margin-left:auto;display:inline-flex;align-items:center}#teacher-tab:not([hidden])+#account{margin-left:8px}#teacher-tab[aria-current]{box-shadow:0 0 0 2px var(--ink)}
 nav .bar{display:flex;flex-wrap:nowrap;gap:12px;align-items:center;overflow-x:auto;white-space:nowrap}.bar button{flex:none}
 .passage{display:grid;gap:24px;align-items:start;margin-top:32px;scroll-margin-top:var(--navh,60px)}
-.passage h2{margin-top:0}
-.passage article,fieldset,#result,.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.passage h2{margin-top:0;font-size:1.5rem}
+.passage article,fieldset,#result,.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow)}
 @media (min-width:900px){.passage{grid-template-columns:1fr 1fr}.passage article{position:sticky;top:calc(var(--navh,60px) + 8px);max-height:calc(100vh - var(--navh,60px) - 24px);overflow:auto}}
 fieldset{margin:0 0 16px}legend{float:left;width:100%;margin-bottom:6px}legend+*{clear:both}
-fieldset label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+fieldset label{display:flex;gap:10px;align-items:center;min-height:44px;margin-inline:-10px;padding:6px 10px;border-radius:8px;cursor:pointer}
+fieldset:enabled label:hover,fieldset label:has(:checked){background:var(--tint)}fieldset label:has(:checked){font-weight:600}
 fieldset input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
-.mark{margin:6px 0 0;font-weight:600}.mark:empty{display:none}
-fieldset.right{border-left:6px solid var(--accent)}fieldset.wrong{border-left:6px solid #c2410c}
-button,.btn{display:inline-block;font:600 1rem var(--body);min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer;text-decoration:none}
-button.ghost{background:transparent;color:var(--accent)}button:disabled{opacity:.6;cursor:wait}
+.mark{margin:6px 0 0;font-weight:600;color:var(--accent)}.wrong .mark{color:var(--bad)}.mark:empty{display:none}
+fieldset.right{border-left:6px solid var(--accent)}fieldset.wrong{border-left:6px solid var(--bad)}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;font:600 1rem var(--body);min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer;text-decoration:none;transition:filter .15s,background .15s}
+button:hover,.btn:hover{filter:brightness(1.1)}
+button.ghost{background:transparent;color:var(--accent)}button.ghost:hover{background:var(--tint);filter:none}td button.ghost{border-color:transparent;margin-block:-8px}.wrap td{vertical-align:middle}#history td:first-child{white-space:nowrap}button:disabled{opacity:.6;cursor:wait}
 button:focus-visible,select:focus-visible,textarea:focus-visible,article:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 input:not([type=radio]):not([type=checkbox]),select,textarea{font:1rem var(--body);min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
 textarea{width:100%;min-height:320px;font-family:ui-monospace,monospace;font-size:.9rem}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card h3{margin-bottom:8px}
-.big{font:700 2.4rem var(--display);margin:0}.big small{font-size:1rem}
+#list{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.card h3{margin-bottom:8px}.card p{color:var(--muted)}.card p:last-child{margin-bottom:0}
+#who-row label{max-width:320px}
+#log{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow)}#log h2{margin-top:0}
+#log-score{width:130px}
+.big{font:700 3rem/1.1 var(--display);margin:0 0 12px}.card .big{color:var(--ink)}.big small{font-size:1.1rem;color:var(--accent)}
 .scale{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
 .scale i{display:block;height:100%;background:var(--accent)}
 .scale::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,var(--ink) 40% 40.6%,transparent 40.6% 60%,var(--ink) 60% 60.6%,transparent 60.6% 85%,var(--ink) 85% 85.6%,transparent 85.6%)}
 #clock{font-variant-numeric:tabular-nums;font-weight:600}
-#result{border-top:8px solid var(--accent);scroll-margin-top:60px}#result h2{margin:0 0 8px}
+#result{margin-top:24px;border-top:8px solid var(--s3);scroll-margin-top:calc(var(--navh,60px) + 16px)}#result h2{margin:0 0 8px}
 pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
 .passage audio{width:100%}
 </style>
@@ -283,7 +316,7 @@ window.claude=(()=>{
 const boxes=[...document.querySelectorAll('#checks input')];
 let saved=[];
 try{const s=JSON.parse(localStorage.getItem('vstep-checks'));if(Array.isArray(s))saved=s}catch(e){}
-const show=()=>document.getElementById('count').textContent=boxes.filter(b=>b.checked).length+' of '+boxes.length+' done';
+const show=()=>{const n=boxes.filter(b=>b.checked).length,bar=document.getElementById('done');bar.max=boxes.length;bar.value=n;document.getElementById('count').textContent=n+' of '+boxes.length+' done'};
 boxes.forEach(b=>{b.checked=saved.includes(b.id);b.onchange=()=>{show();try{localStorage.setItem('vstep-checks',JSON.stringify(boxes.filter(x=>x.checked).map(x=>x.id)))}catch(e){}}});
 show();
 </script>
