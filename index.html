@@ -37,7 +37,7 @@ nav a:not(.btn):hover{background:var(--tint)}
 #tabs a:first-child{margin-left:-14px}
 #nav-pathway{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-block:0 4px;font-size:.875rem}
 #nav-pathway a{color:var(--muted);flex:none}#nav-pathway a:first-child{margin-left:-14px}
-#account{display:inline-flex;align-items:center;gap:10px;margin-left:auto;color:var(--muted)}
+#tools,#account{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}#tools{margin-left:auto}
 header{background:#083c42;color:#fff;padding:clamp(40px,8vw,80px) max(20px,(100% - var(--w))/2 + 20px) 0}
 header h1{font-size:clamp(2.3rem,7vw,4.2rem);max-width:14ch;letter-spacing:-.02em}
 header p{font-size:1.1rem;color:#cfe3e4}
@@ -53,7 +53,7 @@ header a:focus-visible{outline-color:#fff}
 .ruler .b0{--h:76px;background:#14525a}.ruler .b1{--h:112px;background:#cfe8e6;color:#15262d;animation-delay:.08s}.ruler .b2{--h:156px;background:#7cc2be;color:#0c2b2f;animation-delay:.16s}.ruler .c1{--h:208px;background:#f2b53c;color:#2b1d00;animation-delay:.24s}
 @keyframes rise{from{transform:translateY(100%)}}
 </style>
-<nav aria-label="Main"><div id="tabs"><a href="#pathway" data-v="pathway">Pathway</a><a href="#tests" data-v="tests">Tests</a><a href="#class" data-v="class">Classroom</a><a href="#vocab" data-v="vocab">Vocabulary</a><a href="#writing" data-v="writing">Writing</a><a href="#progress" data-v="progress">My progress</a><a href="#words" data-v="words" id="words-tab" hidden>Manage words</a><a href="#teacher" data-v="teacher" id="teacher-tab" class="btn" hidden>Teacher view</a><span id="account"></span></div><div id="nav-run" class="bar" hidden></div><div id="nav-pathway"><a href="#exam">The exam</a><a href="#start">Where to start</a><a href="#stages">Stages</a><a href="#week">Weekly routine</a><a href="#ready">Readiness</a></div></nav>
+<nav aria-label="Main"><div id="tabs"><a href="#pathway" data-v="pathway">Pathway</a><a href="#tests" data-v="tests">Tests</a><a href="#class" data-v="class">Classroom</a><a href="#vocab" data-v="vocab">Vocabulary</a><a href="#writing" data-v="writing">Writing</a><a href="#progress" data-v="progress">My progress</a><a href="#words" data-v="words" id="words-tab" hidden>Manage words</a><a href="#teacher" data-v="teacher" id="teacher-tab" class="btn" hidden>Teacher view</a><span id="tools"><span id="account"></span><button type="button" class="ghost" id="lang" translate="no"></button></span></div><div id="nav-run" class="bar" hidden></div><div id="nav-pathway"><a href="#exam">The exam</a><a href="#start">Where to start</a><a href="#stages">Stages</a><a href="#week">Weekly routine</a><a href="#ready">Readiness</a></div></nav>
 <div id="view-pathway">
 <header>
 <h1>VSTEP learning pathway: B1 to C1</h1>
@@ -179,7 +179,7 @@ dl{margin:0;padding:4px 20px 18px}dt{font-weight:600;margin-top:14px}dd{margin:0
 [hidden]{display:none!important}
 .wrap{max-width:var(--w);margin:0 auto;padding:40px 20px 72px}.wrap h2{margin-top:48px}
 #tabs a[aria-current]:not(.btn){font-weight:600;color:var(--accent);background:var(--tint)}
-#tabs{align-items:center}#teacher-tab{margin-left:auto;display:inline-flex;align-items:center}#teacher-tab:not([hidden])+#account{margin-left:8px}#teacher-tab[aria-current]{box-shadow:0 0 0 2px var(--ink)}
+#tabs{align-items:center}#teacher-tab[aria-current]{box-shadow:0 0 0 2px var(--ink)}
 nav .bar{display:flex;flex-wrap:nowrap;gap:12px;align-items:center;overflow-x:auto;white-space:nowrap}.bar button{flex:none}
 .passage{display:grid;gap:24px;align-items:start;margin-top:32px;scroll-margin-top:var(--navh,60px)}
 .passage h2{margin-top:0;font-size:1.5rem}
@@ -217,7 +217,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 .levels a,.levels span{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 20px;color:var(--muted)}
 .levels a{color:var(--ink);text-decoration:none}.levels a:hover{background:var(--tint)}.levels b{flex:none;font-weight:600}.levels a b{color:var(--accent)}
 #view-vocab .row,#view-class .row{align-items:center;gap:16px}
-@media (max-width:600px){#tabs a:not(.btn){padding:0 6px;font-size:.875rem}#tabs a:first-child{margin-left:-6px}}
+@media (max-width:600px){#tabs a:not(.btn){padding:0 6px;font-size:.875rem}#tabs a:first-child{margin-left:-6px}#tabs button,#tabs .btn{padding:0 10px;font-size:.875rem}}
 #w-form .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}#w-form .wide{grid-column:1/-1}
 #w-err{color:var(--bad);font-weight:600}[aria-invalid=true]{border-color:var(--bad)!important}
 #w-lform{margin-top:20px}.actions{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}#view-words td button.ghost{margin-block:0;padding-inline:12px}
@@ -351,6 +351,7 @@ Audio: audio/part-1.mp3
 <script src="firebase-config.js"></script>
 <script src="vocab.js"></script>
 <script src="lessons.js"></script>
+<script src="vi.js"></script>
 <script>
 // GitHub Pages has no Claude runtime: this offers the page the same db and user calls, backed by Firebase
 window.claude=(()=>{
@@ -415,6 +416,10 @@ const $=id=>document.getElementById(id);
 // every piece of test or score text goes in as a text node, never as markup
 const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(props))k in n?n[k]=v:n.setAttribute(k,v);n.append(...kids.flat().filter(x=>x!=null&&x!==false));return n};
 const rich=s=>String(s).split(/\*\*(.+?)\*\*/).map((p,i)=>i%2?el('b',{},p):p);
+// exam texts, questions and answers stay in English when the page is in Vietnamese
+const EN={lang:'en',translate:false};
+// a lesson text with a Vietnamese version, found by its English wording
+const both=(tag,s)=>el(tag,{'data-en':s},rich(s));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const BUILTIN=JSON.parse($('builtin').textContent);
 const SKILLS=['Listening','Reading','Writing','Speaking'];
@@ -471,9 +476,9 @@ function openTest(t){
   if(st.test)t=cur={...t,...st.test}; // a submitted result keeps the questions and key it was marked with
   let n=0;
   const passages=t.passages.map((p,i)=>el('section',{className:'passage',id:'p'+(i+1)},
-    el('article',{tabIndex:0},el('h2',{},rich(p.title)),p.audio&&[el('audio',{controls:true,preload:'metadata',src:p.audio,'aria-label':'Recording for '+p.title,onerror(){this.nextSibling.textContent='This recording could not be loaded. Check your connection, or tell your teacher.'}}),el('p',{role:'alert'})],p.text.split(/\n\s*\n/).filter(Boolean).map(x=>el('p',{},rich(x)))),
-    el('div',{},p.qs.map(q=>{const num=++n;return el('fieldset',{id:'f'+num},el('legend',{},el('b',{},num+'. '),rich(q.q)),
-      q.o.map((o,j)=>{const L='ABCD'[j];return el('label',{},el('input',{type:'radio',id:'q'+num+L,name:'q'+num,value:L,checked:st.a[num]===L}),el('span',{},L+'. ',rich(o)))}),el('p',{className:'mark'}))}))));
+    el('article',{tabIndex:0},el('h2',EN,rich(p.title)),p.audio&&[el('audio',{controls:true,preload:'metadata',src:p.audio,'aria-label':'Recording for '+p.title,onerror(){this.nextSibling.textContent='This recording could not be loaded. Check your connection, or tell your teacher.'}}),el('p',{role:'alert'})],p.text.split(/\n\s*\n/).filter(Boolean).map(x=>el('p',EN,rich(x)))),
+    el('div',{},p.qs.map(q=>{const num=++n;return el('fieldset',{id:'f'+num},el('legend',EN,el('b',{},num+'. '),rich(q.q)),
+      q.o.map((o,j)=>{const L='ABCD'[j];return el('label',{},el('input',{type:'radio',id:'q'+num+L,name:'q'+num,value:L,checked:st.a[num]===L}),el('span',EN,L+'. ',rich(o)))}),el('p',{className:'mark'}))}))));
   const form=el('form',{id:'quiz',autocomplete:'off'},passages,
     el('p',{},el('button',{type:'submit',id:'submit',textContent:'Submit and see score'}),' ',el('button',{type:'button',id:'again',textContent:'Try again',onclick(){store.del(stateKey(cur.id));openTest([BUILTIN,...tests].find(x=>x.id===cur.id)||cur);scrollTo(0,0)}})),
     el('p',{id:'warn',role:'alert'}));
@@ -622,13 +627,13 @@ function renderVocab(){
 function vocabLearn(i){
   const l=LEVELS[i],go=()=>el('p',{className:'row'},el('a',{className:'btn',href:'#vocab-'+l.id+'-test'},'Take the test'),el('a',{href:'#vocab'},'All levels'));
   $('view-vocab').replaceChildren(el('h1',{},l.name+': '+l.title),el('p',{},'Study these '+l.words.length+' words, then take the test.'),go(),
-    el('div',{className:'grid'},l.words.map(x=>el('article',{className:'card'},el('h3',{},x.w),el('small',{},x.pos),el('p',{style:'color:var(--ink)'},el('b',{lang:'vi'},x.vi),el('br'),x.def),el('p',{},x.ex)))),go());
+    el('div',{className:'grid'},l.words.map(x=>el('article',{className:'card'},el('h3',EN,x.w),el('small',{},x.pos),el('p',{style:'color:var(--ink)'},el('b',{lang:'vi'},x.vi),el('br'),el('span',EN,x.def)),el('p',EN,x.ex)))),go());
 }
 function vocabTest(i){
   const l=LEVELS[i],back=reviewWords(i),qs=shuffle([...l.words,...back]).map(vocabQuestion),need=Math.ceil(qs.length*PASS),next=LEVELS[i+1];
-  const sets=qs.map(({x,key,o},n)=>el('fieldset',{},el('legend',{},el('b',{},n+1+'. '),key==='w'?'Which word means “'+x.def+'”?':['What does ',el('b',{},x.w),' mean?']),
-    el('p',{},key==='w'?x.ex.replace(inText(x.w),'$1______'):x.ex),back.includes(x)&&el('p',{},el('small',{},'From an earlier level')),
-    o.map(t=>el('label',{},el('input',{type:'radio',name:'v'+n,value:t}),el('span',{},t))),el('p',{className:'mark'})));
+  const sets=qs.map(({x,key,o},n)=>el('fieldset',{},el('legend',{},el('b',{},n+1+'. '),key==='w'?'Which word means “'+x.def+'”?':['What does ',el('b',EN,x.w),' mean?']),
+    el('p',EN,key==='w'?x.ex.replace(inText(x.w),'$1______'):x.ex),back.includes(x)&&el('p',{},el('small',{},'From an earlier level')),
+    o.map(t=>el('label',{},el('input',{type:'radio',name:'v'+n,value:t}),el('span',EN,t))),el('p',{className:'mark'})));
   const words={};
   $('view-vocab').replaceChildren(el('h1',{},l.name+' test'),el('p',{},el('b',{},qs.length+' questions. You need '+need+' correct to pass.'),back.length?' '+back.length+' of them are words from earlier levels.':''),
     ...quiz(sets,sets,qs.map(({x,key})=>x[key]),(n,ok)=>{const{x}=qs[n];words[x.w]=[ok?(vocab().words[x.w]?.[0]||0)+1:0,Date.now()];return[x.w+': ',el('span',{lang:'vi'},x.vi)]},(right,pass)=>({
@@ -670,7 +675,7 @@ function quiz(sets,body,answers,explain,done){
 /* ---------- classroom ---------- */
 // passed lessons are kept with the passed vocabulary levels, under the lesson's id
 const LESSONS=window.LESSONS||[];
-const paras=s=>s.split('\n\n').map(x=>el('p',{},rich(x)));
+const paras=(s,make=x=>el('p',EN,rich(x)))=>s.split('\n\n').map(make);
 // [A] to [D] are places in the text, so they stay in order
 const answersOf=q=>{const o=q.slice(1).map(x=>{const[t,why]=x.split(' | ');return{t,why}});return o[0].t[0]==='['?o.sort((x,y)=>x.t<y.t?-1:1):shuffle(o)};
 function renderClass(){
@@ -694,19 +699,19 @@ function renderClass(){
 function lesson(i){
   const l=LESSONS[i],next=LESSONS[i+1],ex=l.example,sets=[],answers=[],whys=[];
   const body=l.practice.map((p,k)=>el('section',{className:'passage'},el('article',{tabIndex:0,'aria-label':'Text '+(k+1)},paras(p.text)),el('div',{},p.qs.map(q=>{
-    const n=sets.length,o=answersOf(q),set=el('fieldset',{},el('legend',{},el('b',{},n+1+'. '),rich(q[0])),o.map(({t})=>el('label',{},el('input',{type:'radio',name:'v'+n,value:t}),el('span',{},t))),el('p',{className:'mark'}));
+    const n=sets.length,o=answersOf(q),set=el('fieldset',{},el('legend',EN,el('b',{},n+1+'. '),rich(q[0])),o.map(({t})=>el('label',{},el('input',{type:'radio',name:'v'+n,value:t}),el('span',EN,t))),el('p',{className:'mark'}));
     sets.push(set);answers.push(q[1].split(' | ')[0]);whys.push(o.map(x=>x.why));
     return set}))));
   const o=answersOf(ex.q),right=ex.q[1].split(' | ')[0];
   $('view-class').replaceChildren(
     el('p',{},el('a',{href:'#class'},'All lessons'),' · Lesson '+(i+1)+' of '+LESSONS.length+' · '+l.band),
-    el('h1',{},l.title),el('p',{},el('small',{},l.seen)),...paras(l.learn),
-    el('div',{className:'grid'},el('section',{className:'card'},el('h3',{},'What to do'),el('ol',{},l.steps.map(x=>el('li',{},rich(x))))),el('section',{className:'card'},el('h3',{},'Common traps'),el('ul',{},l.traps.map(x=>el('li',{},rich(x)))))),
+    el('h1',{},l.title),el('p',{},el('small',{},l.seen)),...paras(l.learn,x=>both('p',x)),
+    el('div',{className:'grid'},el('section',{className:'card'},el('h3',{},'What to do'),el('ol',{},l.steps.map(x=>both('li',x)))),el('section',{className:'card'},el('h3',{},'Common traps'),el('ul',{},l.traps.map(x=>both('li',x))))),
     el('h2',{},'Worked example'),el('p',{},'Choose your answer first, then open the explanation.'),
-    el('section',{className:'passage'},el('article',{tabIndex:0,'aria-label':'Example text'},paras(ex.text)),el('div',{},el('p',{},el('b',{},rich(ex.q[0]))),el('ul',{className:'options'},o.map(x=>el('li',{},x.t))),
-      el('details',{},el('summary',{},'Show the answer and the thinking'),el('p',{},el('b',{},'Answer: '+right)),el('p',{},rich(ex.think)),el('ul',{className:'options'},o.map(x=>el('li',{},el('b',{},x.t+': '),x.why)))))),
+    el('section',{className:'passage'},el('article',{tabIndex:0,'aria-label':'Example text'},paras(ex.text)),el('div',{},el('p',EN,el('b',{},rich(ex.q[0]))),el('ul',{className:'options'},o.map(x=>el('li',EN,x.t))),
+      el('details',{},el('summary',{},'Show the answer and the thinking'),el('p',{},el('b',{},'Answer: '+right)),both('p',ex.think),el('ul',{className:'options'},o.map(x=>el('li',{},el('b',EN,x.t+': '),x.why)))))),
     el('h2',{},'Practice'),
-    ...quiz(sets,body,answers,n=>{sets[n].querySelectorAll('label span').forEach((s,j)=>s.append(el('small',{className:'why'},whys[n][j])));return[]},(n,pass)=>({
+    ...quiz(sets,body,answers,n=>{sets[n].querySelectorAll('label span').forEach((s,j)=>s.append(el('small',{className:'why',translate:true},whys[n][j])));return[]},(n,pass)=>({
       title:pass?'lesson passed':'not passed yet',
       text:pass?'Read the notes under the questions you missed, then go on.':'You need '+Math.ceil(sets.length*PASS)+' correct answers to pass. Read the notes under each answer, look at the method again, then try once more.',
       links:[pass?(next?el('a',{className:'btn',href:'#class-'+next.id},'Next: '+next.title):''):el('button',{type:'button',textContent:'Try again',onclick(){vShown=null;renderClass();scrollTo(0,0)}}),el('a',{href:'#class'},'All lessons')],
@@ -719,7 +724,7 @@ const WRITING={letter:{name:'Letter or email',min:120},essay:{name:'Essay',min:2
 const readEssays=list=>(Array.isArray(list)?list:[]).filter(e=>e&&Object.hasOwn(WRITING,e.kind)&&['id','task','text'].every(k=>typeof e[k]==='string')&&Number.isFinite(e.at));
 const essayMark=(id,e)=>(marks[id]||[]).find(m=>m.essay===e.id);
 const wordCount=s=>s.trim().split(/\s+/).filter(Boolean).length;
-const essayText=e=>[el('h3',{},'Question'),el('p',{className:'essay'},e.task),el('h3',{},'Answer ('+wordCount(e.text)+' words)'),el('p',{className:'essay',lang:'en'},e.text)];
+const essayText=e=>[el('h3',{},'Question'),el('p',{className:'essay',translate:false},e.task),el('h3',{},'Answer ('+wordCount(e.text)+' words)'),el('p',{className:'essay',...EN},e.text)];
 const H={kind:'h-kind',task:'h-task',text:'h-text'};
 let hShort=false,mShown=null;
 const hCount=()=>$('h-count').textContent=wordCount($('h-text').value)+' words. This task needs at least '+WRITING[$('h-kind').value].min+'.';
@@ -753,7 +758,7 @@ function renderWriting(){
   const open=new Set([...$('h-list').querySelectorAll('details[open]')].map(x=>x.id));
   $('h-list').replaceChildren(...mine.map(e=>{const m=essayMark(uid,e);return el('details',{className:'card',id:'h-'+e.id,open:open.has('h-'+e.id)},
     el('summary',{},WRITING[e.kind].name+' · '+day(e.at)+' · '+(m?m.score.toFixed(1)+' '+level(m.score):'Waiting for a mark')),
-    m?.note&&[el('h3',{},'Teacher’s comment'),el('p',{className:'essay'},m.note)],essayText(e),
+    m?.note&&[el('h3',{},'Teacher’s comment'),el('p',{className:'essay',translate:false},m.note)],essayText(e),
     sure('Delete',()=>update('attempts/'+uid,d=>({...d,essays:(d.essays||[]).filter(x=>x?.id!==e.id)})).catch(()=>$('h-msg').textContent='Could not delete. Try again.')))}));
 }
 function renderMark(){
@@ -814,7 +819,7 @@ function renderWords(){
   $('w-empty').hidden=!lv||!!lv.words.length;
   const b=(text,label,onclick,disabled=false)=>el('button',{type:'button',className:'ghost',textContent:text,'aria-label':label,onclick,disabled});
   $('w-table').replaceChildren(...lv?.words.length?[el('tr',{},['Word','Meaning and example',''].map(h=>el('th',{},h))),...lv.words.map(x=>el('tr',{},
-    el('td',{},x.w,el('br'),el('small',{},x.pos)),el('td',{},el('b',{lang:'vi'},x.vi),el('p',{},x.def),el('small',{},x.ex)),
+    el('td',{},el('span',EN,x.w),el('br'),el('small',{},x.pos)),el('td',{},el('b',{lang:'vi'},x.vi),el('p',EN,x.def),el('small',EN,x.ex)),
     el('td',{},el('div',{className:'actions'},b('Edit','Edit '+x.w,()=>{wEdit=x.w;wFill(x);$('w-form').scrollIntoView({block:'center'});$('w-w').focus({preventScroll:true})}),
       sure('Remove',()=>changeWords('Removed “'+x.w+'”.',ls=>ls.forEach(l=>l.words=l.words.filter(y=>y.w!==x.w))).then(ok=>{if(ok&&wEdit===x.w)wFill()}))))))]:[]);
   const swap=(l,step)=>changeWords('Moved “'+l.title+'”.',ls=>{const i=ls.findIndex(y=>y.id===l.id),j=i+step;if(i>=0&&ls[j]?.band===l.band)[ls[i],ls[j]]=[ls[j],ls[i]]});
@@ -1036,7 +1041,49 @@ function route(){
   if(view==='pathway'&&h&&h!=='pathway')$(h)?.scrollIntoView();else scrollTo(0,0);
 }
 document.querySelector('#tabs [data-v=progress]').onclick=()=>{who=uid;if(view==='progress')renderProgress()};
-$('new-link').onclick=()=>{if($('e-heading').textContent==='Edit test'){fill();store.del('vstep-draft')}};
+$('new-link').onclick=()=>{if(editing){fill();store.del('vstep-draft')}};
+/* ---------- Vietnamese ---------- */
+// The screens are always written in English. In Vietnamese, each piece of text found in vi.js is swapped in place, so changing
+// language never redraws an open test. Anything marked translate="no", or missing from vi.js, stays in English
+const VI=window.VI||{},shown=new WeakMap();
+let vi=store.get('vstep-lang')==='vi';
+const PATTERNS=Object.keys(VI).filter(k=>/\{n?\}/.test(k)).map(k=>[new RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replaceAll('{n}','([\\d.]+)').replaceAll('{}','(.+)')+'$'),VI[k]]);
+function inVietnamese(s){
+  if(Object.hasOwn(VI,s))return VI[s];
+  if(s.includes('·'))return s.split(/(\s*·\s*)/).map(x=>x.includes('·')?x:inVietnamese(x)).join('');
+  const date=s.match(/^(\d+) ([A-Z][a-z]{2})t? (\d{4})$/);
+  if(date)return date[1]+'/'+('JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(date[2])/3+1)+'/'+date[3];
+  for(const[re,to]of PATTERNS){const m=s.match(re);if(m)return to.replace(/\{(\d)\}/g,(_,i)=>inVietnamese(m[i]))}
+  return s;
+}
+// n is a text node or an aria-label; its English is remembered for switching back
+function swap(n){
+  const was=shown.get(n),now=n.nodeValue,en=was?.[1]===now?was[0]:now,s=en.trim(),out=vi&&s?en.replace(s,()=>inVietnamese(s)):en,o=n.parentElement;
+  // an option without a value would save its Vietnamese text as data
+  if(o?.tagName==='OPTION'&&!o.hasAttribute('value'))o.setAttribute('value',s);
+  if(out!==now)n.nodeValue=out;
+  shown.set(n,[en,out]);
+}
+function translate(root){
+  if(root.nodeType===3&&root.parentElement?.translate)swap(root);
+  if(root.nodeType!==1)return;
+  for(const e of[root,...root.querySelectorAll('*')]){
+    if(e.matches('script,style'))continue;
+    const label=e.getAttributeNode('aria-label'),en=e.dataset.en;
+    if(label)swap(label);
+    if(en)e.replaceChildren(...rich(vi&&VI[en]||en));
+    else if(e.translate)e.childNodes.forEach(n=>n.nodeType===3&&swap(n));
+  }
+}
+const watcher=new MutationObserver(list=>{if(vi)list.forEach(r=>r.addedNodes.forEach(translate));watcher.takeRecords()});
+watcher.observe(document.body,{childList:true,subtree:true});
+function setLanguage(){
+  document.documentElement.lang=vi?'vi':'en';
+  $('lang').textContent=vi?'English':'Tiếng Việt';$('lang').lang=vi?'en':'vi';
+  translate(document.body);
+}
+$('lang').onclick=()=>{vi=!vi;store.set('vstep-lang',vi?'vi':'en');setLanguage();refresh()};
+setLanguage();
 fill(store.get('vstep-draft'));hFill(store.get('vstep-essay'));
 addEventListener('hashchange',route);
 route();setInterval(tick,1000);

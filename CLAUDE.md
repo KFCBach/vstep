@@ -7,6 +7,7 @@ Static site for GitHub Pages, with Firebase for sign-in and saved data. No build
 - `firebase-config.js`: Firebase web app config. The values are public by design.
 - `vocab.js`: the starting vocabulary words, by band and level. The layout and editing rules are at the top of the file.
 - `lessons.js`: the Classroom lessons. The layout and editing rules are at the top of the file.
+- `vi.js`: Vietnamese for the page, matched by its English wording. The rules are at the top of the file.
 - `firestore.rules`: database access rules. The teacher's email is a placeholder.
 - `tests/check.py`: browser test using a fake Firebase. Run: `pip install playwright && playwright install chromium && python tests/check.py`
 - `tests/check_rules.py`: runs the real `firestore.rules` in Google's local test database. Needs Java 21. Run it after every rules change; the two commands are at the top of the file.
@@ -35,6 +36,9 @@ The teacher edits words and levels in the Manage words tab. The first change sav
 
 ## Classroom
 22 Reading lessons, open in any order: method, worked example, 6 practice questions, a note on every answer. 80% (5 of 6) passes. Vocabulary tests and lessons share `quiz()`. A passed lesson is saved in `vocab.passed` under its id (`r-...`), next to the vocabulary levels, so sign-in, merging and offline saving work the same way. Lesson ids never change. The `seen` line says where a question type was seen: keep it honest, because no official list of types exists. Write all texts and questions new, and avoid making the right answer the longest one (`tests/check.py` limits this). Listening, Writing and Speaking lessons are planned.
+
+## Vietnamese
+The Tiếng Việt button in the menu switches instructions, labels, messages and lesson explanations; the choice stays in the browser (`vstep-lang`). Write every screen and lesson in English as before, then add the Vietnamese to `vi.js`: `tests/check.py` fails if a lesson text or a sentence on a screen has none. Mark exam texts, questions, answers and learners' writing with `EN` or `translate:false` so they are never translated. Never read text back from the page in code, because it may be Vietnamese.
 
 ## Listening audio
 In the test editor, put `Audio: audio/file.mp3` (a file in this repository's `audio/` folder) or `Audio: https://...` (a direct link to a sound file) under a `## ` title. Saved as `audio` on that passage. The repository is public, so only add recordings we have the right to publish, never real exam recordings.
