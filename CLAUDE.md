@@ -8,6 +8,7 @@ Static site for GitHub Pages, with Firebase for sign-in and saved data. No build
 - `vocab.js`: the starting vocabulary words, by band and level. The layout and editing rules are at the top of the file.
 - `firestore.rules`: database access rules. The teacher's email is a placeholder.
 - `tests/check.py`: browser test using a fake Firebase. Run: `pip install playwright && playwright install chromium && python tests/check.py`
+- `tests/check_rules.py`: runs the real `firestore.rules` in Google's local test database. Needs Java 21. Run it after every rules change; the two commands are at the top of the file.
 
 ## Status
 - Live at https://kfcbach.github.io/vstep/ from branch `main`, folder `/`. A push to `main` redeploys it.
@@ -21,6 +22,7 @@ Edit `firestore.rules`, then publish it in the Firebase console (Firestore > Rul
 ## Data
 - `attempts/{uid}`: `{list: [{id, skill, name, score, right?, total?, at}], name, vocab?}`; one document per learner, last 500 results. `vocab` is `{passed: {levelId: best percent}, words: {word: [times right in a row, last tested]}}`.
 - `marks/{uid}`: `{list: [{id, skill, name, score, at}]}`; the teacher's Writing and Speaking marks for that learner. Only the teacher writes; the learner can read their own.
+- Every save goes through `update`, a Firestore transaction, so it fails with a message when offline. A plain `getDoc` and `setDoc` would let an old copy overwrite newer results. `rev` on each document is a random number that tells the page its own save has arrived.
 - `tests/{id}`: `{title, skill, minutes, passages, src, at}`, each passage `{title, text, audio?, qs}`; only the teacher writes.
 - `teacher/me`: need not exist. Being allowed to read it is how the page recognises the teacher.
 
