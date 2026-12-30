@@ -12,15 +12,16 @@ export const signOut = async () => { delete sessionStorage.who };''',
 'firestore': '''const data = () => JSON.parse(sessionStorage.fs || '{}'), subs = [];
 const deny = p => { const me = sessionStorage.who; if (p.startsWith('teacher') && me !== 't') throw Error('permission-denied') };
 const denyWrite = p => { if (/^(marks|tests)[/]/.test(p) && sessionStorage.who !== 't') throw Error('permission-denied') };
-const snap = p => ({id: p.split('/').pop(), exists: () => p in data(), data: () => data()[p], metadata: {fromCache: false}});
+const snap = p => ({id: p.split('/').pop(), exists: () => p in data(), data: () => data()[p]});
 const write = (p, v) => { const d = data(); if (v) d[p] = v; else delete d[p]; sessionStorage.fs = JSON.stringify(d); subs.forEach(f => f()) };
 export const getFirestore = () => 0;
 export const doc = (_, ...p) => p.join('/');
 export const collection = (_, c) => ({c});
 export const getDoc = async p => { deny(p); return snap(p) };
+export const runTransaction = async (_, fn) => { if (sessionStorage.offline) throw Error('unavailable'); await fn({get: async p => snap(p), set: (p, v) => { denyWrite(p); write(p, v) }}) };
 export const setDoc = async (p, v) => { denyWrite(p); write(p, v) };
 export const deleteDoc = async p => { denyWrite(p); write(p) };
-export const onSnapshot = (r, ok) => { const f = () => ok(r.c ? {docs: Object.keys(data()).filter(p => p.startsWith(r.c + '/')).map(snap)} : snap(r)); subs.push(f); setTimeout(f) };'''}
+export const onSnapshot = (r, ok) => { const f = () => ok(r.c ? {docs: Object.keys(data()).filter(p => p.startsWith(r.c + '/')).map(snap)} : snap(r)); subs.push(f); setTimeout(f); return () => subs.splice(subs.indexOf(f), 1) };'''}
 buf = io.BytesIO()
 with wave.open(buf, 'wb') as w: # 5 seconds of silence
     w.setparams((1, 1, 8000, 40000, 'NONE', ''))
@@ -108,7 +109,6 @@ with sync_playwright() as p:
     assert [m['score'] for m in pg.evaluate("JSON.parse(sessionStorage.fs)")['marks/u2']['list']] == [8.5]
     pg.goto(url + '#new')
     pg.wait_for_selector('#e-title', state='visible')
-    assert not pg.is_visible('#e-gen') and not pg.is_visible('#e-tidy')
     pg.fill('#e-title', 'Mine')
     pg.fill('#e-text', '1. Q?\nA. a\nB. b\nC. c\nD. d\nAnswer: A')
     pg.click('#e-save')
@@ -320,6 +320,68 @@ with sync_playwright() as p:
     assert 'kettle' in asked and 'chore' not in asked, asked
     for f in pg.locator('#v-quiz fieldset').all():
         assert 'kettle on' not in f.locator('p').first.inner_text().lower() or 'What does' in f.locator('legend').inner_text(), 'the answer is in the sentence'
+
+    # offline: a finished test says it was not saved, and signing out asks before losing it
+    pg.evaluate("sessionStorage.offline = 1")
+    pg.goto(url + '#tests')
+    pg.click('article:has-text("Listen") >> text=Take test')
+    if pg.is_visible('#again'):
+        pg.click('#again')
+    pg.check('#q1A')
+    pg.click('#submit')
+    pg.click('#submit')
+    pg.wait_for_selector('text=Your score was not saved.')
+    pg.click('text=Sign out')
+    pg.wait_for_selector('text=Lose unsaved results and sign out')
+    pg.evaluate("delete sessionStorage.offline")
+    pg.click('text=Try saving again')
+    pg.wait_for_selector('text=Saved to your progress.')
+
+    # an edited test: answers given to the old version are dropped, an untouched open one is replaced, a started one is left alone
+    edit = '''([q, at]) => { const d = JSON.parse(sessionStorage.fs), k = Object.keys(d).find(k => d[k].title === 'Mine');
+        Object.assign(d[k], {at}); d[k].passages[0].qs[0].q = q; sessionStorage.fs = JSON.stringify(d) }'''
+    redraw = "import('https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js').then(m => m.setDoc('attempts/u2', JSON.parse(sessionStorage.fs)['attempts/u2']))"
+    pg.goto(url + '#tests')
+    pg.click('article:has-text("Mine") >> text=Take test')
+    pg.check('#q1A')
+    pg.evaluate(edit, ['Second version?', 2])
+    pg.evaluate(redraw)
+    assert 'Q?' in pg.inner_text('#f1 legend') and pg.is_checked('#q1A'), 'a started test changed under the learner'
+    pg.reload()
+    pg.wait_for_selector('text=Your teacher changed this test')
+    assert 'Second version?' in pg.inner_text('#f1 legend') and not pg.is_checked('#q1A')
+    pg.evaluate(edit, ['Third version?', 3])
+    pg.evaluate(redraw)
+    pg.wait_for_selector('#f1 >> text=Third version?')
+
+    # a score typed today is the latest one, and Teacher view says the learner typed it
+    pg.goto(url + '#progress')
+    pg.evaluate('''() => { const d = JSON.parse(sessionStorage.fs);
+        d['attempts/u2'].list = [{id: 'x', skill: 'Listening', score: 5, right: 5, total: 10, at: Date.now() - 1000, name: 'Test'}]; sessionStorage.fs = JSON.stringify(d) }''')
+    pg.reload()
+    pg.select_option('#log-skill', 'Listening')
+    pg.fill('#log-score', '8')
+    pg.click('#log-btn')
+    pg.wait_for_selector('text=Score saved.')
+    assert '8.0 B2' in pg.inner_text('#cards')
+    pg.evaluate("sessionStorage.who = 't'")
+    pg.goto(url + '#teacher')
+    pg.reload()
+    pg.wait_for_selector('#learners td')
+    row = pg.inner_text('#learners')
+    assert 'Lan' in row and '8.0 B2 (self)' in row and '8.5 C1 (self)' not in row, row
+
+    # the teacher edits a test they have just opened, and gets the new version
+    pg.goto(url + '#tests')
+    pg.click('article:has-text("Mine") >> text=Take test')
+    pg.check('#q1A')
+    pg.goto(url + '#tests')
+    pg.click('article:has-text("Mine") >> text=Edit')
+    pg.fill('#e-text', '1. Fourth version?\nA. a\nB. b\nC. c\nD. d\nAnswer: A')
+    pg.click('#e-save')
+    pg.click('article:has-text("Mine") >> text=Take test')
+    pg.wait_for_selector('#f1 >> text=Fourth version?')
+    assert not pg.is_checked('#q1A')
     assert not errors, errors
     b.close()
 print('all checks passed')
