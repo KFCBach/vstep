@@ -170,7 +170,7 @@ with sync_playwright() as p:
     # a submitted result stays as marked when the teacher later changes the key; a new try uses the new key
     pg.goto(url + '#tests')
     pg.click('article:has-text("Mine") >> text=Take test')
-    pg.wait_for_selector('#view-run h1 >> text=Mine') # the test opened before stays on screen for a moment
+    pg.wait_for_selector('#view-run h1 >> text=Mine')
     pg.check('#q1A')
     pg.click('#submit')
     pg.wait_for_selector('text=1 of 1 correct: 10.0')
@@ -393,7 +393,7 @@ with sync_playwright() as p:
     pg.click('#submit')
     pg.wait_for_selector('text=Your score was not saved.')
     pg.click('text=Sign out')
-    pg.wait_for_selector('text=Lose unsaved results and sign out')
+    pg.wait_for_selector('text=Lose unsaved work and sign out')
     pg.evaluate("delete sessionStorage.offline")
     pg.click('text=Try saving again')
     pg.wait_for_selector('text=Saved to your progress.')
@@ -404,7 +404,7 @@ with sync_playwright() as p:
     redraw = "import('https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js').then(m => m.setDoc('attempts/u2', JSON.parse(sessionStorage.fs)['attempts/u2']))"
     pg.goto(url + '#tests')
     pg.click('article:has-text("Mine") >> text=Take test')
-    pg.wait_for_selector('#view-run h1 >> text=Mine') # the test opened before stays on screen for a moment
+    pg.wait_for_selector('#view-run h1 >> text=Mine')
     pg.check('#q1A')
     pg.evaluate(edit, ['Second version?', 2])
     pg.evaluate(redraw)
@@ -436,7 +436,7 @@ with sync_playwright() as p:
     # the teacher edits a test they have just opened, and gets the new version
     pg.goto(url + '#tests')
     pg.click('article:has-text("Mine") >> text=Take test')
-    pg.wait_for_selector('#view-run h1 >> text=Mine') # the test opened before stays on screen for a moment
+    pg.wait_for_selector('#view-run h1 >> text=Mine')
     pg.check('#q1A')
     pg.goto(url + '#tests')
     pg.click('article:has-text("Mine") >> text=Edit')
@@ -445,6 +445,77 @@ with sync_playwright() as p:
     pg.click('article:has-text("Mine") >> text=Take test')
     pg.wait_for_selector('#f1 >> text=Fourth version?')
     assert not pg.is_checked('#q1A')
+
+    # a learner hands in Writing; the teacher reads and marks it; the learner sees the mark and comment
+    fs = lambda: pg.evaluate("JSON.parse(sessionStorage.fs)")
+    def sign_in(who, view):
+        pg.evaluate("w => { if (w) sessionStorage.who = w; else delete sessionStorage.who }", who)
+        pg.goto(url + view)
+        pg.reload()
+    sign_in(None, '#writing')
+    pg.wait_for_selector('text=Sign in to hand in your work')
+    assert pg.is_disabled('#h-send')
+    pg.fill('#h-task', 'Write to <b>Minh</b>.')
+    pg.fill('#h-text', 'Dear Minh,\n\nSee you <i>soon</i>.')
+    sign_in('u2', '#writing')
+    pg.wait_for_function("!document.querySelector('#h-send').disabled")
+    assert pg.input_value('#h-text').startswith('Dear Minh'), 'the draft was lost at sign-in'
+    kept = fs()['attempts/u2']
+    pg.evaluate("sessionStorage.offline = 1")
+    pg.click('#h-send')
+    assert 'has 5 words' in pg.inner_text('#h-msg'), pg.inner_text('#h-msg')
+    pg.click('#h-send')
+    pg.wait_for_selector('text=Not handed in.')
+    pg.click('text=Sign out')
+    pg.wait_for_selector('text=Lose unsaved work and sign out')
+    pg.evaluate("delete sessionStorage.offline")
+    pg.click('#h-send')
+    pg.wait_for_selector('text=Handed in. Your teacher')
+    pg.wait_for_selector('#h-list >> text=Waiting for a mark')
+    assert pg.input_value('#h-text') == '' and pg.evaluate("localStorage['vstep-essay']") is None
+    now = fs()['attempts/u2']
+    assert now['list'] == kept['list'] and now['vocab'] == kept['vocab'] and len(now['essays']) == 1, 'handing in lost other data'
+    # a second learner who has no scores, with one broken entry that must not break Teacher view
+    pg.evaluate("""() => { const d = JSON.parse(sessionStorage.fs);
+        d['attempts/u3'] = {name: 'Nam', list: [], essays: [null, {id: 'bad', kind: 'toString', task: 1}, {id: 'e3', kind: 'essay', task: 'Q', text: 'word '.repeat(260), at: 5}]};
+        sessionStorage.fs = JSON.stringify(d) }""")
+    pg.goto(url + '#mark-u3-e3')
+    pg.wait_for_selector('text=Only the teacher can see this.')
+    sign_in('t', '#teacher')
+    pg.wait_for_selector('#essays td')
+    assert [x.split('\t')[0] for x in pg.locator('#essays tr').all_inner_texts()[1:]] == ['Nam', 'Lan']
+    assert 'Nam' in pg.inner_text('#learners')
+    pg.locator('#essays tr', has_text='Lan').locator('a').click()
+    pg.wait_for_selector('#m-work >> text=Dear Minh')
+    assert 'See you <i>soon</i>.' in pg.inner_text('#m-work') and '(5 words)' in pg.inner_text('#m-work')
+    for bad in '', '11':
+        pg.fill('#m-score', bad)
+        pg.click('#m-save')
+        assert 'Enter a mark from 0 to 10.' in pg.inner_text('#m-msg')
+    old = len(fs()['marks/u2']['list'])
+    pg.fill('#m-score', '6')
+    pg.fill('#m-note', 'Good start.')
+    pg.evaluate(redraw)
+    assert pg.input_value('#m-note') == 'Good start.', 'a redraw wiped the comment'
+    pg.click('#m-save')
+    pg.wait_for_selector('#essays >> text=6.0 B2')
+    # marking again replaces the mark, also when the page is opened directly
+    pg.locator('#essays tr', has_text='Lan').locator('a').click()
+    pg.reload()
+    pg.wait_for_selector('#m-main', state='visible')
+    assert pg.input_value('#m-score') == '6' and pg.input_value('#m-note') == 'Good start.'
+    pg.fill('#m-score', '6.5')
+    pg.click('#m-save')
+    pg.wait_for_selector('#essays >> text=6.5 B2')
+    assert len(fs()['marks/u2']['list']) == old + 1, fs()['marks/u2']
+    sign_in('u2', '#writing')
+    pg.click('#h-list >> text=6.5 B2')
+    pg.wait_for_selector('#h-list >> text=Good start.')
+    pg.click('#h-list >> text=Delete')
+    pg.click('#h-list >> text=Confirm delete')
+    pg.wait_for_selector('#h-empty', state='visible')
+    pg.goto(url + '#progress')
+    pg.wait_for_selector('#history >> text=Teacher’s mark: Letter or email')
     assert not errors, errors
     b.close()
 print('all checks passed')
