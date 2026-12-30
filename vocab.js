@@ -1,6 +1,7 @@
 // One word per line: word | part of speech | Vietnamese | meaning | example.
 // The example must contain the word exactly as written, because the test blanks it out. Use each word once in the whole file.
 // Learners' progress is stored by word and by level position: add levels at the end of a band, and avoid renaming words.
+// This is the starting list. Once the teacher changes anything in Manage words, their saved copy is used instead and edits here have no effect.
 window.VOCAB = {
 B1: [
 {title: 'Daily life', words: `
