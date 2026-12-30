@@ -170,6 +170,7 @@ with sync_playwright() as p:
     # a submitted result stays as marked when the teacher later changes the key; a new try uses the new key
     pg.goto(url + '#tests')
     pg.click('article:has-text("Mine") >> text=Take test')
+    pg.wait_for_selector('#view-run h1 >> text=Mine') # the test opened before stays on screen for a moment
     pg.check('#q1A')
     pg.click('#submit')
     pg.wait_for_selector('text=1 of 1 correct: 10.0')
@@ -206,9 +207,9 @@ with sync_playwright() as p:
     def vocab_test(level, wrong=()):
         """answers the open level's test, missing the given words or the given number of questions; returns the words asked"""
         pg.goto(url + f'#vocab-{level}-test')
-        pg.wait_for_selector('#v-quiz')
+        pg.wait_for_selector('#view-vocab .quiz')
         asked = []
-        for f in pg.locator('#v-quiz fieldset').all():
+        for f in pg.locator('#view-vocab .quiz fieldset').all():
             legend = f.locator('legend').inner_text()
             meaning = re.search('“(.+)”', legend)
             word = defs[meaning[1]] if meaning else re.search('What does (.+) mean', legend)[1]
@@ -218,15 +219,15 @@ with sync_playwright() as p:
             miss = len(asked) < wrong if isinstance(wrong, int) else word in wrong
             f.locator('input').nth(next(i for i, o in enumerate(options) if (o != answer) == miss)).check()
             asked.append(word)
-        pg.click('#v-quiz [type=submit]')
-        pg.wait_for_selector('#v-result')
+        pg.click('#view-vocab .quiz [type=submit]')
+        pg.wait_for_selector('#view-vocab .quiz-result')
         return asked
     assert len(vocab_test('b1-1', 4)) == 15
-    assert 'not passed yet' in pg.inner_text('#v-result')
+    assert 'not passed yet' in pg.inner_text('#view-vocab .quiz-result')
     pg.goto(url + '#vocab')
     assert pg.locator('.levels a').count() == 1, '11 of 15 must not open the next level'
     vocab_test('b1-1', ['chore', 'queue'])
-    assert '13 of 15 correct: you passed' in pg.inner_text('#v-result')
+    assert '13 of 15 correct: you passed' in pg.inner_text('#view-vocab .quiz-result')
     pg.reload()
     asked = vocab_test('b1-2')
     assert len(asked) == 20 and {'chore', 'queue'} <= set(asked), asked
@@ -250,6 +251,66 @@ with sync_playwright() as p:
     pg.goto(url + '#vocab')
     pg.wait_for_selector('.levels')
     assert pg.locator('.levels a').count() == 1, 'progress left behind after sign-out'
+
+    # classroom: complete lessons, feedback on every answer, 5 of 6 passes, and guest progress moves to the account
+    lessons = pg.evaluate("LESSONS")
+    assert len({l['id'] for l in lessons}) == len(lessons) == 22
+    longest = 0
+    for l in lessons:
+        assert l['band'] in ('B1', 'B2', 'C1') and all(l[k] for k in ('title', 'seen', 'learn', 'steps', 'traps')), l['id']
+        qs = [q for part in l['practice'] for q in part['qs']]
+        assert len(qs) == 6, l['id']
+        for q in [l['example']['q'], *qs]:
+            options = [o.split(' | ') for o in q[1:]]
+            assert len(options) == 4 and all(len(o) == 2 and all(o) for o in options) and len({o[0] for o in options}) == 4, q
+            longest += len(options[0][0]) > max(len(o[0]) for o in options[1:])
+        for text in [l['learn'], l['example']['think'], *l['steps'], *l['traps'], *[part['text'] for part in l['practice']], *[q[0] for q in qs]]:
+            assert text.count('**') % 2 == 0, f'unclosed bold: {text[:60]}'
+    assert longest < 22 * 7 * .45, f'the right answer is the longest one in {longest} of {22 * 7} questions'
+    def take_lesson(l, wrong=0):
+        """answers the lesson, missing the first questions"""
+        pg.goto(url + '#class-' + l['id'])
+        pg.wait_for_function('t => document.querySelector("#view-class h1")?.textContent === t', arg=l['title'])
+        qs = [q for part in l['practice'] for q in part['qs']]
+        for n, (q, f) in enumerate(zip(qs, pg.locator('#view-class .quiz fieldset').all())):
+            right = q[1].split(' | ')[0]
+            options = f.locator('input').evaluate_all('o => o.map(x => x.value)')
+            if right.startswith('['):
+                assert options == ['[A]', '[B]', '[C]', '[D]'], options
+            f.locator('input').nth(next(i for i, o in enumerate(options) if (o != right) == (n < wrong))).check()
+        assert '[object' not in pg.inner_text('#view-class'), l['id']
+        pg.click('#view-class .quiz [type=submit]')
+        pg.wait_for_selector('#view-class .quiz-result')
+        # each note must sit beside its own answer
+        for q, f in zip(qs, pg.locator('#view-class .quiz fieldset').all()):
+            shown = f.locator('label').evaluate_all("o => o.map(x => [x.querySelector('input').value, x.querySelector('.why').textContent])")
+            assert sorted(shown) == sorted(o.split(' | ') for o in q[1:]), shown
+        return pg.inner_text('#view-class .quiz-result')
+    take_lesson(lessons[0], 2)
+    assert '4 of 6 correct: not passed yet' in pg.inner_text('#view-class .quiz-result')
+    pg.goto(url + '#class')
+    assert '0 of 22 lessons passed' in pg.inner_text('#view-class') and pg.locator('#view-class .levels a').count() == 22
+    assert '5 of 6 correct: lesson passed' in take_lesson(lessons[0], 1)
+    for l in lessons[1:]:
+        assert '6 of 6 correct' in take_lesson(l), l['id']
+    pg.goto(url + '#class')
+    assert '22 of 22 lessons passed' in pg.inner_text('#view-class') and 'Passed 83%' in pg.inner_text('#view-class')
+    pg.click('text=Sign in with Google')
+    pg.wait_for_selector('text=Sign out')
+    pg.wait_for_function("JSON.parse(sessionStorage.fs)['attempts/u2'].vocab.passed['r-timing'] === 100 && !localStorage['vstep-vocab']")
+    kept = pg.evaluate("JSON.parse(sessionStorage.fs)")['attempts/u2']
+    assert kept['vocab']['passed']['b1-3'] == 100 and kept['vocab']['words'] == after['vocab']['words'] and kept['list'] == after['list'], 'lessons lost other progress'
+    assert '22 of 22 lessons passed' in pg.inner_text('#view-class')
+    pg.evaluate("sessionStorage.offline = 1")
+    take_lesson(lessons[0])
+    pg.wait_for_selector('#view-class >> text=Saved in this browser only.')
+    pg.evaluate("delete sessionStorage.offline")
+    pg.click('#view-class >> text=Try saving again')
+    pg.wait_for_selector('#view-class >> text=Saved to your account.')
+    pg.click('text=Sign out')
+    pg.wait_for_selector('text=Sign in with Google')
+    pg.goto(url + '#class')
+    pg.wait_for_selector('text=0 of 22 lessons passed')
 
     # the teacher manages the words, and learners get the changed list
     pg.goto(url + '#words')
@@ -318,7 +379,7 @@ with sync_playwright() as p:
     defs['a pot for boiling water'] = 'kettle'
     asked = vocab_test('b1-1')
     assert 'kettle' in asked and 'chore' not in asked, asked
-    for f in pg.locator('#v-quiz fieldset').all():
+    for f in pg.locator('#view-vocab .quiz fieldset').all():
         assert 'kettle on' not in f.locator('p').first.inner_text().lower() or 'What does' in f.locator('legend').inner_text(), 'the answer is in the sentence'
 
     # offline: a finished test says it was not saved, and signing out asks before losing it
@@ -343,6 +404,7 @@ with sync_playwright() as p:
     redraw = "import('https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js').then(m => m.setDoc('attempts/u2', JSON.parse(sessionStorage.fs)['attempts/u2']))"
     pg.goto(url + '#tests')
     pg.click('article:has-text("Mine") >> text=Take test')
+    pg.wait_for_selector('#view-run h1 >> text=Mine') # the test opened before stays on screen for a moment
     pg.check('#q1A')
     pg.evaluate(edit, ['Second version?', 2])
     pg.evaluate(redraw)
@@ -374,6 +436,7 @@ with sync_playwright() as p:
     # the teacher edits a test they have just opened, and gets the new version
     pg.goto(url + '#tests')
     pg.click('article:has-text("Mine") >> text=Take test')
+    pg.wait_for_selector('#view-run h1 >> text=Mine') # the test opened before stays on screen for a moment
     pg.check('#q1A')
     pg.goto(url + '#tests')
     pg.click('article:has-text("Mine") >> text=Edit')

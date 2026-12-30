@@ -6,6 +6,7 @@ Static site for GitHub Pages, with Firebase for sign-in and saved data. No build
 - `index.html`: the whole site (pathway, tests, test editor, progress, teacher view) and the Firebase adapter script.
 - `firebase-config.js`: Firebase web app config. The values are public by design.
 - `vocab.js`: the starting vocabulary words, by band and level. The layout and editing rules are at the top of the file.
+- `lessons.js`: the Classroom lessons. The layout and editing rules are at the top of the file.
 - `firestore.rules`: database access rules. The teacher's email is a placeholder.
 - `tests/check.py`: browser test using a fake Firebase. Run: `pip install playwright && playwright install chromium && python tests/check.py`
 - `tests/check_rules.py`: runs the real `firestore.rules` in Google's local test database. Needs Java 21. Run it after every rules change; the two commands are at the top of the file.
@@ -30,6 +31,9 @@ Edit `firestore.rules`, then publish it in the Firebase console (Firestore > Rul
 Levels run B1 1-5, B2 1-5, C1 1-5 in one chain. Passing a test (80%) opens the next level. A test has the level's words plus up to 5 from earlier levels: words missed last time first, then the longest overdue. Signed-out progress stays in the browser (`vstep-vocab`) and moves to the account at sign-in. The lock is in the page only, like the test answers.
 
 The teacher edits words and levels in the Manage words tab. The first change saves the whole list to `tests/vocab` (`{levels: [{id, band, title, words: [{w, pos, vi, def, ex}]}], ...}`), which then replaces `vocab.js` for everyone signed in. It sits in `tests` because the published rules already let only the teacher write there; the page keeps it out of the test list. Signed-out visitors still get `vocab.js`. Level ids never change, so moving or renaming a level keeps learners' progress.
+
+## Classroom
+22 Reading lessons, open in any order: method, worked example, 6 practice questions, a note on every answer. 80% (5 of 6) passes. Vocabulary tests and lessons share `quiz()`. A passed lesson is saved in `vocab.passed` under its id (`r-...`), next to the vocabulary levels, so sign-in, merging and offline saving work the same way. Lesson ids never change. The `seen` line says where a question type was seen: keep it honest, because no official list of types exists. Write all texts and questions new, and avoid making the right answer the longest one (`tests/check.py` limits this). Listening, Writing and Speaking lessons are planned.
 
 ## Listening audio
 In the test editor, put `Audio: audio/file.mp3` (a file in this repository's `audio/` folder) or `Audio: https://...` (a direct link to a sound file) under a `## ` title. Saved as `audio` on that passage. The repository is public, so only add recordings we have the right to publish, never real exam recordings.
