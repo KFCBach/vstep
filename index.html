@@ -53,7 +53,7 @@ header a:focus-visible{outline-color:#fff}
 .ruler .b0{--h:76px;background:#14525a}.ruler .b1{--h:112px;background:#cfe8e6;color:#15262d;animation-delay:.08s}.ruler .b2{--h:156px;background:#7cc2be;color:#0c2b2f;animation-delay:.16s}.ruler .c1{--h:208px;background:#f2b53c;color:#2b1d00;animation-delay:.24s}
 @keyframes rise{from{transform:translateY(100%)}}
 </style>
-<nav aria-label="Main"><div id="tabs"><a href="#pathway" data-v="pathway">Pathway</a><a href="#tests" data-v="tests">Tests</a><a href="#progress" data-v="progress">My progress</a><a href="#teacher" data-v="teacher" id="teacher-tab" class="btn" hidden>Teacher view</a><span id="account"></span></div><div id="nav-run" class="bar" hidden></div><div id="nav-pathway"><a href="#exam">The exam</a><a href="#start">Where to start</a><a href="#stages">Stages</a><a href="#week">Weekly routine</a><a href="#ready">Readiness</a></div></nav>
+<nav aria-label="Main"><div id="tabs"><a href="#pathway" data-v="pathway">Pathway</a><a href="#tests" data-v="tests">Tests</a><a href="#vocab" data-v="vocab">Vocabulary</a><a href="#progress" data-v="progress">My progress</a><a href="#teacher" data-v="teacher" id="teacher-tab" class="btn" hidden>Teacher view</a><span id="account"></span></div><div id="nav-run" class="bar" hidden></div><div id="nav-pathway"><a href="#exam">The exam</a><a href="#start">Where to start</a><a href="#stages">Stages</a><a href="#week">Weekly routine</a><a href="#ready">Readiness</a></div></nav>
 <div id="view-pathway">
 <header>
 <h1>VSTEP learning pathway: B1 to C1</h1>
@@ -213,6 +213,12 @@ textarea{width:100%;min-height:320px;font-family:ui-monospace,monospace;font-siz
 #result{margin-top:24px;border-top:8px solid var(--s3);scroll-margin-top:calc(var(--navh,60px) + 16px)}#result h2{margin:0 0 8px}
 pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
 .passage audio{width:100%}
+.levels{list-style:none;margin:0;padding:0}.levels li+li{border-top:1px solid var(--line)}
+.levels a,.levels span{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 20px;color:var(--muted)}
+.levels a{color:var(--ink);text-decoration:none}.levels a:hover{background:var(--tint)}.levels b{flex:none;font-weight:600}.levels a b{color:var(--accent)}
+#view-vocab .row{align-items:center;gap:16px}
+@media (max-width:600px){#tabs a:not(.btn){padding:0 6px;font-size:.875rem}#tabs a:first-child{margin-left:-6px}}
+#v-quiz{max-width:760px}#v-quiz fieldset p{margin:0 0 6px}#v-result{margin:24px 0;border-top:8px solid var(--s3);scroll-margin-top:calc(var(--navh,60px) + 16px)}
 </style>
 <div id="view-tests" class="wrap" hidden>
 <h1>Tests</h1>
@@ -220,6 +226,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 <p id="tests-msg" role="status"></p>
 <div class="grid" id="list"></div>
 </div>
+<div id="view-vocab" class="wrap" hidden></div>
 <div id="view-editor" class="wrap" hidden>
 <h1 id="e-heading">New test</h1>
 <p id="e-no" hidden>Only the teacher can add tests.</p>
@@ -272,6 +279,7 @@ Audio: audio/part-1.mp3
 <div class="scroll"><table id="history"></table></div>
 </div>
 <script src="firebase-config.js"></script>
+<script src="vocab.js"></script>
 <script>
 // GitHub Pages has no Claude runtime: this offers the page the same db and user calls, backed by Firebase
 window.claude=(()=>{
@@ -291,7 +299,7 @@ window.claude=(()=>{
     bar.replaceChildren((me.displayName||me.email)+' ',button('Sign out',async()=>{
       await U.signOut(auth);
       // a shared computer must not show the next person this one's answers
-      try{Object.keys(localStorage).filter(k=>/^vstep-(reading|test-|checks)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+      try{Object.keys(localStorage).filter(k=>/^vstep-(reading|test-|checks|vocab)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
       location.reload();
     }));
     // only the teacher may read this path (see firestore.rules), so the teacher's email stays out of this public page
@@ -332,6 +340,7 @@ const SKILLS=['Listening','Reading','Writing','Speaking'];
 const level=s=>s>=8.5?'C1':s>=6?'B2':s>=4?'B1':'Below B1';
 const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 let db=null,user=null,sample=null,uid=null,admin=false,online=null,tests=[],attempts={},marks={},people={},who=null,cur=null,st,warned=false;
+let vSaved=null,vPending=store.get('vstep-vocab'),vLoaded=false,vShown=null;
 
 /* ---------- data ---------- */
 const use=n=>window.claude?.use(n)??Promise.resolve(null);
@@ -347,19 +356,24 @@ const ready=(async()=>{
     const lists=(docs,teacher)=>Object.fromEntries(docs.filter(d=>d.exists&&Array.isArray(d.data()?.list)).map(d=>[d.id,d.data().list.filter(a=>a&&Number.isFinite(a.score)&&Number.isFinite(a.at)).map(a=>({...a,teacher}))]));
     const merge=()=>{people={};for(const id of Object.keys({...attempts,...marks}))people[id]=[...(attempts[id]||[]),...(marks[id]||[])];refresh()};
     const watch=(name,got)=>admin?db.collection(name).onSnapshot(s=>got(s.docs),dbError):db.doc(name+'/'+uid).onSnapshot(d=>got([d]),dbError);
-    if(uid){watch('attempts',d=>{attempts=lists(d,false);merge()});watch('marks',d=>{marks=lists(d,true);merge()})}
+    if(uid){watch('attempts',d=>{
+      attempts=lists(d,false);
+      const first=!vLoaded;vLoaded=true;vSaved=d.find(x=>x.id===uid&&x.exists)?.data()?.vocab;
+      if(first&&vPending)saveVocab().catch(()=>{}); // levels passed before signing in, or while offline
+      merge()});watch('marks',d=>{marks=lists(d,true);merge()})}
   }
   refresh();
 })();
 let queue=Promise.resolve();
-const change=(path,fn)=>queue=queue.catch(()=>{}).then(async()=>{
+const update=(path,fn)=>queue=queue.catch(()=>{}).then(async()=>{
   await ready;
   if(!db||!uid)throw Error('offline');
   const ref=db.doc(path),snap=await ref.get();
   if(!snap.exists&&snap.metadata?.fromCache)throw Error('offline'); // never overwrite history we have not read
-  // shortcut: one document per person keeps the last 500 results; split by year if anyone gets near that
-  await ref.set({list:fn([...(snap.data()?.list||[])]).slice(-500)});
+  await ref.set(fn(snap.data()||{}));
 });
+// shortcut: one document per person keeps the last 500 results; split by year if anyone gets near that
+const change=(path,fn)=>update(path,d=>({...d,list:fn([...(d.list||[])]).slice(-500)}));
 const changeMine=fn=>change('attempts/'+uid,fn);
 const uidNew=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 // a second click confirms, because the frame has no confirm() dialog
@@ -456,6 +470,97 @@ function renderTests(){
       own?[' ',el('button',{type:'button',className:'ghost',textContent:'Edit',onclick(){fill({id:t.id,title:t.title,skill:t.skill,min:t.minutes,text:t.src});keep();location.hash='#new'}}),' ',
         sure('Delete',()=>db.doc('tests/'+t.id).delete().catch(()=>$('tests-msg').textContent='Could not delete the test. Try again.'))]:null);
   }));
+}
+
+/* ---------- vocabulary ---------- */
+const REVIEW=5,PASS=.8;
+const LEVELS=Object.entries(window.VOCAB||{}).flatMap(([band,list])=>list.map((l,i)=>({id:band.toLowerCase()+'-'+(i+1),band,name:band+' level '+(i+1),title:l.title,
+  words:l.words.trim().split('\n').map(line=>{const[w,pos,vi,def,ex]=line.split('|').map(x=>x.trim());return{w,pos,vi,def,ex,band}})})));
+// progress is {passed:{levelId:best percent},words:{word:[times right in a row, last tested]}}; vPending holds what the account does not have yet
+const mergeVocab=(a,b)=>{
+  const passed={...a?.passed},words={...a?.words};
+  for(const[k,v]of Object.entries(b?.passed||{}))passed[k]=Math.max(v,passed[k]||0);
+  for(const[k,v]of Object.entries(b?.words||{}))if(!words[k]||v[1]>words[k][1])words[k]=v;
+  return{passed,words};
+};
+const vocab=()=>mergeVocab(vSaved,vPending);
+const unlocked=(i,v)=>!i||v.passed[LEVELS[i].id]!=null||v.passed[LEVELS[i-1].id]!=null;
+async function saveVocab(news){
+  const sent=vPending=mergeVocab(mergeVocab(store.get('vstep-vocab'),vPending),news);
+  store.set('vstep-vocab',sent);
+  await update('attempts/'+uid,d=>({...d,list:d.list||[],vocab:mergeVocab(d.vocab,sent)}));
+  if(vPending===sent){vPending=null;store.del('vstep-vocab')}
+}
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+// words missed last time come first, then the longest overdue: each right answer in a row doubles the wait
+function reviewWords(i){
+  const seen=vocab().words,due=({w})=>{const[n,at]=seen[w];return n?(Date.now()-at)/2**n:Number.MAX_VALUE};
+  return shuffle(LEVELS.slice(0,i).flatMap(l=>l.words).filter(x=>seen[x.w])).sort((a,b)=>due(b)-due(a)).slice(0,REVIEW);
+}
+function vocabQuestion(x){
+  const kind=y=>y.pos.split(' ').pop(),others=shuffle(LEVELS.flatMap(l=>l.words).filter(y=>y.band===x.band&&y!==x)).sort((a,b)=>(kind(b)===kind(x))-(kind(a)===kind(x))).slice(0,3);
+  const key=Math.random()<.5?'w':'def';
+  return{x,key,o:shuffle([x,...others]).map(y=>y[key])};
+}
+function renderVocab(){
+  const h=location.hash.slice(1),m=h.match(/^vocab-(\w+-\d+)(-test)?$/),i=LEVELS.findIndex(l=>l.id===m?.[1]),box=$('view-vocab');
+  if(online===null||(online&&uid&&!vLoaded))return box.replaceChildren(el('h1',{},'Vocabulary'),el('p',{role:'status'},'Loading your progress…'));
+  if(i>=0){
+    if(vShown===h)return; // an open level is never redrawn under the learner
+    vShown=h;
+    if(!unlocked(i,vocab()))return box.replaceChildren(el('h1',{},LEVELS[i].name),el('p',{},'This level is locked. Pass the '+LEVELS[i-1].name+' test to open it.'),el('a',{className:'btn',href:'#vocab'},'See all levels'));
+    return m[2]?vocabTest(i):vocabLearn(i);
+  }
+  const v=vocab();
+  box.replaceChildren(el('h1',{},'Vocabulary'),
+    el('p',{},'Learn 15 words, then pass the test with '+PASS*100+'% to open the next level. Each test also brings back up to '+REVIEW+' words from earlier levels, starting with the ones you missed.'),
+    uid?'':el('p',{},'Your progress is kept in this browser. Sign in to keep it in your account.'),
+    uid&&vPending?el('p',{},'Some progress is saved only in this browser. It moves to your account the next time you open the site online.'):'',
+    el('div',{className:'stages'},Object.keys(window.VOCAB||{}).map(band=>el('article',{},el('h3',{},band),el('ul',{className:'levels'},LEVELS.map((l,i)=>{
+      if(l.band!==band)return null;
+      const best=v.passed[l.id],open=unlocked(i,v),text=l.name.slice(band.length+1).replace('l','L')+': '+l.title;
+      return el('li',{},open?el('a',{href:'#vocab-'+l.id},text,el('b',{},best!=null?'Passed '+best+'%':'Start')):el('span',{},text,el('b',{},'Locked')));
+    }))))),
+    el('p',{},el('small',{},'Words are placed in B1, B2 and C1 as a study guide. This is not an official VSTEP word list.')));
+}
+function vocabLearn(i){
+  const l=LEVELS[i],go=()=>el('p',{className:'row'},el('a',{className:'btn',href:'#vocab-'+l.id+'-test'},'Take the test'),el('a',{href:'#vocab'},'All levels'));
+  $('view-vocab').replaceChildren(el('h1',{},l.name+': '+l.title),el('p',{},'Study these '+l.words.length+' words, then take the test.'),go(),
+    el('div',{className:'grid'},l.words.map(x=>el('article',{className:'card'},el('h3',{},x.w),el('small',{},x.pos),el('p',{style:'color:var(--ink)'},el('b',{lang:'vi'},x.vi),el('br'),x.def),el('p',{},x.ex)))),go());
+}
+function vocabTest(i){
+  const l=LEVELS[i],back=reviewWords(i),qs=shuffle([...l.words,...back]).map(vocabQuestion),need=Math.ceil(qs.length*PASS);
+  const a={};let warned=false;
+  const warn=el('p',{role:'alert'}),result=el('div',{id:'v-result',className:'card',tabIndex:-1,hidden:true}),submit=el('button',{type:'submit',textContent:'Submit'});
+  const sets=qs.map(({x,key,o},n)=>el('fieldset',{},el('legend',{},el('b',{},n+1+'. '),key==='w'?'Which word means “'+x.def+'”?':['What does ',el('b',{},x.w),' mean?']),
+    el('p',{},key==='w'?x.ex.replace(new RegExp('\\b'+x.w+'\\b'),'______'):x.ex),back.includes(x)&&el('p',{},el('small',{},'From an earlier level')),
+    o.map(t=>el('label',{},el('input',{type:'radio',name:'v'+n,value:t}),el('span',{},t))),el('p',{className:'mark'})));
+  const form=el('form',{id:'v-quiz',autocomplete:'off'},sets,warn,submit);
+  form.onchange=e=>{a[e.target.name.slice(1)]=e.target.value;warned=false;warn.textContent=''};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const left=qs.length-Object.keys(a).length;
+    if(left&&!warned){warned=true;warn.textContent=left+' questions are unanswered. Press Submit again to score anyway.';return}
+    const seen=vocab().words,words={};let right=0;
+    qs.forEach(({x,key},n)=>{
+      const ok=a[n]===x[key],f=sets[n];
+      right+=ok;words[x.w]=[ok?(seen[x.w]?.[0]||0)+1:0,Date.now()];
+      f.disabled=true;f.className=ok?'right':'wrong';
+      f.querySelector('.mark').replaceChildren(ok?'Correct. ':(a[n]?'Incorrect.':'Not answered.')+' The answer is “'+x[key]+'”. ',x.w+': ',el('span',{lang:'vi'},x.vi));
+    });
+    const pass=right>=need,next=LEVELS[i+1],saved=el('p',{role:'status'});
+    submit.hidden=true;warn.textContent='';result.hidden=false;
+    result.replaceChildren(el('h3',{},right+' of '+qs.length+' correct: '+(pass?'you passed '+l.name:'not passed yet')),
+      el('p',{},pass?(next?next.name+' is open.':'You have finished every level.')+(right<qs.length?' The words you missed will come back in later tests.':''):'You need '+need+' correct answers to open the next level. Check the answers below, study the words again, then try a new test.'),
+      el('p',{className:'row'},pass?(next?el('a',{className:'btn',href:'#vocab-'+next.id},'Go to '+next.name):''):el('button',{type:'button',textContent:'Try again',onclick(){vocabTest(i);scrollTo(0,0)}}),el('a',{href:pass?'#vocab':'#vocab-'+l.id},pass?'All levels':'Study the words')),saved);
+    const save=async()=>{
+      saved.textContent=uid?'Saving…':'Saved in this browser. Sign in to keep it in your account.';
+      try{await saveVocab({words,passed:pass?{[l.id]:Math.round(right/qs.length*100)}:{}});saved.textContent='Saved to your account.'}
+      catch(x){if(uid)saved.replaceChildren('Saved in this browser only. Check your connection. ',el('button',{type:'button',textContent:'Try saving again',onclick:save}))}
+    };
+    result.focus({preventScroll:true});result.scrollIntoView();save();
+  };
+  $('view-vocab').replaceChildren(el('h1',{},l.name+' test'),el('p',{},el('b',{},qs.length+' questions. You need '+need+' correct to pass.'),back.length?' '+back.length+' of them are words from earlier levels.':''),result,form);
 }
 
 /* ---------- editor ---------- */
@@ -632,6 +737,7 @@ let view='pathway',wanted=null;
 function refresh(){
   $('teacher-tab').hidden=!admin;
   if(view==='tests')renderTests();
+  if(view==='vocab')renderVocab();
   if(view==='teacher')renderTeacher();
   if(view==='progress')renderProgress();
   if(view==='editor'){$('editor').hidden=!admin;$('e-no').hidden=admin||online===null;$('e-ai').hidden=!sample;$('e-tidy').hidden=!sample}
@@ -646,9 +752,10 @@ function refresh(){
 function route(){
   const h=location.hash.slice(1);
   document.querySelectorAll('audio').forEach(a=>a.pause());
-  view=h==='tests'?'tests':h==='teacher'?'teacher':h==='progress'?'progress':h==='new'?'editor':/^(test$|test-|run-)/.test(h)?'run':'pathway';
+  vShown=null;
+  view=h==='tests'?'tests':/^vocab(-|$)/.test(h)?'vocab':h==='teacher'?'teacher':h==='progress'?'progress':h==='new'?'editor':/^(test$|test-|run-)/.test(h)?'run':'pathway';
   wanted=h.startsWith('run-')?h.slice(4):view==='run'?'builtin':null;
-  for(const v of['pathway','tests','editor','run','progress','teacher'])$('view-'+v).hidden=v!==view;
+  for(const v of['pathway','tests','vocab','editor','run','progress','teacher'])$('view-'+v).hidden=v!==view;
   $('nav-pathway').hidden=view!=='pathway';
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===view||(a.dataset.v==='tests'&&(view==='run'||view==='editor'))));
   refresh();
