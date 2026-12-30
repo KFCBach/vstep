@@ -39,7 +39,7 @@ Next time she copied her answers after each passage. She also marked four questi
 seen: `A skill you need for main idea, title and purpose questions.`,
 learn: `**Skimming** means reading quickly to find the topic and the general point. You do not read every sentence.
 
-Writers usually put the most important information in the same places: the title, the first paragraph, the **first sentence of each paragraph**, and the ending. Words that repeat through the text also show the topic.
+Writers usually put the most important information in the same places: the title, the first paragraph, the **first sentence of each paragraph**, and the ending. In a paragraph, check the **last sentence** too. Words that repeat through the text also show the topic, and they help when neither sentence gives the main point.
 
 Skim for one or two minutes. Then say in one short sentence: “This text is about … and it says that …”`,
 steps: [`Read the title and the first two sentences.`, `Read the first sentence of each other paragraph.`, `Read the last sentence.`, `Notice which nouns come again and again.`, `Say the topic and the point in one sentence.`],
@@ -115,7 +115,7 @@ Diem teaches at home three days a week. On the other two, a colleague gives her 
 seen: `A skill you need for almost every question type.`,
 learn: `The right option rarely repeats the words of the passage. It says the same thing **in other words**. This is called a paraphrase.
 
-Writers paraphrase in a few common ways: a **synonym** (buy → purchase), an **opposite with “not”** (cheap → not expensive), a **general word** (bus and train → public transport), or a **changed sentence** (rain delayed the match → the match started late because of rain).
+Writers paraphrase in a few common ways: a **synonym** (buy → purchase), an **opposite with “not”** (cheap → not expensive), a **general word** (bus and train → public transport), a **different form of the word** (she sings beautifully → she is a beautiful singer), an **active or passive** verb (a storm damaged the roof → the roof was damaged by a storm), or a **turned-round link** (the road was closed because it flooded → the road flooded, so it was closed). Hard questions use two or three of these together.
 
 So do not match words. Match **meaning**. An option that copies many words from the passage may be wrong.`,
 steps: [`Read the sentence in the passage.`, `Say it again in your own simple words.`, `Look for the option with the same idea.`, `Check every part: who, what, when, how much.`],
@@ -141,7 +141,9 @@ practice: [
 seen: `Named in the exam specification, and the most common type in the sample paper on Dong Thap University’s site.`,
 learn: `A detail question asks for one fact: who, what, where, when, why or how. The answer is **written in the passage**, usually in other words.
 
-Typical questions: “According to paragraph 2, …”, “Why did …?”, “What is true of …?”
+Typical questions: “According to paragraph 2, …”, “Why did …?”, “What is true of …?”, “It is stated in paragraph 3 that …”
+
+Read the question **before** you look for the answer. The fact is usually in one small part of the text, so you do not need to read everything again.
 
 If the question names a paragraph, stay in that paragraph. If it does not, scan for a name, a number or an unusual word. The questions often follow the order of the text, so look after the place where you found the last answer.`,
 steps: [`Underline the key words and the question word.`, `Find the place.`, `Read the sentence, and one before and one after.`, `Answer in your own words.`, `Choose the option with that meaning.`],
@@ -167,10 +169,10 @@ Two years later the town moved the market to the riverside. There was more space
 seen: `Seen in the sample paper on Dong Thap University’s site. It is a kind of detail question.`,
 learn: `These questions turn the task around. **Three options are true**, and you choose the one that is false or not in the text.
 
-Typical questions: “All of the following are true EXCEPT …”, “Which of these is NOT mentioned?”
+Typical questions: “All of the following are true EXCEPT …”, “Which of these is NOT mentioned?” A rarer form uses LEAST: “Which is LEAST likely?” There, choose the option the text supports least.
 
 You are checking four facts, so this type takes longer. The four facts may be in different sentences or paragraphs. Do not trust your memory: **find each one**.`,
-steps: [`Circle NOT or EXCEPT.`, `Take the first option and look for it in the text.`, `If the text says it, put a tick beside it.`, `Do the same for the others.`, `Choose the option without a tick.`],
+steps: [`Circle NOT, EXCEPT or LEAST.`, `Take the first option and look for it in the text.`, `If the text says it, put a tick beside it.`, `Do the same for the others.`, `Choose the option without a tick.`],
 traps: [`Forgetting NOT, and choosing the first true option.`, `Choosing something you know is true in real life but the text does not say.`, `Missing a small change, such as “some” in the text and “all” in the option.`],
 example: {text: `The guest house has eight rooms, all with a fan. Breakfast is included, and bicycles can be rented at the desk. Guests may use the kitchen after 5 p.m.`,
 q: [`All of the following are true of the guest house EXCEPT that`, `guests can use bicycles for free | Bicycles are rented, so guests pay.`, `every room has a fan | “All with a fan.”`, `the price includes breakfast | “Breakfast is included.”`, `guests can cook in the evening | They may use the kitchen after 5 p.m.`],
@@ -191,9 +193,9 @@ It also has weak points. Untreated bamboo is damaged by insects and by water, an
 
 {id: 'r-context', band: 'B1', title: 'Word meaning in context',
 seen: `Named in the exam specification, and the second most common type in the sample paper on Dong Thap University’s site.`,
-learn: `The question marks a word and asks which option is **closest in meaning**. You do not need to know the word. The sentences around it give clues.
+learn: `The question marks a word and asks which option is **closest in meaning**, or which could **best replace** it. You do not need to know the word. The sentences around it give clues.
 
-Look for four kinds of clue: a **definition** (“that is”, “or”, a dash), an **example** (“such as”), a **contrast** (“but”, “unlike”), and a **result** (“so”, “as a result”).
+Look for six kinds of clue: a **definition** (“is called”, “means”, “which is”), **punctuation** (an explanation after a comma or dash, or in brackets), an **example** (“such as”), the **same idea again** in other words, a **contrast** (“but”, “while”, “unlike”), and a **result** (“so”, “as a result”). Start with the sentence itself, then try the one or two sentences on each side.
 
 Word parts help too: un- and in- often mean “not”, re- often means “again”, -less means “without”. Be careful with common words. In the exam they often have their **less common meaning**, for example “a **novel** idea” means a new idea.`,
 steps: [`Cover the options.`, `Read the whole sentence, and the ones before and after.`, `Is the word a noun, verb or adjective? Is it positive or negative?`, `Say your own word for the space.`, `Try each option in the sentence and choose the closest.`],
@@ -234,12 +236,14 @@ practice: [
 [`The word “these” refers to the pages with`, `unkind comments | “Some of the comments were unkind, and these …”`, `recipes | The recipes were in the first book.`, `family secrets | The relatives asked for cooking secrets, but this is not what was marked.`, `kind comments | The sentence before says “unkind”.`]]}]},
 
 {id: 'r-main', band: 'B1', title: 'Main idea and best title',
-seen: `Main idea is named in the exam specification and appears in the sample paper on Dong Thap University’s site. “Best title” was seen only on practice sites.`,
-learn: `This question asks about the **whole passage**. “What is the passage mainly about?” and “Which title is best?” need the same skill.
+seen: `Main idea is named in the exam specification and appears in the sample paper on Dong Thap University’s site. “Best title” was seen on practice sites and in a published B1 course book.`,
+learn: `This question usually asks about the **whole passage**. “What is the passage mainly about?” and “Which title is best?” need the same skill.
+
+It can also ask about **one paragraph**: “What is the main point of paragraph 2?” Then read that paragraph’s first and last sentences, and choose the option that covers all of that paragraph, not the whole text.
 
 The main idea is **topic + point**. The topic is “school uniforms”; the point is “they save families money but limit choice”.
 
-A good answer covers **every paragraph**. A wrong answer is often true, but it covers only one part. Answer this question **last**, because the other questions help you understand the text.`,
+For the whole passage, a good answer covers **every paragraph**. A wrong answer is often true, but it covers only one part. Answer this question **last**, because the other questions help you understand the text.`,
 steps: [`Write two or three words for each paragraph.`, `Ask what joins them.`, `Say topic + point in one sentence.`, `Test each option: is it too small, too big, or not in the text?`],
 traps: [`**Too narrow:** a true detail from one paragraph.`, `**Too broad:** a huge subject for a short text.`, `A title that sounds attractive but is not supported.`],
 example: {text: `Tea was once drunk mainly at home in the town. Then young people began opening tea shops with music and free internet.
@@ -343,8 +347,8 @@ learn: `The passage marks one sentence. You choose the option that gives its **e
 
 Two things must survive: **both main parts**, and the **link** between them (cause, contrast, condition, comparison, time). Small details may disappear.
 
-Wrong options do one of two things: they **change the meaning**, or they **leave out something essential**. An option can be true and still be wrong, because it gives only half of the sentence.`,
-steps: [`Break the sentence into its main parts.`, `Name the link: because, although, if, more than, before.`, `Say it in simple words.`, `Reject options with a different link.`, `Reject options with a part missing.`],
+Wrong options do one of three things: they **change the meaning**, they **leave out something essential**, or they **add information** from another part of the passage that is not in the marked sentence. An option can be true and still be wrong, because it gives only half of the sentence.`,
+steps: [`Break the sentence into its main parts.`, `Name the link: because, although, if, more than, before.`, `Say it in simple words.`, `Reject options with a different link.`, `Reject options with a part missing, or with a part added.`],
 traps: [`Cause and effect changed places.`, `A condition (“only if”) has disappeared.`, `“Not as … as” turned around.`],
 example: {text: `**The company survived the crisis not because it sold more, but because it had saved money in better years.**`,
 q: [`Which option best gives the meaning of the sentence?`, `Money put aside earlier, rather than higher sales, kept the company alive | Both parts and the contrast are there.`, `The company sold more in better years and so survived | The sentence says sales were not the reason.`, `The company saved so much money during the crisis that it did not need to sell | It saved in better years, before the crisis.`, `The company survived the crisis | True, but the reason is missing.`],
@@ -411,9 +415,11 @@ practice: [
 
 {id: 'r-mention', band: 'B2', title: 'Why does the writer mention this?',
 seen: `Seen in the sample paper on Dong Thap University’s site. Researchers report “purpose” in the fuller specification.`,
-learn: `“Why does the writer mention the bicycle in paragraph 2?” does not ask about bicycles. It asks what **job** the bicycle does in the argument.
+learn: `“Why does the writer mention the bicycle in paragraph 2?” does not ask about bicycles. It asks what **job** the bicycle does in the argument. “The author discusses the bicycle **in order to** …” asks the same thing.
 
-Common jobs: to **give an example**, to **show a contrast**, to **give evidence**, to **explain a cause**, to **make an idea easier** through comparison.
+Common jobs: to **give an example**, to **show a contrast**, to **give evidence**, to **explain a cause**, to **define** something, to **warn** or **criticise**, to **make an idea easier** through comparison.
+
+A related question asks **how**: “How does the author explain this idea?” The answer names the method, such as giving an example or comparing two things.
 
 The point usually comes **just before** the example. So read the sentence **before** the detail, and ask: “Which idea does this help?”`,
 steps: [`Find the detail.`, `Read the sentence before it. Read the one after it too.`, `Say: “The writer says X. The detail helps because …”`, `Choose the job and the idea that match.`],
@@ -432,7 +438,7 @@ practice: [
 [`Why does the writer mention classrooms at the end?`, `To warn that a modern prediction may make the same mistake | “We should remember them when we hear …”`, `To argue that screens teach better than teachers | The writer doubts this.`, `To describe what schools looked like in the 1950s, when the magazine appeared | The sentence is about what we hear now.`, `To change to a completely new subject | It applies the same lesson to today.`]]}]},
 
 {id: 'r-purpose', band: 'B2', title: 'The writer’s overall purpose',
-seen: `“Purpose” is in the fuller specification reported by researchers. The usual wording was seen only on practice sites.`,
+seen: `“Purpose” is in the fuller specification reported by researchers. The usual wording was seen on practice sites and in a published B1 course book.`,
 learn: `“What is the main purpose of the passage?” asks **why the writer wrote it**. Each option starts with a verb, and the verb matters as much as the topic.
 
 **Inform, describe, explain:** facts, no side taken. **Argue, persuade, recommend:** the writer wants you to agree or act: should, must, we need to. **Compare:** two things all the way through. **Warn:** a danger. **Tell, entertain:** a story.
@@ -485,12 +491,12 @@ In Bien Hoa he carried her suitcase to the gate. An old man came out and looked 
 [`Which word best describes Quang?`, `considerate | He gives up his time, protects the child’s sleep and carries the suitcase.`, `dishonest | He tells one lie, but only to help.`, `careless | He notices every small thing.`, `proud | He leaves without even giving his name.`]]}]},
 
 {id: 'r-insert', band: 'C1', title: 'Where does the sentence fit?',
-seen: `Seen in the sample paper on Dong Thap University’s site, where the places are marked with squares.`,
+seen: `Seen in the sample paper on Dong Thap University’s site, where the places are marked with squares. A published B1 course book says it comes mainly in passage 4 and is among the hardest types.`,
 learn: `You get one extra sentence and four places, [A] to [D]. Only one place keeps the text **connected on both sides**.
 
-The extra sentence has hooks. A **pronoun** (it, they, this problem) needs its noun just before. A **linking word** (however, for example, as a result) needs the right kind of idea before it. “**A** dog” usually comes before “**the** dog”.
+The extra sentence has hooks. A **pronoun** (it, they, this problem) needs its noun just before. A **linking word** (however, for example, as a result) needs the right kind of idea before it. An **adding word** (also, too, another way) needs a first idea of the same kind before it. “**A** dog” usually comes before “**the** dog”.
 
-Also check what comes **after** the place. If your sentence separates a noun from the “it” that follows, the place is wrong.`,
+Sometimes the hook is in the passage, not in the extra sentence. So also check what comes **after** the place. If your sentence separates a noun from the “it” that follows, the place is wrong.`,
 steps: [`Study the extra sentence first. Underline pronouns, linkers and “the/this/such + noun”.`, `Say what must come before it.`, `Test each place: read the sentence before, the new one, and the sentence after.`, `Check that you have not broken an existing link.`],
 traps: [`The same topic word is near, but the logic is wrong.`, `It fits what comes before, but breaks what comes after.`, `Putting an example before the idea it explains.`],
 example: {text: `[A] Octopuses are excellent at escaping. [B] One in a New Zealand aquarium is said to have reached the sea through a drain pipe. [C] Its keepers found only a wet trail on the floor. [D]
