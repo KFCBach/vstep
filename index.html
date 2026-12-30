@@ -53,7 +53,7 @@ header a:focus-visible{outline-color:#fff}
 .ruler .b0{--h:76px;background:#14525a}.ruler .b1{--h:112px;background:#cfe8e6;color:#15262d;animation-delay:.08s}.ruler .b2{--h:156px;background:#7cc2be;color:#0c2b2f;animation-delay:.16s}.ruler .c1{--h:208px;background:#f2b53c;color:#2b1d00;animation-delay:.24s}
 @keyframes rise{from{transform:translateY(100%)}}
 </style>
-<nav aria-label="Main"><div id="tabs"><a href="#pathway" data-v="pathway">Pathway</a><a href="#tests" data-v="tests">Tests</a><a href="#vocab" data-v="vocab">Vocabulary</a><a href="#progress" data-v="progress">My progress</a><a href="#words" data-v="words" id="words-tab" hidden>Manage words</a><a href="#teacher" data-v="teacher" id="teacher-tab" class="btn" hidden>Teacher view</a><span id="account"></span></div><div id="nav-run" class="bar" hidden></div><div id="nav-pathway"><a href="#exam">The exam</a><a href="#start">Where to start</a><a href="#stages">Stages</a><a href="#week">Weekly routine</a><a href="#ready">Readiness</a></div></nav>
+<nav aria-label="Main"><div id="tabs"><a href="#pathway" data-v="pathway">Pathway</a><a href="#tests" data-v="tests">Tests</a><a href="#vocab" data-v="vocab">Vocabulary</a><a href="#writing" data-v="writing">Writing</a><a href="#progress" data-v="progress">My progress</a><a href="#words" data-v="words" id="words-tab" hidden>Manage words</a><a href="#teacher" data-v="teacher" id="teacher-tab" class="btn" hidden>Teacher view</a><span id="account"></span></div><div id="nav-run" class="bar" hidden></div><div id="nav-pathway"><a href="#exam">The exam</a><a href="#start">Where to start</a><a href="#stages">Stages</a><a href="#week">Weekly routine</a><a href="#ready">Readiness</a></div></nav>
 <div id="view-pathway">
 <header>
 <h1>VSTEP learning pathway: B1 to C1</h1>
@@ -92,7 +92,7 @@ td{font-variant-numeric:tabular-nums}
 </section>
 <section id="start">
 <h2>Where to start</h2>
-<p>Take one full timed practice test before studying. Ask a teacher to mark Writing and Speaking.</p>
+<p>Take one full timed practice test before studying. Ask a teacher to mark Writing and Speaking. You can <a href="#writing">hand in your Writing</a> on this site.</p>
 <p><a href="#test">Take the reading test</a> to place your reading now.</p>
 <div class="scroll"><table>
 <tr><th>Diagnostic score</th><th>Start at</th><th>Aim for</th></tr>
@@ -223,6 +223,8 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 #w-lform{margin-top:20px}.actions{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}#view-words td button.ghost{margin-block:0;padding-inline:12px}
 @media (max-width:600px){#view-words table{min-width:0}#view-words tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}#view-words tr:has(th){display:none}#view-words td{display:block;border:0;padding-block:4px}#view-words .actions{justify-content:flex-start;margin-left:-12px}#view-words td:first-child{font-weight:600}}
 #view-words td p{margin:0}#view-words h2{font-size:1.5rem}
+#view-writing form,#m-form{max-width:760px}#h-task,#m-note{min-height:110px}#h-task,#h-text,#m-note{font:1rem/1.6 var(--body)}
+.essay{white-space:pre-wrap;overflow-wrap:anywhere}.card .essay{color:var(--ink)}#h-list details+details{margin-top:12px}#h-list summary{cursor:pointer;font-weight:600;min-height:28px}
 #v-quiz{max-width:760px}#v-quiz fieldset p{margin:0 0 6px}#v-result{margin:24px 0;border-top:8px solid var(--s3);scroll-margin-top:calc(var(--navh,60px) + 16px)}
 </style>
 <div id="view-tests" class="wrap" hidden>
@@ -232,6 +234,36 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 <div class="grid" id="list"></div>
 </div>
 <div id="view-vocab" class="wrap" hidden></div>
+<div id="view-writing" class="wrap" hidden>
+<h1>Writing</h1>
+<p>Write your letter or essay here and hand it in. Your teacher reads it, gives a mark out of 10 and can leave a comment. Other learners cannot see it.</p>
+<p id="h-sign" role="status"></p>
+<form id="h-form" class="card" autocomplete="off" novalidate>
+<label class="field">Task<select id="h-kind"><option value="letter">Task 1: letter or email (at least 120 words, about 20 minutes)</option><option value="essay">Task 2: essay (at least 250 words, about 40 minutes)</option></select></label>
+<div class="row"><label class="field" style="flex:1">Question<small>Copy the question you are answering, so your teacher can mark it.</small><textarea id="h-task"></textarea></label></div>
+<label class="field">Your answer<textarea id="h-text" lang="en" spellcheck="false" aria-describedby="h-count"></textarea></label>
+<p id="h-count"></p>
+<p id="h-msg" role="status"></p>
+<button type="submit" id="h-send">Hand in</button>
+</form>
+<h2>Handed in</h2>
+<p id="h-empty">Nothing handed in yet.</p>
+<div id="h-list"></div>
+</div>
+<div id="view-mark" class="wrap" hidden>
+<p><a href="#teacher">Back to Teacher view</a></p>
+<h1>Mark Writing</h1>
+<p id="m-no" role="status"></p>
+<div id="m-main" hidden>
+<div id="m-work"></div>
+<form id="m-form" class="card" style="margin-top:20px" autocomplete="off" novalidate>
+<label class="field">Mark out of 10<input id="m-score" type="number" min="0" max="10" step="0.1" style="width:130px"></label>
+<div class="row"><label class="field" style="flex:1">Comment for the learner (optional)<textarea id="m-note"></textarea></label></div>
+<p id="m-msg" role="alert"></p>
+<button type="submit" id="m-save">Save mark</button>
+</form>
+</div>
+</div>
 <div id="view-words" class="wrap" hidden>
 <h1>Manage words</h1>
 <p id="w-no" role="status"></p>
@@ -294,6 +326,8 @@ Audio: audio/part-1.mp3
 <p>The latest score in each skill for every learner, most recent activity first. “(self)” means the learner typed the score. Choose View to see a learner’s results or enter a Writing or Speaking mark.</p>
 <p id="t-msg" role="status"></p>
 <div class="scroll" id="learners-wrap" hidden><table id="learners"></table></div>
+<div id="t-essays" hidden><h2>Writing handed in</h2>
+<div class="scroll"><table id="essays"></table></div></div>
 </div>
 <div id="view-progress" class="wrap" hidden>
 <h1>Progress</h1>
@@ -330,14 +364,15 @@ window.claude=(()=>{
       return{};
     }
     bar.replaceChildren((me.displayName||me.email)+' ',button('Sign out',async function(){
-      if(unsaved()&&!this.dataset.sure){this.dataset.sure=1;this.textContent='Lose unsaved results and sign out';return}
+      if(unsaved()&&!this.dataset.sure){this.dataset.sure=1;this.textContent='Lose unsaved work and sign out';return}
       await U.signOut(auth);
       // a shared computer must not show the next person this one's answers
-      try{Object.keys(localStorage).filter(k=>/^vstep-(reading|test-|checks|vocab)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+      try{Object.keys(localStorage).filter(k=>/^vstep-(reading|test-|checks|vocab|essay)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
       location.reload();
     }));
     const unsaved=()=>{try{return Object.keys(localStorage).some(k=>{
       if(k==='vstep-vocab')return true;
+      if(k==='vstep-essay')return !!JSON.parse(localStorage.getItem(k))?.text?.trim();
       const s=/^vstep-(reading|test-)/.test(k)&&JSON.parse(localStorage.getItem(k));
       return s?.done&&!s.saved})}catch(e){return false}};
     // only the teacher may read this path (see firestore.rules), so the teacher's email stays out of this public page
@@ -381,7 +416,7 @@ const BUILTIN=JSON.parse($('builtin').textContent);
 const SKILLS=['Listening','Reading','Writing','Speaking'];
 const level=s=>s>=8.5?'C1':s>=6?'B2':s>=4?'B1':'Below B1';
 const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-let db=null,user=null,uid=null,admin=false,online=null,tests=[],tLoaded=false,attempts={},marks={},people={},names={},who=null,cur=null,st,warned=false;
+let db=null,user=null,uid=null,admin=false,online=null,tests=[],tLoaded=false,attempts={},marks={},essays={},mLoaded=false,people={},names={},who=null,cur=null,st,warned=false;
 let vSaved=null,vPending=store.get('vstep-vocab'),vLoaded=false,vShown=null;
 
 /* ---------- data ---------- */
@@ -400,9 +435,10 @@ const ready=(async()=>{
     const watch=(name,got)=>admin?db.collection(name).onSnapshot(s=>got(s.docs),dbError):db.doc(name+'/'+uid).onSnapshot(d=>got([d]),dbError);
     if(uid){watch('attempts',d=>{
       attempts=lists(d,false);names=Object.fromEntries(d.map(x=>[x.id,x.data()?.name]));
+      essays=Object.fromEntries(d.map(x=>[x.id,readEssays(x.data()?.essays)]));
       const first=!vLoaded;vLoaded=true;vSaved=d.find(x=>x.id===uid&&x.exists)?.data()?.vocab;
       if(first&&vPending)saveVocab().catch(()=>{}); // levels passed before signing in, or while offline
-      merge()});watch('marks',d=>{marks=lists(d,true);merge()})}
+      merge()});watch('marks',d=>{marks=lists(d,true);mLoaded=true;merge()})}
   }
   refresh();
 })();
@@ -618,6 +654,74 @@ function vocabTest(i){
   $('view-vocab').replaceChildren(el('h1',{},l.name+' test'),el('p',{},el('b',{},qs.length+' questions. You need '+need+' correct to pass.'),back.length?' '+back.length+' of them are words from earlier levels.':''),result,form);
 }
 
+/* ---------- writing ---------- */
+const WRITING={letter:{name:'Letter or email',min:120},essay:{name:'Essay',min:250}};
+// learners write this data themselves, so anything the screens could not draw is left out
+const readEssays=list=>(Array.isArray(list)?list:[]).filter(e=>e&&Object.hasOwn(WRITING,e.kind)&&['id','task','text'].every(k=>typeof e[k]==='string')&&Number.isFinite(e.at));
+const essayMark=(id,e)=>(marks[id]||[]).find(m=>m.essay===e.id);
+const wordCount=s=>s.trim().split(/\s+/).filter(Boolean).length;
+const essayText=e=>[el('h3',{},'Question'),el('p',{className:'essay'},e.task),el('h3',{},'Answer ('+wordCount(e.text)+' words)'),el('p',{className:'essay',lang:'en'},e.text)];
+const H={kind:'h-kind',task:'h-task',text:'h-text'};
+let hShort=false,mShown=null;
+const hCount=()=>$('h-count').textContent=wordCount($('h-text').value)+' words. This task needs at least '+WRITING[$('h-kind').value].min+'.';
+function hFill(d){for(const[k,id]of Object.entries(H))$(id).value=d?.[k]||(k==='kind'?'letter':'');hCount()}
+$('h-form').oninput=()=>{store.set('vstep-essay',Object.fromEntries(Object.entries(H).map(([k,id])=>[k,$(id).value])));hShort=false;$('h-msg').textContent='';hCount()};
+$('h-form').onsubmit=async e=>{
+  e.preventDefault();
+  const kind=$('h-kind').value,task=$('h-task').value.trim(),text=$('h-text').value.trim(),n=wordCount(text),msg=s=>$('h-msg').textContent=s;
+  if(!task){msg('Add the question first.');return $('h-task').focus()}
+  if(!text){msg('Write your answer first.');return $('h-text').focus()}
+  if(task.length>3000||text.length>10000)return msg('This is too long to hand in. Keep the question under 3,000 characters and the answer under 10,000.');
+  if(n<WRITING[kind].min&&!hShort){hShort=true;return msg('Your answer has '+n+' words and the task needs at least '+WRITING[kind].min+'. Press Hand in again to send it anyway.')}
+  const entry={id:uidNew('e'),kind,task,text,at:Date.now()};
+  $('h-form').inert=true;msg('Handing in…');
+  try{
+    await update('attempts/'+uid,d=>{
+      const essays=[...(d.essays||[]),entry];
+      // scores share this document, and Firestore refuses documents over 1 MB
+      if(new Blob([JSON.stringify(essays)]).size>600000)throw Error('full');
+      return{...d,list:d.list||[],essays};
+    });
+    store.del('vstep-essay');hFill();hShort=false;msg('Handed in. Your teacher can read it now.');
+  }catch(x){msg(x.message==='full'?'Your space for Writing is full. Delete an old piece below, then hand in again.':'Not handed in. Your text is kept in this browser. Check that you are signed in and online, then try again.')}
+  $('h-form').inert=false;
+};
+function renderWriting(){
+  $('h-sign').textContent=online===null?'Loading…':online?'':'Sign in to hand in your work. What you write is kept in this browser.';
+  $('h-send').disabled=!uid||!online;
+  const mine=[...(essays[uid]||[])].sort((a,b)=>b.at-a.at);
+  $('h-empty').hidden=!!mine.length;
+  const open=new Set([...$('h-list').querySelectorAll('details[open]')].map(x=>x.id));
+  $('h-list').replaceChildren(...mine.map(e=>{const m=essayMark(uid,e);return el('details',{className:'card',id:'h-'+e.id,open:open.has('h-'+e.id)},
+    el('summary',{},WRITING[e.kind].name+' · '+day(e.at)+' · '+(m?m.score.toFixed(1)+' '+level(m.score):'Waiting for a mark')),
+    m?.note&&[el('h3',{},'Teacher’s comment'),el('p',{className:'essay'},m.note)],essayText(e),
+    sure('Delete',()=>update('attempts/'+uid,d=>({...d,essays:(d.essays||[]).filter(x=>x?.id!==e.id)})).catch(()=>$('h-msg').textContent='Could not delete. Try again.')))}));
+}
+function renderMark(){
+  const h=location.hash.slice(6),at=h.lastIndexOf('-'),id=h.slice(0,at),loaded=online===false||(online&&(!admin||(vLoaded&&mLoaded)));
+  const e=admin&&loaded&&essays[id]?.find(x=>x.id===h.slice(at+1));
+  $('m-main').hidden=!e;
+  $('m-no').textContent=e?'':!loaded?'Loading…':!admin?'Only the teacher can see this.':'This piece of writing is no longer here. The learner may have deleted it.';
+  if(!e||mShown===h)return; // a mark being typed is never overwritten
+  mShown=h;
+  const m=essayMark(id,e);
+  $('m-work').replaceChildren(el('h2',{},(names[id]||'Someone')+': '+WRITING[e.kind].name),el('p',{},el('small',{},'Handed in '+day(e.at)+'. The task asks for at least '+WRITING[e.kind].min+' words.')),...essayText(e));
+  $('m-score').value=m?.score??'';$('m-note').value=m?.note||'';$('m-msg').textContent='';
+  $('m-form').onsubmit=async x=>{
+    x.preventDefault();
+    const score=$('m-score').valueAsNumber,note=$('m-note').value.trim();
+    if(!(score>=0&&score<=10)){$('m-msg').textContent='Enter a mark from 0 to 10.';return $('m-score').focus()}
+    if(note.length>5000)return $('m-msg').textContent='Keep the comment under 5,000 characters.';
+    $('m-form').inert=true;$('m-msg').textContent='Saving…';
+    try{
+      await change('marks/'+id,l=>[...l.filter(y=>y.essay!==e.id),{id:uidNew('a'),skill:'Writing',name:WRITING[e.kind].name,score:Math.round(score*10)/10,at:Date.now(),essay:e.id,...(note&&{note})}]);
+      if(mShown===h)mShown=null;
+      if(location.hash==='#mark-'+h)location.hash='#teacher';
+    }catch(y){$('m-msg').textContent='Could not save. Check that you are signed in and online, then try again.'}
+    $('m-form').inert=false;
+  };
+}
+
 /* ---------- managing words ---------- */
 let wLevel=null,wEdit=null,wTopic=null;
 const W={w:'w-w',pos:'w-pos',vi:'w-vi',def:'w-def',ex:'w-ex'};
@@ -818,19 +922,24 @@ $('log').onsubmit=async e=>{
 
 /* ---------- teacher ---------- */
 function renderTeacher(){
-  const ids=admin?Object.keys(people).filter(id=>id!==uid&&people[id].length):[];
+  const ids=admin?Object.keys(people).filter(id=>id!==uid&&(people[id].length||essays[id]?.length)):[];
   $('t-msg').textContent=online===null?'Loading…':online===false?'Sign in to see scores.':!admin?'Only the teacher can see this.':
-    ids.length?'':'No learner scores yet. Send learners the site link. Each one appears here after signing in and saving a score.';
-  const latest=id=>Math.max(...people[id].map(a=>a.at));
+    ids.length?'':'No learner work yet. Send learners the site link. Each one appears here after signing in and saving a score or handing in Writing.';
+  const latest=id=>Math.max(...[...people[id],...(essays[id]||[])].map(a=>a.at));
   ids.sort((a,b)=>latest(b)-latest(a));
   $('learners-wrap').hidden=!ids.length;
-  $('learners').replaceChildren(el('tr',{},['Learner',...SKILLS,'Results','Last result',''].map(h=>el('th',{},h))),
+  $('learners').replaceChildren(el('tr',{},['Learner',...SKILLS,'Results','Last activity',''].map(h=>el('th',{},h))),
     ...ids.map(id=>{
       const list=[...people[id]].sort((a,b)=>a.at-b.at),name=names[id]||'Someone';
       return el('tr',{},el('td',{},name),SKILLS.map(k=>{const a=list.filter(x=>x.skill===k).pop();return el('td',{},a?a.score.toFixed(1)+' '+level(a.score)+(a.teacher||a.total?'':' (self)'):'–')}),
         el('td',{},list.length),el('td',{},day(latest(id))),
         el('td',{},el('button',{type:'button',className:'ghost',textContent:'View','aria-label':'View '+name,onclick(){who=id;location.hash='#progress'}})));
     }));
+  // waiting work first, oldest at the top; then marked work, newest first
+  const work=ids.flatMap(id=>(essays[id]||[]).map(e=>({id,e,m:essayMark(id,e)}))).sort((a,b)=>!!a.m-!!b.m||(a.m?b.e.at-a.e.at:a.e.at-b.e.at));
+  $('t-essays').hidden=!work.length;
+  $('essays').replaceChildren(el('tr',{},['Learner','','Task','Handed in','Mark'].map(h=>el('th',{},h))),...work.map(({id,e,m})=>el('tr',{},
+    el('td',{},names[id]||'Someone'),el('td',{},el('a',{href:'#mark-'+id+'-'+e.id},m?'Open':'Read and mark')),el('td',{},WRITING[e.kind].name),el('td',{},day(e.at)),el('td',{},m?m.score.toFixed(1)+' '+level(m.score):'Waiting'))));
 }
 
 /* ---------- views ---------- */
@@ -840,6 +949,8 @@ function refresh(){
   if(view==='words')renderWords();
   if(view==='tests')renderTests();
   if(view==='vocab')renderVocab();
+  if(view==='writing')renderWriting();
+  if(view==='mark')renderMark();
   if(view==='teacher')renderTeacher();
   if(view==='progress')renderProgress();
   if(view==='editor'){$('editor').hidden=!admin;$('e-no').hidden=admin||online===null}
@@ -856,17 +967,17 @@ function route(){
   const h=location.hash.slice(1);
   document.querySelectorAll('audio').forEach(a=>a.pause());
   vShown=null;
-  view=h==='tests'?'tests':/^vocab(-|$)/.test(h)?'vocab':h==='words'?'words':h==='teacher'?'teacher':h==='progress'?'progress':h==='new'?'editor':/^(test$|test-|run-)/.test(h)?'run':'pathway';
+  view=h==='tests'?'tests':/^vocab(-|$)/.test(h)?'vocab':h==='writing'?'writing':h.startsWith('mark-')?'mark':h==='words'?'words':h==='teacher'?'teacher':h==='progress'?'progress':h==='new'?'editor':/^(test$|test-|run-)/.test(h)?'run':'pathway';
   wanted=h.startsWith('run-')?h.slice(4):view==='run'?'builtin':null;
-  for(const v of['pathway','tests','vocab','words','editor','run','progress','teacher'])$('view-'+v).hidden=v!==view;
+  for(const v of['pathway','tests','vocab','writing','mark','words','editor','run','progress','teacher'])$('view-'+v).hidden=v!==view;
   $('nav-pathway').hidden=view!=='pathway';
-  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===view||(a.dataset.v==='tests'&&(view==='run'||view==='editor'))));
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===view||(a.dataset.v==='tests'&&(view==='run'||view==='editor'))||(a.dataset.v==='teacher'&&view==='mark')));
   refresh();
   if(view==='pathway'&&h&&h!=='pathway')$(h)?.scrollIntoView();else scrollTo(0,0);
 }
 document.querySelector('#tabs [data-v=progress]').onclick=()=>{who=uid;if(view==='progress')renderProgress()};
 $('new-link').onclick=()=>{if($('e-heading').textContent==='Edit test'){fill();store.del('vstep-draft')}};
-fill(store.get('vstep-draft'));
+fill(store.get('vstep-draft'));hFill(store.get('vstep-essay'));
 addEventListener('hashchange',route);
 route();setInterval(tick,1000);
 })();

@@ -3,7 +3,7 @@
 Static site for GitHub Pages, with Firebase for sign-in and saved data. No build step: edit `index.html` directly.
 
 ## Files
-- `index.html`: the whole site (pathway, tests, test editor, progress, teacher view) and the Firebase adapter script.
+- `index.html`: the whole site (pathway, tests, test editor, writing hand-in, progress, teacher view) and the Firebase adapter script.
 - `firebase-config.js`: Firebase web app config. The values are public by design.
 - `vocab.js`: the starting vocabulary words, by band and level. The layout and editing rules are at the top of the file.
 - `firestore.rules`: database access rules. The teacher's email is a placeholder.
@@ -21,7 +21,8 @@ Edit `firestore.rules`, then publish it in the Firebase console (Firestore > Rul
 
 ## Data
 - `attempts/{uid}`: `{list: [{id, skill, name, score, right?, total?, at}], name, vocab?}`; one document per learner, last 500 results. `vocab` is `{passed: {levelId: best percent}, words: {word: [times right in a row, last tested]}}`.
-- `marks/{uid}`: `{list: [{id, skill, name, score, at}]}`; the teacher's Writing and Speaking marks for that learner. Only the teacher writes; the learner can read their own.
+- `attempts/{uid}.essays`: `[{id, kind: letter|essay, task, text, at}]`, Writing the learner handed in, up to 600 KB. It sits in `attempts` because the published rules already let only that learner write it and only they and the teacher read it.
+- `marks/{uid}`: `{list: [{id, skill, name, score, at, essay?, note?}]}`; the teacher's Writing and Speaking marks for that learner. `essay` is the id of the handed-in piece and `note` is the comment on it. Only the teacher writes; the learner can read their own.
 - Every save goes through `update`, a Firestore transaction, so it fails with a message when offline. A plain `getDoc` and `setDoc` would let an old copy overwrite newer results. `rev` on each document is a random number that tells the page its own save has arrived.
 - `tests/{id}`: `{title, skill, minutes, passages, src, at}`, each passage `{title, text, audio?, qs}`; only the teacher writes.
 - `teacher/me`: need not exist. Being allowed to read it is how the page recognises the teacher.
@@ -37,6 +38,7 @@ In the test editor, put `Audio: audio/file.mp3` (a file in this repository's `au
 ## Known limits
 - Anyone with a Google account can sign in and appear in Teacher view.
 - Learners write their own score records, and test answers are in the page source: use for practice, not graded exams.
-- Listening recordings can be replayed freely, and there is no upload button: files are added to `audio/` by hand. No automatic marking of Writing or Speaking.
-- The teacher can only mark learners who have saved a score at least once, because that is when they appear in Teacher view.
+- Listening recordings can be replayed freely, and there is no upload button: files are added to `audio/` by hand. No automatic marking of Writing or Speaking. Speaking recordings cannot be handed in.
+- Learners can delete Writing they handed in, even after it is marked. The mark stays.
+- The teacher can only mark learners who have saved a score or handed in Writing, because that is when they appear in Teacher view.
 - Data saved on the Claude-hosted version does not move over.
