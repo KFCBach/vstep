@@ -53,7 +53,7 @@ header a:focus-visible{outline-color:#fff}
 .ruler .b0{--h:76px;background:#14525a}.ruler .b1{--h:112px;background:#cfe8e6;color:#15262d;animation-delay:.08s}.ruler .b2{--h:156px;background:#7cc2be;color:#0c2b2f;animation-delay:.16s}.ruler .c1{--h:208px;background:#f2b53c;color:#2b1d00;animation-delay:.24s}
 @keyframes rise{from{transform:translateY(100%)}}
 </style>
-<nav aria-label="Main"><div id="tabs"><a href="#pathway" data-v="pathway">Pathway</a><a href="#tests" data-v="tests">Tests</a><a href="#vocab" data-v="vocab">Vocabulary</a><a href="#writing" data-v="writing">Writing</a><a href="#progress" data-v="progress">My progress</a><a href="#words" data-v="words" id="words-tab" hidden>Manage words</a><a href="#teacher" data-v="teacher" id="teacher-tab" class="btn" hidden>Teacher view</a><span id="account"></span></div><div id="nav-run" class="bar" hidden></div><div id="nav-pathway"><a href="#exam">The exam</a><a href="#start">Where to start</a><a href="#stages">Stages</a><a href="#week">Weekly routine</a><a href="#ready">Readiness</a></div></nav>
+<nav aria-label="Main"><div id="tabs"><a href="#pathway" data-v="pathway">Pathway</a><a href="#tests" data-v="tests">Tests</a><a href="#class" data-v="class">Classroom</a><a href="#vocab" data-v="vocab">Vocabulary</a><a href="#writing" data-v="writing">Writing</a><a href="#progress" data-v="progress">My progress</a><a href="#words" data-v="words" id="words-tab" hidden>Manage words</a><a href="#teacher" data-v="teacher" id="teacher-tab" class="btn" hidden>Teacher view</a><span id="account"></span></div><div id="nav-run" class="bar" hidden></div><div id="nav-pathway"><a href="#exam">The exam</a><a href="#start">Where to start</a><a href="#stages">Stages</a><a href="#week">Weekly routine</a><a href="#ready">Readiness</a></div></nav>
 <div id="view-pathway">
 <header>
 <h1>VSTEP learning pathway: B1 to C1</h1>
@@ -216,7 +216,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 .levels{list-style:none;margin:0;padding:0}.levels li+li{border-top:1px solid var(--line)}
 .levels a,.levels span{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 20px;color:var(--muted)}
 .levels a{color:var(--ink);text-decoration:none}.levels a:hover{background:var(--tint)}.levels b{flex:none;font-weight:600}.levels a b{color:var(--accent)}
-#view-vocab .row{align-items:center;gap:16px}
+#view-vocab .row,#view-class .row{align-items:center;gap:16px}
 @media (max-width:600px){#tabs a:not(.btn){padding:0 6px;font-size:.875rem}#tabs a:first-child{margin-left:-6px}}
 #w-form .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}#w-form .wide{grid-column:1/-1}
 #w-err{color:var(--bad);font-weight:600}[aria-invalid=true]{border-color:var(--bad)!important}
@@ -225,7 +225,9 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 #view-words td p{margin:0}#view-words h2{font-size:1.5rem}
 #view-writing form,#m-form{max-width:760px}#h-task,#m-note{min-height:110px}#h-task,#h-text,#m-note{font:1rem/1.6 var(--body)}
 .essay{white-space:pre-wrap;overflow-wrap:anywhere}.card .essay{color:var(--ink)}#h-list details+details{margin-top:12px}#h-list summary{cursor:pointer;font-weight:600;min-height:28px}
-#v-quiz{max-width:760px}#v-quiz fieldset p{margin:0 0 6px}#v-result{margin:24px 0;border-top:8px solid var(--s3);scroll-margin-top:calc(var(--navh,60px) + 16px)}
+#view-vocab .quiz{max-width:760px}.quiz fieldset p{margin:0 0 6px}.quiz-result{margin:24px 0;border-top:8px solid var(--s3);scroll-margin-top:calc(var(--navh,60px) + 16px)}
+.why{display:block;font-weight:400}#view-class li{max-width:65ch}#view-class .levels li{max-width:none}#view-class .grid{margin-top:24px}.card ol,.card ul{margin:0;padding-left:1.3em}.card li+li{margin-top:6px}
+#view-class .options{padding-left:1.3em}#view-class summary{min-height:44px;padding:10px 0;font-weight:600;color:var(--accent);cursor:pointer}
 </style>
 <div id="view-tests" class="wrap" hidden>
 <h1>Tests</h1>
@@ -233,6 +235,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 <p id="tests-msg" role="status"></p>
 <div class="grid" id="list"></div>
 </div>
+<div id="view-class" class="wrap" hidden></div>
 <div id="view-vocab" class="wrap" hidden></div>
 <div id="view-writing" class="wrap" hidden>
 <h1>Writing</h1>
@@ -347,6 +350,7 @@ Audio: audio/part-1.mp3
 </div>
 <script src="firebase-config.js"></script>
 <script src="vocab.js"></script>
+<script src="lessons.js"></script>
 <script>
 // GitHub Pages has no Claude runtime: this offers the page the same db and user calls, backed by Firebase
 window.claude=(()=>{
@@ -593,9 +597,10 @@ function vocabQuestion(x){
   const key=Math.random()<.5?'w':'def';
   return{x,key,o:shuffle([x,...others]).map(y=>y[key])};
 }
+const loading=()=>online===null||(online&&!(tLoaded&&(vLoaded||!uid)));
 function renderVocab(){
   const h=location.hash.slice(1),m=h.match(/^vocab-(.+?)(-test)?$/),i=LEVELS.findIndex(l=>l.id===m?.[1]),box=$('view-vocab');
-  if(online===null||(online&&!(tLoaded&&(vLoaded||!uid))))return box.replaceChildren(el('h1',{},'Vocabulary'),el('p',{role:'status'},'Loading your progress…'));
+  if(loading())return box.replaceChildren(el('h1',{},'Vocabulary'),el('p',{role:'status'},'Loading your progress…'));
   if(i>=0){
     if(vShown===h)return; // an open level is never redrawn under the learner
     vShown=h;
@@ -621,37 +626,91 @@ function vocabLearn(i){
 }
 function vocabTest(i){
   const l=LEVELS[i],back=reviewWords(i),qs=shuffle([...l.words,...back]).map(vocabQuestion),need=Math.ceil(qs.length*PASS),next=LEVELS[i+1];
-  const a={};let warned=false;
-  const warn=el('p',{role:'alert'}),result=el('div',{id:'v-result',className:'card',tabIndex:-1,hidden:true}),submit=el('button',{type:'submit',textContent:'Submit'});
   const sets=qs.map(({x,key,o},n)=>el('fieldset',{},el('legend',{},el('b',{},n+1+'. '),key==='w'?'Which word means “'+x.def+'”?':['What does ',el('b',{},x.w),' mean?']),
     el('p',{},key==='w'?x.ex.replace(inText(x.w),'$1______'):x.ex),back.includes(x)&&el('p',{},el('small',{},'From an earlier level')),
     o.map(t=>el('label',{},el('input',{type:'radio',name:'v'+n,value:t}),el('span',{},t))),el('p',{className:'mark'})));
-  const form=el('form',{id:'v-quiz',autocomplete:'off'},sets,warn,submit);
+  const words={};
+  $('view-vocab').replaceChildren(el('h1',{},l.name+' test'),el('p',{},el('b',{},qs.length+' questions. You need '+need+' correct to pass.'),back.length?' '+back.length+' of them are words from earlier levels.':''),
+    ...quiz(sets,sets,qs.map(({x,key})=>x[key]),(n,ok)=>{const{x}=qs[n];words[x.w]=[ok?(vocab().words[x.w]?.[0]||0)+1:0,Date.now()];return[x.w+': ',el('span',{lang:'vi'},x.vi)]},(right,pass)=>({
+      title:pass?'you passed '+l.name:'not passed yet',
+      text:pass?(next?next.name+' is open.':'You have finished every level.')+(right<qs.length?' The words you missed will come back in later tests.':''):'You need '+need+' correct answers to open the next level. Check the answers below, study the words again, then try a new test.',
+      links:[pass?(next?el('a',{className:'btn',href:'#vocab-'+next.id},'Go to '+next.name):''):el('button',{type:'button',textContent:'Try again',onclick(){vShown=null;renderVocab();scrollTo(0,0)}}),el('a',{href:pass?'#vocab':'#vocab-'+l.id},pass?'All levels':'Study the words')],
+      news:{words,passed:pass?{[l.id]:Math.round(right/qs.length*100)}:{}}})));
+}
+// scores a page of questions and saves the outcome; returns the result box and the form. body holds the question sets and anything between them,
+// explain(n,ok) gives the note under question n, and done(right,pass) gives the result's title, text, links and what to save
+function quiz(sets,body,answers,explain,done){
+  const a={};let warned=false;
+  const warn=el('p',{role:'alert'}),result=el('div',{className:'card quiz-result',tabIndex:-1,hidden:true}),submit=el('button',{type:'submit',textContent:'Submit'});
+  const form=el('form',{className:'quiz',autocomplete:'off'},body,warn,submit);
   form.onchange=e=>{a[e.target.name.slice(1)]=e.target.value;warned=false;warn.textContent=''};
   form.onsubmit=e=>{
     e.preventDefault();
-    const left=qs.length-Object.keys(a).length;
+    const left=sets.length-Object.keys(a).length;
     if(left&&!warned){warned=true;warn.textContent=left+' questions are unanswered. Press Submit again to score anyway.';return}
-    const seen=vocab().words,words={};let right=0;
-    qs.forEach(({x,key},n)=>{
-      const ok=a[n]===x[key],f=sets[n];
-      right+=ok;words[x.w]=[ok?(seen[x.w]?.[0]||0)+1:0,Date.now()];
-      f.disabled=true;f.className=ok?'right':'wrong';
-      f.querySelector('.mark').replaceChildren(ok?'Correct. ':(a[n]?'Incorrect.':'Not answered.')+' The answer is “'+x[key]+'”. ',x.w+': ',el('span',{lang:'vi'},x.vi));
+    let right=0;
+    sets.forEach((f,n)=>{
+      const ok=a[n]===answers[n];
+      right+=ok;f.disabled=true;f.className=ok?'right':'wrong';
+      f.querySelector('.mark').replaceChildren(ok?'Correct. ':(a[n]?'Incorrect.':'Not answered.')+' The answer is “'+answers[n]+'”. ',...explain(n,ok));
     });
-    const pass=right>=need,saved=el('p',{role:'status'});
+    const r=done(right,right>=Math.ceil(sets.length*PASS)),saved=el('p',{role:'status'});
     submit.hidden=true;warn.textContent='';result.hidden=false;
-    result.replaceChildren(el('h3',{},right+' of '+qs.length+' correct: '+(pass?'you passed '+l.name:'not passed yet')),
-      el('p',{},pass?(next?next.name+' is open.':'You have finished every level.')+(right<qs.length?' The words you missed will come back in later tests.':''):'You need '+need+' correct answers to open the next level. Check the answers below, study the words again, then try a new test.'),
-      el('p',{className:'row'},pass?(next?el('a',{className:'btn',href:'#vocab-'+next.id},'Go to '+next.name):''):el('button',{type:'button',textContent:'Try again',onclick(){vShown=null;renderVocab();scrollTo(0,0)}}),el('a',{href:pass?'#vocab':'#vocab-'+l.id},pass?'All levels':'Study the words')),saved);
+    result.replaceChildren(el('h3',{},right+' of '+sets.length+' correct: '+r.title),el('p',{},r.text),el('p',{className:'row'},r.links),saved);
     const save=async()=>{
       saved.textContent=uid?'Saving…':'Saved in this browser. Sign in to keep it in your account.';
-      try{await saveVocab({words,passed:pass?{[l.id]:Math.round(right/qs.length*100)}:{}});saved.textContent='Saved to your account.'}
+      try{await saveVocab(r.news);saved.textContent='Saved to your account.'}
       catch(x){if(uid)saved.replaceChildren('Saved in this browser only. Check your connection. ',el('button',{type:'button',textContent:'Try saving again',onclick:save}))}
     };
-    result.focus({preventScroll:true});result.scrollIntoView();save();
+    result.focus({preventScroll:true});result.scrollIntoView();if(r.news)save();
   };
-  $('view-vocab').replaceChildren(el('h1',{},l.name+' test'),el('p',{},el('b',{},qs.length+' questions. You need '+need+' correct to pass.'),back.length?' '+back.length+' of them are words from earlier levels.':''),result,form);
+  return[result,form];
+}
+
+/* ---------- classroom ---------- */
+// passed lessons are kept with the passed vocabulary levels, under the lesson's id
+const LESSONS=window.LESSONS||[];
+const paras=s=>s.split('\n\n').map(x=>el('p',{},rich(x)));
+// [A] to [D] are places in the text, so they stay in order
+const answersOf=q=>{const o=q.slice(1).map(x=>{const[t,why]=x.split(' | ');return{t,why}});return o[0].t[0]==='['?o.sort((x,y)=>x.t<y.t?-1:1):shuffle(o)};
+function renderClass(){
+  const h=location.hash.slice(1),i=LESSONS.findIndex(l=>'class-'+l.id===h),box=$('view-class');
+  if(loading())return box.replaceChildren(el('h1',{},'Classroom'),el('p',{role:'status'},'Loading your progress…'));
+  if(i>=0){
+    if(vShown===h)return; // an open lesson is never redrawn under the learner
+    vShown=h;
+    return lesson(i);
+  }
+  const{passed}=vocab(),next=LESSONS.find(l=>passed[l.id]==null);
+  box.replaceChildren(el('h1',{},'Classroom: Reading'),
+    el('p',{},'One short lesson for each Reading skill and question type. Read the method, study an example, then answer 6 practice questions. '+PASS*100+'% passes the lesson.'),
+    el('p',{},el('b',{},LESSONS.filter(l=>passed[l.id]!=null).length+' of '+LESSONS.length+' lessons passed.'),' Follow the order, or open any lesson you need.'),
+    next?el('p',{},el('a',{className:'btn',href:'#class-'+next.id},'Next: '+next.title)):'',
+    uid?'':el('p',{},'Your progress is kept in this browser. Sign in to keep it in your account.'),
+    el('div',{className:'stages'},BANDS.map(band=>el('article',{},el('h3',{},band),el('ul',{className:'levels'},LESSONS.map((l,n)=>l.band===band&&
+      el('li',{},el('a',{href:'#class-'+l.id},n+1+'. '+l.title,el('b',{},passed[l.id]!=null?'Passed '+passed[l.id]+'%':'Start')))))))),
+    el('p',{},el('small',{},'The levels and the order are a study guide, not official. The texts are written for practice, and many of the people and places are invented.')));
+}
+function lesson(i){
+  const l=LESSONS[i],next=LESSONS[i+1],ex=l.example,sets=[],answers=[],whys=[];
+  const body=l.practice.map((p,k)=>el('section',{className:'passage'},el('article',{tabIndex:0,'aria-label':'Text '+(k+1)},paras(p.text)),el('div',{},p.qs.map(q=>{
+    const n=sets.length,o=answersOf(q),set=el('fieldset',{},el('legend',{},el('b',{},n+1+'. '),rich(q[0])),o.map(({t})=>el('label',{},el('input',{type:'radio',name:'v'+n,value:t}),el('span',{},t))),el('p',{className:'mark'}));
+    sets.push(set);answers.push(q[1].split(' | ')[0]);whys.push(o.map(x=>x.why));
+    return set}))));
+  const o=answersOf(ex.q),right=ex.q[1].split(' | ')[0];
+  $('view-class').replaceChildren(
+    el('p',{},el('a',{href:'#class'},'All lessons'),' · Lesson '+(i+1)+' of '+LESSONS.length+' · '+l.band),
+    el('h1',{},l.title),el('p',{},el('small',{},l.seen)),...paras(l.learn),
+    el('div',{className:'grid'},el('section',{className:'card'},el('h3',{},'What to do'),el('ol',{},l.steps.map(x=>el('li',{},rich(x))))),el('section',{className:'card'},el('h3',{},'Common traps'),el('ul',{},l.traps.map(x=>el('li',{},rich(x)))))),
+    el('h2',{},'Worked example'),el('p',{},'Choose your answer first, then open the explanation.'),
+    el('section',{className:'passage'},el('article',{tabIndex:0,'aria-label':'Example text'},paras(ex.text)),el('div',{},el('p',{},el('b',{},rich(ex.q[0]))),el('ul',{className:'options'},o.map(x=>el('li',{},x.t))),
+      el('details',{},el('summary',{},'Show the answer and the thinking'),el('p',{},el('b',{},'Answer: '+right)),el('p',{},rich(ex.think)),el('ul',{className:'options'},o.map(x=>el('li',{},el('b',{},x.t+': '),x.why)))))),
+    el('h2',{},'Practice'),
+    ...quiz(sets,body,answers,n=>{sets[n].querySelectorAll('label span').forEach((s,j)=>s.append(el('small',{className:'why'},whys[n][j])));return[]},(n,pass)=>({
+      title:pass?'lesson passed':'not passed yet',
+      text:pass?'Read the notes under the questions you missed, then go on.':'You need '+Math.ceil(sets.length*PASS)+' correct answers to pass. Read the notes under each answer, look at the method again, then try once more.',
+      links:[pass?(next?el('a',{className:'btn',href:'#class-'+next.id},'Next: '+next.title):''):el('button',{type:'button',textContent:'Try again',onclick(){vShown=null;renderClass();scrollTo(0,0)}}),el('a',{href:'#class'},'All lessons')],
+      news:pass&&{passed:{[l.id]:Math.round(n/sets.length*100)}}})));
 }
 
 /* ---------- writing ---------- */
@@ -949,6 +1008,7 @@ function refresh(){
   if(view==='words')renderWords();
   if(view==='tests')renderTests();
   if(view==='vocab')renderVocab();
+  if(view==='class')renderClass();
   if(view==='writing')renderWriting();
   if(view==='mark')renderMark();
   if(view==='teacher')renderTeacher();
@@ -967,9 +1027,9 @@ function route(){
   const h=location.hash.slice(1);
   document.querySelectorAll('audio').forEach(a=>a.pause());
   vShown=null;
-  view=h==='tests'?'tests':/^vocab(-|$)/.test(h)?'vocab':h==='writing'?'writing':h.startsWith('mark-')?'mark':h==='words'?'words':h==='teacher'?'teacher':h==='progress'?'progress':h==='new'?'editor':/^(test$|test-|run-)/.test(h)?'run':'pathway';
+  view=h==='tests'?'tests':/^vocab(-|$)/.test(h)?'vocab':/^class(-|$)/.test(h)?'class':h==='writing'?'writing':h.startsWith('mark-')?'mark':h==='words'?'words':h==='teacher'?'teacher':h==='progress'?'progress':h==='new'?'editor':/^(test$|test-|run-)/.test(h)?'run':'pathway';
   wanted=h.startsWith('run-')?h.slice(4):view==='run'?'builtin':null;
-  for(const v of['pathway','tests','vocab','writing','mark','words','editor','run','progress','teacher'])$('view-'+v).hidden=v!==view;
+  for(const v of['pathway','tests','class','vocab','writing','mark','words','editor','run','progress','teacher'])$('view-'+v).hidden=v!==view;
   $('nav-pathway').hidden=view!=='pathway';
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===view||(a.dataset.v==='tests'&&(view==='run'||view==='editor'))||(a.dataset.v==='teacher'&&view==='mark')));
   refresh();
