@@ -516,6 +516,106 @@ with sync_playwright() as p:
     pg.wait_for_selector('#h-empty', state='visible')
     pg.goto(url + '#progress')
     pg.wait_for_selector('#history >> text=Teacher’s mark: Letter or email')
+
+    # Vietnamese: the button translates every screen, leaves exam texts and saved data in English, keeps open work, and switches back exactly
+    vi = pg.evaluate("VI")
+    keys = [s for l in lessons for s in (l['title'], l['seen'], *l['learn'].split('\n\n'), *l['steps'], *l['traps'], l['example']['think'],
+            *(o.split(' | ')[1] for q in [l['example']['q'], *(q for part in l['practice'] for q in part['qs'])] for o in q[1:]))]
+    assert not (gone := [k for k in keys if k not in vi]), f'no Vietnamese in vi.js for: {gone[:3]}'
+    for k, v in vi.items():
+        assert v and v.count('**') % 2 == 0 and set(re.findall(r'{(\d)}', v)) <= {str(n + 1) for n in range(len(re.findall(r'{n?}', k)))}, k
+    english = """() => { const out = [], w = document.createTreeWalker(document.body, 4);
+        while (w.nextNode()) { const n = w.currentNode, e = n.parentElement, s = n.nodeValue.trim();
+            if (!e.closest('script,style,pre,[data-en]') && e.translate && e.checkVisibility() && /[a-z]{2,} [a-z]{2,}/i.test(s.replace(/“.*?”/g, '')) && !/[^\\x00-\\x7f–—…“”’→·]/.test(s)) out.push(s) }
+        return out }"""
+    def all_vietnamese(where):
+        pg.wait_for_timeout(50)
+        left = [s for s in pg.evaluate(english) if s not in vi.values()]
+        assert not left, f'{where} still shows English: {left}'
+    sign_in(None, '#pathway')
+    before = pg.inner_text('body')
+    pg.click('#lang')
+    assert 'Lộ trình học VSTEP' in pg.inner_text('h1') and pg.evaluate("document.documentElement.lang") == 'vi'
+    all_vietnamese('pathway')
+    pg.click('#lang')
+    assert pg.inner_text('body') == before, 'switching back changed the page'
+    pg.click('#lang')
+    # a lesson, switched while answering
+    pg.goto(url + '#class')
+    pg.reload()
+    pg.wait_for_selector('text=Đã đạt 0/22 bài học.')
+    all_vietnamese('classroom')
+    for l in lessons:
+        pg.goto(url + '#class-' + l['id'])
+        pg.wait_for_function('t => document.querySelector("#view-class h1")?.textContent === t', arg=vi[l['title']])
+        assert l['practice'][0]['qs'][0][0].replace('**', '') in pg.inner_text('#view-class'), 'a question was translated'
+        pg.eval_on_selector_all('#view-class details', 'd => d.forEach(x => x.open = true)')
+        all_vietnamese(l['id'])
+    pg.locator('#view-class .quiz input').first.check()
+    pg.click('#lang')
+    assert pg.inner_text('#view-class h1') == lessons[-1]['title'] and pg.locator('#view-class .quiz input').first.is_checked()
+    pg.click('#lang')
+    pg.click('#view-class .quiz [type=submit]')
+    pg.wait_for_selector('text=Còn 5 câu chưa trả lời.')
+    pg.click('#view-class .quiz [type=submit]')
+    pg.wait_for_selector('#view-class .quiz-result')
+    all_vietnamese('lesson result')
+    pg.goto(url + '#vocab-b1-1-test')
+    pg.wait_for_selector('#view-vocab .quiz')
+    pg.click('#view-vocab .quiz [type=submit]')
+    pg.click('#view-vocab .quiz [type=submit]')
+    pg.wait_for_selector('#view-vocab .quiz-result')
+    all_vietnamese('vocabulary test')
+    for h in '#vocab', '#vocab-b1-1', '#vocab-b1-2', '#tests', '#writing', '#progress', '#teacher', '#words', '#mark-x-y', '#new', '#run-none':
+        pg.goto(url + h)
+        all_vietnamese(h)
+    pg.goto(url + '#test')
+    passage = pg.evaluate("JSON.parse(document.querySelector('#builtin').textContent).passages[0].text.split('\\n')[0]")
+    assert passage in pg.inner_text('#view-run'), 'a passage was translated'
+    pg.click('#go')
+    pg.check('#q1D')
+    pg.click('#lang')
+    assert pg.is_checked('#q1D') and pg.inner_text('#answered') == '1 of 40 answered'
+    pg.click('#lang')
+    assert pg.inner_text('#answered') == 'Đã trả lời 1/40'
+    pg.click('#submit')
+    pg.click('#submit')
+    pg.wait_for_selector('text=Đúng 1/40 câu')
+    all_vietnamese('test result')
+    # a menu shows Vietnamese but saves the English name
+    sign_in('u2', '#progress')
+    pg.wait_for_selector('#log', state='visible')
+    assert 'Nghe' in pg.inner_text('#log-skill')
+    pg.select_option('#log-skill', 'Listening')
+    pg.fill('#log-score', '7.5')
+    pg.click('#log-btn')
+    pg.wait_for_selector('text=Đã lưu điểm.')
+    assert fs()['attempts/u2']['list'][-1]['skill'] == 'Listening', fs()['attempts/u2']['list'][-1]
+    all_vietnamese('my progress')
+    sign_in('t', '#teacher')
+    pg.wait_for_selector('#essays td')
+    all_vietnamese('teacher view')
+    pg.locator('#essays a').first.click()
+    pg.wait_for_selector('#m-main', state='visible')
+    all_vietnamese('marking')
+    pg.goto(url + '#progress')
+    pg.select_option('#who', 'u2')
+    all_vietnamese('a learner’s progress')
+    pg.goto(url + '#words')
+    pg.wait_for_selector('#w-table td')
+    pg.locator('#w-table button').first.click()
+    all_vietnamese('manage words')
+    assert pg.input_value('#w-pos') in ('noun', 'verb', 'adjective', 'adverb', 'phrasal verb', 'phrase')
+    pg.goto(url + '#new')
+    pg.wait_for_selector('#e-title', state='visible')
+    pg.fill('#e-title', 'Nghe 2')
+    pg.select_option('#e-skill', 'Listening')
+    pg.fill('#e-text', '1. Q?\nA. a\nB. b\nC. c\nD. d\nAnswer: A')
+    all_vietnamese('test editor')
+    pg.click('#e-save')
+    pg.wait_for_selector('#list >> text=Nghe 2')
+    assert [d['skill'] for k, d in fs().items() if d.get('title') == 'Nghe 2'] == ['Listening']
+    all_vietnamese('tests')
     assert not errors, errors
     b.close()
 print('all checks passed')
