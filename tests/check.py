@@ -11,7 +11,7 @@ export const signInWithPopup = async () => { sessionStorage.who = 'u2' };
 export const signOut = async () => { delete sessionStorage.who };''',
 'firestore': '''const data = () => JSON.parse(sessionStorage.fs || '{}'), subs = [];
 const deny = p => { const me = sessionStorage.who; if (p.startsWith('teacher') && me !== 't') throw Error('permission-denied') };
-const denyWrite = p => { if (p.startsWith('marks/') && sessionStorage.who !== 't') throw Error('permission-denied') };
+const denyWrite = p => { if (/^(marks|tests)[/]/.test(p) && sessionStorage.who !== 't') throw Error('permission-denied') };
 const snap = p => ({id: p.split('/').pop(), exists: () => p in data(), data: () => data()[p], metadata: {fromCache: false}});
 const write = (p, v) => { const d = data(); if (v) d[p] = v; else delete d[p]; sessionStorage.fs = JSON.stringify(d); subs.forEach(f => f()) };
 export const getFirestore = () => 0;
@@ -250,6 +250,76 @@ with sync_playwright() as p:
     pg.goto(url + '#vocab')
     pg.wait_for_selector('.levels')
     assert pg.locator('.levels a').count() == 1, 'progress left behind after sign-out'
+
+    # the teacher manages the words, and learners get the changed list
+    pg.goto(url + '#words')
+    pg.wait_for_selector('text=Only the teacher can change the word list.')
+    assert not pg.is_visible('#words-tab') and not pg.is_visible('#w-main')
+    pg.evaluate("sessionStorage.who = 't'")
+    pg.reload()
+    pg.click('#words-tab')
+    pg.wait_for_selector('#w-table >> text=borrow')
+    def word(**fields):
+        for k, v in fields.items():
+            pg.fill('#w-' + k, v)
+        pg.click('#w-save')
+    def levels():
+        return pg.evaluate("JSON.parse(sessionStorage.fs)['tests/vocab']?.levels")
+    for bad, why in [(dict(w='', vi='x', **{'def': 'y', 'ex': 'z'}), 'Enter the word.'), (dict(w='Queue'), 'already in B1 level 1'),
+                     (dict(w='kettle', **{'def': 'extremely tired'}), '“exhausted” already has this meaning'), (dict(**{'def': 'a pot for boiling water', 'ex': 'Two kettles.'}), 'must contain “kettle”')]:
+        word(**bad)
+        assert why in pg.inner_text('#w-err'), why
+    assert levels() is None, 'a refused word was saved'
+    word(ex='Kettle on! Put the kettle on (the big one).')
+    pg.wait_for_selector('text=Added “kettle” in B1 level 1.')
+    assert len(levels()) == 15 and len(levels()[0]['words']) == 16
+    # edit in place, then move to another level
+    pg.click('[aria-label="Edit borrow"]')
+    word(vi='mượn đồ')
+    pg.wait_for_selector('text=Saved “borrow” in B1 level 1.')
+    assert levels()[0]['words'][0]['vi'] == 'mượn đồ'
+    pg.click('[aria-label="Edit borrow"]')
+    pg.select_option('#w-to', 'b1-2')
+    word()
+    pg.wait_for_selector('text=Saved “borrow” in B1 level 2.')
+    assert [len(l['words']) for l in levels()[:3]] == [15, 16, 15]
+    remove = pg.locator('#w-table tr', has_text='chore').locator('text=Remove')
+    remove.click()
+    assert len(levels()[0]['words']) == 15, 'removed without confirming'
+    pg.click('text=Confirm remove')
+    pg.wait_for_selector('text=Removed “chore”.')
+    # levels: move, add, rename, delete
+    pg.click('[aria-label="Move Study and work up"]')
+    pg.wait_for_selector('text=Moved “Study and work”.')
+    assert [l['id'] for l in levels()[:2]] == ['b1-2', 'b1-1']
+    assert pg.is_disabled('[aria-label="Move Education up"]'), 'a level cannot leave its group'
+    pg.fill('#w-topic', 'Kitchn')
+    pg.click('#w-lsave')
+    pg.wait_for_selector('text=Added “Kitchn”.')
+    assert [l['title'] for l in levels()].index('Kitchn') == 5 and pg.is_visible('#w-empty')
+    pg.click('[aria-label="Rename Kitchn"]')
+    pg.fill('#w-topic', 'Kitchen')
+    pg.click('#w-lsave')
+    pg.wait_for_selector('text=Saved the new name.')
+    pg.locator('#w-levels tr', has_text='Society').locator('text=Delete').click()
+    pg.click('text=Confirm delete with 15 words')
+    pg.wait_for_selector('text=Deleted “Society”.')
+    assert len(levels()) == 15 and levels()[5]['title'] == 'Kitchen'
+    pg.goto(url + '#tests')
+    pg.wait_for_selector('#list >> text=Mine')
+    assert not pg.locator('#list >> text=Word list').count(), 'the word list shows as a test'
+    # a learner sees the new order without the empty level, keeps passed levels, and is tested on the new word
+    pg.evaluate("sessionStorage.who = 'u2'")
+    pg.goto(url + '#vocab')
+    pg.reload()
+    pg.wait_for_selector('.levels')
+    assert pg.locator('.levels li').count() == 14 and 'Kitchen' not in pg.inner_text('.stages')
+    assert pg.inner_text('.levels a').startswith('Level 1: Study and work') and pg.locator('.levels a').count() == 4
+    defs['a pot for boiling water'] = 'kettle'
+    asked = vocab_test('b1-1')
+    assert 'kettle' in asked and 'chore' not in asked, asked
+    for f in pg.locator('#v-quiz fieldset').all():
+        assert 'kettle on' not in f.locator('p').first.inner_text().lower() or 'What does' in f.locator('legend').inner_text(), 'the answer is in the sentence'
     assert not errors, errors
     b.close()
 print('all checks passed')
