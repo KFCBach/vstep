@@ -186,6 +186,70 @@ with sync_playwright() as p:
     pg.click('#submit')
     pg.wait_for_selector('text=0 of 1 correct: 0.0')
     pg.wait_for_selector('text=Saved to your progress.')
+
+    # vocabulary: later levels stay locked until the one before is passed, missed words come back, and guest progress moves to the account
+    pg.click('text=Sign out')
+    pg.wait_for_selector('text=Sign in with Google')
+    pg.goto(url + '#vocab')
+    pg.wait_for_selector('.levels')
+    assert pg.locator('.levels a').count() == 1 and pg.locator('.levels li').count() == 15
+    bank = pg.evaluate("""() => Object.values(VOCAB).flat().map(l => l.words.trim().split('\\n').map(x => x.split('|').map(y => y.trim())))""")
+    words = [w for level in bank for w in level]
+    assert len({w[0] for w in words}) == len(words) == 225, 'a word is used twice'
+    for w in words:
+        assert len(w) == 5 and all(w), w
+        assert len(re.findall(rf'\b{re.escape(w[0])}\b', w[4])) == 1, f'example must contain the word once: {w}'
+    defs = {w[3]: w[0] for w in words}
+    assert len(defs) == len(words), 'two words share a meaning'
+    pg.goto(url + '#vocab-b1-2-test')
+    pg.wait_for_selector('text=This level is locked')
+    def vocab_test(level, wrong=()):
+        """answers the open level's test, missing the given words or the given number of questions; returns the words asked"""
+        pg.goto(url + f'#vocab-{level}-test')
+        pg.wait_for_selector('#v-quiz')
+        asked = []
+        for f in pg.locator('#v-quiz fieldset').all():
+            legend = f.locator('legend').inner_text()
+            meaning = re.search('“(.+)”', legend)
+            word = defs[meaning[1]] if meaning else re.search('What does (.+) mean', legend)[1]
+            options = f.locator('input').evaluate_all('o => o.map(x => x.value)')
+            answer = word if meaning else next(d for d, w in defs.items() if w == word)
+            assert len(set(options)) == 4 and answer in options, options
+            miss = len(asked) < wrong if isinstance(wrong, int) else word in wrong
+            f.locator('input').nth(next(i for i, o in enumerate(options) if (o != answer) == miss)).check()
+            asked.append(word)
+        pg.click('#v-quiz [type=submit]')
+        pg.wait_for_selector('#v-result')
+        return asked
+    assert len(vocab_test('b1-1', 4)) == 15
+    assert 'not passed yet' in pg.inner_text('#v-result')
+    pg.goto(url + '#vocab')
+    assert pg.locator('.levels a').count() == 1, '11 of 15 must not open the next level'
+    vocab_test('b1-1', ['chore', 'queue'])
+    assert '13 of 15 correct: you passed' in pg.inner_text('#v-result')
+    pg.reload()
+    asked = vocab_test('b1-2')
+    assert len(asked) == 20 and {'chore', 'queue'} <= set(asked), asked
+    pg.goto(url + '#vocab')
+    assert pg.locator('.levels a').count() == 3
+    pg.click('text=Sign in with Google')
+    pg.wait_for_selector('text=Sign out')
+    pg.wait_for_function("JSON.parse(sessionStorage.fs)['attempts/u2'].vocab?.passed['b1-2'] === 100 && !localStorage['vstep-vocab']")
+    vocab_test('b1-3')
+    pg.wait_for_selector('text=Saved to your account.')
+    before = pg.evaluate("JSON.parse(sessionStorage.fs)")['attempts/u2']
+    assert before['list'], 'saving vocabulary lost the scores'
+    pg.goto(url + '#progress')
+    pg.fill('#log-score', '5')
+    pg.click('#log-btn')
+    pg.wait_for_selector('text=Score saved.')
+    after = pg.evaluate("JSON.parse(sessionStorage.fs)")['attempts/u2']
+    assert after['vocab'] == before['vocab'] and len(after['list']) == len(before['list']) + 1, 'saving a score lost the vocabulary'
+    pg.click('text=Sign out')
+    pg.wait_for_selector('text=Sign in with Google')
+    pg.goto(url + '#vocab')
+    pg.wait_for_selector('.levels')
+    assert pg.locator('.levels a').count() == 1, 'progress left behind after sign-out'
     assert not errors, errors
     b.close()
 print('all checks passed')
