@@ -228,6 +228,9 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 .essay{white-space:pre-wrap;overflow-wrap:anywhere}.card .essay{color:var(--ink)}#h-list details+details{margin-top:12px}#h-list summary{cursor:pointer;font-weight:600;min-height:28px}
 #view-vocab .quiz{max-width:760px}.quiz fieldset p{margin:0 0 6px}.quiz-result{margin:24px 0;border-top:8px solid var(--s3);scroll-margin-top:calc(var(--navh,60px) + 16px)}
 .why{display:block;font-weight:400}#view-class li{max-width:65ch}#view-class .levels li{max-width:none}#view-class .grid{margin-top:24px}.card ol,.card ul{margin:0;padding-left:1.3em}.card li+li{margin-top:6px}
+#dict{position:fixed;z-index:20;inset:auto 0 0;max-height:45vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px 12px 0 0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:0 0 24px #0a3b4133}
+@media (min-width:700px){#dict{inset:auto;width:400px;border-radius:12px}}
+#dict .top{display:flex;justify-content:space-between;align-items:center;gap:12px}#dict h2{margin:0;font-size:1.3rem;overflow-wrap:anywhere}#dict h3{margin:16px 0 4px;font-size:1.05rem}#dict p{margin:4px 0}#dict ul{margin:4px 0 12px;padding-left:1.2em}#dict li+li{margin-top:8px}#dict li p{color:var(--muted)}
 #view-class .options{padding-left:1.3em}#view-class summary{min-height:44px;padding:10px 0;font-weight:600;color:var(--accent);cursor:pointer}
 </style>
 <div id="view-tests" class="wrap" hidden>
@@ -349,6 +352,7 @@ Audio: audio/part-1.mp3
 <p id="empty">Take a test or add a score to start your history.</p>
 <div class="scroll"><table id="history"></table></div>
 </div>
+<div id="dict" role="region" aria-label="Dictionary" aria-live="polite" hidden></div>
 <script src="firebase-config.js"></script>
 <script src="vocab.js"></script>
 <script src="lessons.js"></script>
@@ -496,7 +500,7 @@ function openTest(t){
   $('view-run').replaceChildren(
     el('h1',{},t.title),
     changed&&Object.keys(s.a||{}).length?el('p',{role:'status'},el('b',{},'Your teacher changed this test, so it starts again.')):'',
-    el('p',{},el('b',{},'Time: '+t.minutes+' minutes. '+questions().length+' questions, 1 point each.'),' Choose one answer for each question. Do not use a dictionary.'),
+    el('p',{},el('b',{},'Time: '+t.minutes+' minutes. '+questions().length+' questions, 1 point each.'),' Choose one answer for each question. Highlight a word to look it up. The real exam does not allow a dictionary.'),
     el('p',{},'Practice material, not real exam questions. Your score is saved to your progress when you submit.'),
     el('button',{type:'button',id:'go',textContent:'Start '+t.minutes+'-minute timer',onclick(){st.end=Date.now()+t.minutes*6e4;save();paint()}}),
     el('div',{id:'result',role:'status',tabIndex:-1}),form);
@@ -714,13 +718,84 @@ function lesson(i){
     el('h2',{},'Worked example'),el('p',{},'Choose your answer first, then open the explanation.'),
     el('section',{className:'passage'},el('article',{tabIndex:0,'aria-label':'Example text'},paras(ex.text)),el('div',{},el('p',EN,el('b',{},rich(ex.q[0]))),el('ul',{className:'options'},o.map(x=>el('li',EN,x.t))),
       el('details',{},el('summary',{},'Show the answer and the thinking'),el('p',{},el('b',{},'Answer: '+right)),both('p',ex.think),el('ul',{className:'options'},o.map(x=>el('li',{},el('b',EN,x.t+': '),x.why)))))),
-    el('h2',{},'Practice'),
+    el('h2',{},'Practice'),el('p',{},'Highlight a word to look it up.'),
     ...quiz(sets,body,answers,n=>{sets[n].querySelectorAll('label span').forEach((s,j)=>s.append(el('small',{className:'why',translate:true},whys[n][j])));return[]},(n,pass)=>({
       title:pass?'lesson passed':'not passed yet',
       text:pass?'Read the notes under the questions you missed, then go on.':'You need '+Math.ceil(sets.length*PASS)+' correct answers to pass. Read the notes under each answer, look at the method again, then try once more.',
       links:[pass?(next?el('a',{className:'btn',href:'#class-'+next.id},'Next: '+next.title):''):el('button',{type:'button',textContent:'Try again',onclick(){vShown=null;renderClass();scrollTo(0,0)}}),el('a',{href:'#class'},'All lessons')],
       news:pass&&{passed:{[l.id]:Math.round(n/sets.length*100)}}})));
 }
+
+/* ---------- dictionary ---------- */
+// highlighting a word in an exam text or question looks it up in dictionary/, one file per first letter
+const IRREGULAR=Object.fromEntries(('am:be is:be are:be was:be were:be been:be has:have had:have does:do did:do done:do goes:go went:go gone:go said:say made:make took:take taken:take came:come saw:see seen:see knew:know known:know got:get gotten:get gave:give given:give found:find thought:think told:tell became:become left:leave felt:feel brought:bring began:begin begun:begin kept:keep held:hold wrote:write written:write stood:stand heard:hear meant:mean met:meet ran:run paid:pay sat:sit spoke:speak spoken:speak lay:lie lain:lie led:lead grew:grow grown:grow lost:lose fell:fall fallen:fall sent:send built:build understood:understand drew:draw drawn:draw broke:break broken:break spent:spend rose:rise risen:rise drove:drive driven:drive bought:buy wore:wear worn:wear chose:choose chosen:choose ate:eat eaten:eat flew:fly flown:fly forgot:forget forgotten:forget forgave:forgive forgiven:forgive froze:freeze frozen:freeze hid:hide hidden:hide rode:ride ridden:ride rang:ring rung:ring sang:sing sung:sing sank:sink sunk:sink shook:shake shaken:shake stole:steal stolen:steal swam:swim swum:swim swept:sweep taught:teach threw:throw thrown:throw tore:tear torn:tear woke:wake woken:wake won:win slept:sleep sold:sell shot:shoot sought:seek dealt:deal dug:dig drank:drink drunk:drink fed:feed fought:fight fled:flee hung:hang laid:lay lent:lend lit:light bent:bend bit:bite bitten:bite blew:blow blown:blow bound:bind bred:breed caught:catch crept:creep dreamt:dream learnt:learn burnt:burn spelt:spell spilt:spill spun:spin sprang:spring sprung:spring stuck:stick stung:sting struck:strike strove:strive striven:strive swore:swear sworn:swear swung:swing wept:weep wound:wind withdrew:withdraw withdrawn:withdraw overcame:overcome undertook:undertake undertaken:undertake arose:arise arisen:arise bore:bear borne:bear beaten:beat shone:shine shrank:shrink shrunk:shrink showed:show shown:show slid:slide dying:die lying:lie tying:tie worse:bad worst:bad further:far furthest:far men:man women:woman children:child people:person feet:foot teeth:tooth mice:mouse geese:goose lives:life leaves:leaf knives:knife wives:wife halves:half shelves:shelf thieves:thief wolves:wolf loaves:loaf themselves:themself criteria:criterion phenomena:phenomenon analyses:analysis crises:crisis hypotheses:hypothesis').split(' ').map(x=>x.split(':')));
+// the forms a word may be listed under, most likely first
+function baseForms(w){
+  const out=[IRREGULAR[w]],cut=(end,...add)=>{if(w.endsWith(end)&&w.length-end.length>1)for(const a of add)out.push(w.slice(0,-end.length)+a)};
+  cut('men','man');cut('ies','y');cut('s','');cut('es','');cut('ied','y');cut('ier','y');cut('iest','y');
+  for(const end of['ed','ing','er','est']){const m=w.match(new RegExp('(([^aeiou])\\2)'+end+'$'));if(m)cut(m[1]+end,m[1],m[2]);cut(end,'','e')}
+  return out.filter(Boolean);
+}
+const letters={};
+const letterFile=c=>letters[c]??=fetch('dictionary/'+c+'.json').then(r=>r.ok?r.json():Promise.reject(Error(r.status))).catch(e=>{delete letters[c];throw e});
+async function entry(w){const d=/^[a-z]/.test(w)?await letterFile(w[0]):{};return Object.hasOwn(d,w)?{w,parts:d[w]}:null}
+const explained=e=>e?.parts.some(p=>p[2].length);
+async function findWord(text){
+  const words=text.split(' '),last=words.length-1;
+  // "took part" is listed under "take part", and "power plants" under "power plant"
+  const forms=last?[...baseForms(words[0]).map(b=>[b,...words.slice(1)].join(' ')),...baseForms(words[last]).map(b=>[...words.slice(0,-1),b].join(' '))]:baseForms(text);
+  const own=await entry(text);let base=null,weak=null;
+  for(const f of forms){const e=await entry(f);if(explained(e)){base=e;break}weak??=e}
+  if(!explained(own))return[base||own||weak].filter(Boolean);
+  // "used" and "left" have meanings of their own, but in a text they are often the verb
+  const verb=Object.hasOwn(IRREGULAR,text)||/(?<!e)ed$|ing$/.test(text)&&text!=='evening'&&base?.parts.some(p=>p[0]==='verb');
+  return verb&&base?[own,base]:[own];
+}
+const panel=$('dict');
+let looking='',inPanel=false;
+const hideWord=()=>{looking='';inPanel=false;panel.hidden=true};
+function placePanel(range){
+  const box=range.getBoundingClientRect(),h=panel.offsetHeight,phone=innerWidth<700;
+  panel.style.left=phone?'':Math.max(8,Math.min(box.left,innerWidth-panel.offsetWidth-8))+'px';
+  panel.style.top=phone?'':Math.max(8,box.bottom+8+h<=innerHeight?box.bottom+8:box.top-h-8>=8?box.top-h-8:innerHeight-h-8)+'px';
+  if(phone&&box.bottom>innerHeight-h-16)scrollBy(0,box.bottom-innerHeight+h+16); // keep the word above the panel
+}
+const sense=([def,ex,syn])=>el('li',{},el('span',EN,def),ex&&el('p',{},el('b',{},'Example:'),' ',el('i',EN,ex)),syn?.length>0&&el('p',{},el('b',{},'Synonyms:'),' ',el('span',EN,syn.join(', '))));
+const part=(pos,vi,senses)=>[el('p',{},el('small',{},pos),' ',el('b',{lang:'vi',translate:false},vi)),senses.length>0&&el('ul',{},senses.map(sense))];
+async function showWord(text,range){
+  looking=text;
+  const draw=(w,...body)=>{
+    const slug=encodeURIComponent(w.replaceAll(' ','-')),link=(kind,name)=>el('a',{href:'https://dictionary.cambridge.org/dictionary/'+kind+'/'+slug,target:'_blank',rel:'noopener'},name);
+    panel.replaceChildren(el('div',{className:'top'},el('h2',EN,text),el('button',{type:'button',className:'ghost',onclick:hideWord},'Close')),el('div',{},body.flat()),
+      el('p',{},el('b',{},'Cambridge Dictionary:'),' ',link('english','English'),' · ',link('english-vietnamese','English–Vietnamese')),
+      el('p',{},el('small',{},el('a',{href:'dictionary/LICENSE.txt',target:'_blank',rel:'noopener'},'Sources: Wiktionary and WordNet'))));
+    panel.hidden=false;panel.scrollTop=0;placePanel(range)};
+  draw(text,el('p',{},'Looking it up…'));
+  let found;
+  try{found=await findWord(text)}catch(e){if(looking===text)draw(text,el('p',{},'The dictionary could not be loaded. Check your connection.'));return}
+  if(looking!==text)return;
+  const names=[text,...found.map(e=>e.w)],mine=ALL.flatMap(l=>l.words).find(x=>names.includes(x.w.toLowerCase()));
+  draw(found[0]?.w||text,
+    mine&&[el('h3',{},'From the Vocabulary tab'),...part(mine.pos,mine.vi,[[mine.def,mine.ex]])],
+    ...found.flatMap(e=>[(mine||e.w!==text)&&el('h3',EN,e.w),...e.parts.flatMap(p=>part(...p))]),
+    !found.length&&!mine&&el('p',{},'Not in this dictionary. Try one word, or open Cambridge below.'));
+}
+function lookUpSelection(){
+  const s=getSelection(),range=s.rangeCount?s.getRangeAt(0):null;
+  if(inPanel||panel.contains(s.anchorNode))return; // a tap in the panel clears the highlight
+  let at=range?.commonAncestorContainer;if(at?.nodeType===3)at=at.parentElement;
+  if(!range||s.isCollapsed||!at.closest('.passage [translate=no]'))return hideWord();
+  // take in the whole word when only part of it is highlighted
+  const isWord=c=>/[\p{L}'’-]/u.test(c||''),a=range.startContainer,b=range.endContainer;let i=range.startOffset,j=range.endOffset,text=s.toString();
+  if(a===b&&a.nodeType===3){const t=a.data;if(isWord(t[i]))while(isWord(t[i-1]))i--;if(isWord(t[j-1]))while(isWord(t[j]))j++;text=t.slice(i,j)}
+  text=text.replaceAll('’',"'").replace(/\s+/g,' ').toLowerCase().replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'').replace(/'s$/,'');
+  if(!text||text.length>60||text.split(' ').length>5)return hideWord();
+  if(text!==looking)showWord(text,range);
+}
+let selecting;
+document.addEventListener('selectionchange',()=>{clearTimeout(selecting);selecting=setTimeout(lookUpSelection,300)});
+document.addEventListener('pointerdown',e=>inPanel=panel.contains(e.target),true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideWord();else inPanel=false});
 
 /* ---------- writing ---------- */
 const WRITING={letter:{name:'Letter or email',min:120},essay:{name:'Essay',min:250}};
@@ -1035,7 +1110,7 @@ function refresh(){
 function route(){
   const h=location.hash.slice(1);
   document.querySelectorAll('audio').forEach(a=>a.pause());
-  vShown=null;
+  vShown=null;hideWord();
   view=h==='tests'?'tests':/^vocab(-|$)/.test(h)?'vocab':/^class(-|$)/.test(h)?'class':h==='writing'?'writing':h.startsWith('mark-')?'mark':h==='words'?'words':h==='teacher'?'teacher':h==='progress'?'progress':h==='new'?'editor':/^(test$|test-|run-)/.test(h)?'run':'pathway';
   wanted=h.startsWith('run-')?h.slice(4):view==='run'?'builtin':null;
   for(const v of['pathway','tests','class','vocab','writing','mark','words','editor','run','progress','teacher'])$('view-'+v).hidden=v!==view;
