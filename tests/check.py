@@ -89,6 +89,41 @@ with sync_playwright() as p:
         pg.click('#again')
         assert pg.inner_text('#answered') == '0 of 40 answered'
 
+    # highlighting a word in a passage looks it up
+    def highlight(word):
+        pg.evaluate("""word => { for (const a of document.querySelectorAll('#view-run article')) { const w = document.createTreeWalker(a, 4);
+            while (w.nextNode()) { const n = w.currentNode, i = n.data.indexOf(word); if (i < 0) continue;
+                n.parentElement.scrollIntoView({block: 'center'}); getSelection().setBaseAndExtent(n, i, n, i + word.length); return } } throw Error('no ' + word) }""", word)
+    def looked_up(word, *expected):
+        highlight(word)
+        pg.wait_for_selector('#dict.ask')
+        assert pg.inner_text('#dict') == 'Translate'
+        pg.click('#dict button')
+        pg.wait_for_function('t => document.querySelector("#dict:not([hidden])")?.textContent.includes(t)', arg=expected[0], timeout=5000)
+        shown = pg.inner_text('#dict')
+        assert all(t in shown for t in expected) and '[object' not in shown, (word, shown)
+    pg.goto(url + '#run-reading-1')
+    looked_up('volunteers', 'tình nguyện viên', 'without payment', 'Example:', 'Synonyms:', 'unpaid worker')
+    assert '/english-vietnamese/volunteer' in pg.get_attribute('#dict a:has-text("Vietnamese")', 'href')
+    pg.click('#dict button')
+    looked_up('olunteer', 'tình nguyện viên') # part of a word
+    looked_up('take part', 'tham gia')
+    looked_up('broken', 'vỡ', '\nbreak\n') # its own meaning and the verb
+    looked_up('neighbour', 'From the Vocabulary tab', 'hàng xóm', 'Our neighbour feeds the cat')
+    box = pg.locator('#dict').bounding_box()
+    assert box['x'] >= 0 and box['y'] >= 0 and box['x'] + box['width'] <= 1200 and box['y'] + box['height'] <= 900, box
+    pg.click('#dict h3 >> nth=0') # reading the panel does not close it
+    pg.wait_for_timeout(400)
+    assert pg.is_visible('#dict')
+    pg.click('#dict button >> text=Close')
+    assert not pg.is_visible('#dict')
+    looked_up('volunteers', 'tình nguyện viên')
+    pg.click('h1:visible')
+    pg.wait_for_selector('#dict', state='hidden')
+    looked_up('volunteers', 'tình nguyện viên')
+    pg.goto(url + '#tests')
+    assert not pg.is_visible('#dict')
+
     pg.evaluate("sessionStorage.who = 't'")
     pg.goto(url + '#teacher')
     pg.reload()
@@ -610,6 +645,11 @@ with sync_playwright() as p:
     pg.goto(url + '#test')
     passage = pg.evaluate("JSON.parse(document.querySelector('#builtin').textContent).passages[0].text.split('\\n')[0]")
     assert passage in pg.inner_text('#view-run'), 'a passage was translated'
+    highlight('morning')
+    pg.click('#dict >> text=Dịch')
+    pg.wait_for_selector('#dict >> text=buổi sáng')
+    all_vietnamese('dictionary')
+    pg.click('#dict button')
     pg.click('#go')
     pg.check('#q1D')
     pg.click('#lang')
