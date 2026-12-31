@@ -96,10 +96,15 @@ with sync_playwright() as p:
                 n.parentElement.scrollIntoView({block: 'center'}); getSelection().setBaseAndExtent(n, i, n, i + word.length); return } } throw Error('no ' + word) }""", word)
     def looked_up(word, *expected):
         highlight(word)
-        pg.wait_for_function('t => document.querySelector("#dict:not([hidden])")?.innerText.includes(t)', arg=expected[0], timeout=5000)
+        pg.wait_for_function('t => document.querySelector("#dict:not([hidden])")?.textContent.includes(t)', arg=expected[0], timeout=5000)
+        pg.click('#dict .show')
         shown = pg.inner_text('#dict')
         assert all(t in shown for t in expected) and '[object' not in shown, (word, shown)
     pg.goto(url + '#run-reading-1')
+    highlight('tailor')
+    pg.wait_for_selector('#dict >> text=making and altering garments')
+    assert 'thợ may' not in pg.inner_text('#dict'), 'Vietnamese shown before the button is pressed'
+    pg.click('#dict button >> text=Close')
     looked_up('volunteers', 'tình nguyện viên', 'without payment', 'Example:', 'Synonyms:', 'unpaid worker')
     assert '/english-vietnamese/volunteer' in pg.get_attribute('#dict a:has-text("Vietnamese")', 'href')
     pg.click('#dict button')
@@ -112,7 +117,7 @@ with sync_playwright() as p:
     pg.click('#dict h3 >> nth=0') # reading the panel does not close it
     pg.wait_for_timeout(400)
     assert pg.is_visible('#dict')
-    pg.click('#dict button')
+    pg.click('#dict button >> text=Close')
     assert not pg.is_visible('#dict')
     looked_up('volunteers', 'tình nguyện viên')
     pg.click('h1:visible')

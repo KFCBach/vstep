@@ -230,6 +230,8 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 .why{display:block;font-weight:400}#view-class li{max-width:65ch}#view-class .levels li{max-width:none}#view-class .grid{margin-top:24px}.card ol,.card ul{margin:0;padding-left:1.3em}.card li+li{margin-top:6px}
 #dict{position:fixed;z-index:20;inset:auto 0 0;max-height:45vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px 12px 0 0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:0 0 24px #0a3b4133}
 @media (min-width:700px){#dict{inset:auto;width:400px;border-radius:12px}}
+/* Vietnamese waits behind a button, unless the whole page is in Vietnamese */
+:root[lang=en] #dict:not(.vi) [lang=vi],:root[lang=vi] #dict .show,#dict.vi .show{display:none}
 #dict .top{display:flex;justify-content:space-between;align-items:center;gap:12px}#dict h2{margin:0;font-size:1.3rem;overflow-wrap:anywhere}#dict h3{margin:16px 0 4px;font-size:1.05rem}#dict p{margin:4px 0}#dict ul{margin:4px 0 12px;padding-left:1.2em}#dict li+li{margin-top:8px}#dict li p{color:var(--muted)}
 #view-class .options{padding-left:1.3em}#view-class summary{min-height:44px;padding:10px 0;font-weight:600;color:var(--accent);cursor:pointer}
 </style>
@@ -769,20 +771,21 @@ async function showWord(text,range){
     panel.replaceChildren(el('div',{className:'top'},el('h2',EN,text),el('button',{type:'button',className:'ghost',onclick:hideWord},'Close')),el('div',{},body.flat()),
       el('p',{},el('b',{},'Cambridge Dictionary:'),' ',link('english','English'),' · ',link('english-vietnamese','English–Vietnamese')),
       el('p',{},el('small',{},el('a',{href:'dictionary/LICENSE.txt',target:'_blank',rel:'noopener'},'Sources: Wiktionary and WordNet'))));
-    panel.hidden=false;panel.scrollTop=0;placePanel(range)};
+    panel.classList.remove('vi');panel.hidden=false;panel.scrollTop=0;placePanel(range)};
   draw(text,el('p',{},'Looking it up…'));
   let found;
   try{found=await findWord(text)}catch(e){if(looking===text)draw(text,el('p',{},'The dictionary could not be loaded. Check your connection.'));return}
   if(looking!==text)return;
   const names=[text,...found.map(e=>e.w)],mine=ALL.flatMap(l=>l.words).find(x=>names.includes(x.w.toLowerCase()));
   draw(found[0]?.w||text,
+    (mine||found.some(e=>e.parts.some(p=>p[1])))&&el('button',{type:'button',className:'show',onclick(){panel.classList.add('vi');placePanel(range)}},'Show Vietnamese'),
     mine&&[el('h3',{},'From the Vocabulary tab'),...part(mine.pos,mine.vi,[[mine.def,mine.ex]])],
     ...found.flatMap(e=>[(mine||e.w!==text)&&el('h3',EN,e.w),...e.parts.flatMap(p=>part(...p))]),
     !found.length&&!mine&&el('p',{},'Not in this dictionary. Try one word, or open Cambridge below.'));
 }
 function lookUpSelection(){
   const s=getSelection(),range=s.rangeCount?s.getRangeAt(0):null;
-  if(inPanel||panel.contains(s.anchorNode))return; // a tap in the panel clears the highlight
+  if(inPanel&&s.isCollapsed||panel.contains(s.anchorNode))return; // a tap in the panel clears the highlight
   let at=range?.commonAncestorContainer;if(at?.nodeType===3)at=at.parentElement;
   if(!range||s.isCollapsed||!at.closest('.passage [translate=no]'))return hideWord();
   // take in the whole word when only part of it is highlighted
