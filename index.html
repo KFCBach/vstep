@@ -57,17 +57,17 @@ header a:focus-visible{outline-color:#fff}
 <div id="view-pathway">
 <header>
 <h1>VSTEP learning pathway: B1 to C1</h1>
-<p>One VSTEP.3-5 test covers three levels. Your score out of 10 sets which one you get.</p>
+<p>One VSTEP.3-5 test covers three levels. The average of your four skill scores, rounded to the nearest 0.5, sets which one you get.</p>
 <p class="row"><a class="btn" href="#test">Take the reading test</a><a class="btn ghost" href="#stages">See the three stages</a></p>
-<div class="ruler" role="img" aria-label="Score scale: below 4.0 no level, B1 from 4.0, B2 from 6.0, C1 from 8.5">
+<div class="ruler" role="img" aria-label="Average score: below 4.0 no level, 4.0–5.5 B1 (level 3), 6.0–8.0 B2 (level 4), 8.5–10 C1 (level 5)">
 <div class="b0"><b>0</b><span>no level below 4.0</span></div>
-<div class="b1"><b>B1</b><span>from 4.0</span></div>
-<div class="b2"><b>B2</b><span>from 6.0</span></div>
-<div class="c1"><b>C1</b><span>from 8.5</span></div>
+<div class="b1"><b>B1</b><span>level 3: 4.0–5.5</span></div>
+<div class="b2"><b>B2</b><span>level 4: 6.0–8.0</span></div>
+<div class="c1"><b>C1</b><span>level 5: 8.5–10</span></div>
 </div>
 </header>
 <main>
-<p><small><a href="https://en.wikipedia.org/wiki/Vietnamese_Standardized_Test_of_English_Proficiency">Source for score bands</a></small></p>
+<p><small><a href="https://vstep.vnu.edu.vn/scores-levels/">ULIS-VNU scores and levels page</a></small></p>
 <style>
 .scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.scroll:not(:has(tr)){display:none}
 table{border-collapse:collapse;width:100%;min-width:480px}
@@ -97,9 +97,10 @@ td{font-variant-numeric:tabular-nums}
 <div class="scroll"><table>
 <tr><th>Diagnostic score</th><th>Start at</th><th>Aim for</th></tr>
 <tr><td>Below 4.0</td><td>Stage 1</td><td>B1 (4.0)</td></tr>
-<tr><td>4.0–5.9</td><td>Stage 2</td><td>B2 (6.0)</td></tr>
+<tr><td>4.0–5.5</td><td>Stage 2</td><td>B2 (6.0)</td></tr>
 <tr><td>6.0 and above</td><td>Stage 3</td><td>C1 (8.5)</td></tr>
 </table></div>
+<p>Round your score to the nearest 0.5 first, as VSTEP does: 5.8 counts as 6.0.</p>
 <p>If you score well below 3.0, build A2 basics first. This is a rule of thumb, not an official threshold.</p>
 </section>
 <style>
@@ -338,7 +339,7 @@ Audio: audio/part-1.mp3
 <p id="p-msg" role="status"></p>
 <p id="who-row" hidden><label class="field">Show progress for<select id="who"></select></label></p>
 <div class="grid" id="cards"></div>
-<p><small>Marks on each bar: B1 at 4.0, B2 at 6.0, C1 at 8.5.</small></p>
+<p><small>Marks on each bar: B1 at 4.0, B2 at 6.0, C1 at 8.5. VSTEP gives a level only for the average of all four skills, so a single skill shows the level you are on track for.</small></p>
 <form id="log" autocomplete="off" hidden>
 <h2 id="log-title">Add a score</h2>
 <p id="log-hint"></p>
@@ -424,7 +425,9 @@ const both=(tag,s)=>el(tag,{'data-en':s},rich(s));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const BUILTIN=[JSON.parse($('builtin').textContent),...(window.READING||[]).map(({src,...t})=>({...t,skill:'Reading',minutes:60,passages:parse(src).passages}))];
 const SKILLS=['Listening','Reading','Writing','Speaking'];
-const level=s=>s>=8.5?'C1':s>=6?'B2':s>=4?'B1':'Below B1';
+// VSTEP rounds every score to the nearest 0.5, and only the average of four skills earns a level
+const half=s=>Math.round(s*2)/2;
+const level=s=>(s=half(s))<4?'Below B1':'on track for '+(s>=8.5?'C1':s>=6?'B2':'B1');
 const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 let db=null,user=null,uid=null,admin=false,online=null,tests=[],tLoaded=false,attempts={},marks={},essays={},mLoaded=false,people={},names={},who=null,cur=null,st,warned=false;
 let vSaved=null,vPending=store.get('vstep-vocab'),vLoaded=false,vShown=null;
@@ -522,11 +525,11 @@ function paint(){
     f.querySelector('.mark').textContent=!st.done?'':ok?'Correct':(mine?'Incorrect.':'Not answered.')+' The answer is '+q.a+'.';
   });
   if(st.done){
-    const m=mark(),stage=m.score<4?'Stage 1 (aim for B1)':m.score<6?'Stage 2 (aim for B2)':'Stage 3 (aim for C1)';
+    const m=mark(),h=half(m.score),stage=h<4?'Stage 1 (aim for B1)':h<6?'Stage 2 (aim for B2)':'Stage 3 (aim for C1)';
     $('result').replaceChildren(el('h2',{},m.right+' of '+m.total+' correct: '+m.score.toFixed(1)+' out of 10'),
       cur.skill==='Reading'?el('p',{},el('b',{},'Start reading at '+stage+'.')):'',
       el('p',{},m.per.map((n,i)=>'Passage '+(i+1)+': '+n+'/'+cur.passages[i].qs.length).join(' · ')),
-      el('p',{},'A rough placement, not official VSTEP scoring.'+(m.score>=8.5?' Confirm a C1-range score with a full-difficulty practice test.':'')),
+      el('p',{},'A rough placement, not official VSTEP scoring.'+(h>=8.5?' Confirm a C1-range score with a full-difficulty practice test.':'')),
       el('p',{id:'saved'},st.saved?'Saved to your progress.':el('button',{type:'button',textContent:'Save score to progress',onclick:record})));
   }
   tick();
