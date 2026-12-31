@@ -70,6 +70,25 @@ with sync_playwright() as p:
     pg.wait_for_selector('text=Sign in with Google')
     assert pg.evaluate('localStorage.getItem("vstep-reading")') is None, 'answers left behind'
 
+    # the shipped Reading tests work signed out
+    for t in pg.evaluate('window.READING'):
+        parts = t['src'].split('## ')[1:]
+        qs = [{'o': [m[k] for k in 'abcd'], 'a': m['key']} for m in re.finditer(r'^\d+\. .+\nA\. (?P<a>.+)\nB\. (?P<b>.+)\nC\. (?P<c>.+)\nD\. (?P<d>.+)\nAnswer: (?P<key>[A-D])$', t['src'], re.M)]
+        assert [len(re.findall('^Answer:', x, re.M)) for x in parts] == [10] * 4 and len(qs) == 40, t['id']
+        assert 1900 <= sum(len(re.split(r'\n\d+\. ', x)[0].split('\n', 1)[1].split()) for x in parts) <= 2500, t['id']
+        assert all(len(set(q['o'])) == 4 for q in qs), t['id']
+        assert all(7 <= sum(q['a'] == a for q in qs) <= 13 for a in 'ABCD'), t['id']
+        longest = sum(len(q['o']['ABCD'.index(q['a'])]) > max(len(o) for o in q['o'] if o != q['o']['ABCD'.index(q['a'])]) for q in qs)
+        assert longest <= 14, f"{t['id']}: the right answer is the longest one {longest} times"
+        pg.goto(url + '#tests')
+        pg.click(f'article:has-text("{t["title"]}") >> text=Take test')
+        for i, q in enumerate(qs, 1):
+            pg.check(f"#q{i}{q['a']}")
+        pg.click('#submit')
+        pg.wait_for_selector('text=40 of 40 correct: 10.0 out of 10')
+        pg.click('#again')
+        assert pg.inner_text('#answered') == '0 of 40 answered'
+
     pg.evaluate("sessionStorage.who = 't'")
     pg.goto(url + '#teacher')
     pg.reload()

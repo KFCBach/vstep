@@ -351,6 +351,7 @@ Audio: audio/part-1.mp3
 <script src="firebase-config.js"></script>
 <script src="vocab.js"></script>
 <script src="lessons.js"></script>
+<script src="reading.js"></script>
 <script src="vi.js"></script>
 <script>
 // GitHub Pages has no Claude runtime: this offers the page the same db and user calls, backed by Firebase
@@ -421,7 +422,7 @@ const EN={lang:'en',translate:false};
 // a lesson text with a Vietnamese version, found by its English wording
 const both=(tag,s)=>el(tag,{'data-en':s},rich(s));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const BUILTIN=JSON.parse($('builtin').textContent);
+const BUILTIN=[JSON.parse($('builtin').textContent),...(window.READING||[]).map(({src,...t})=>({...t,skill:'Reading',minutes:60,passages:parse(src).passages}))];
 const SKILLS=['Listening','Reading','Writing','Speaking'];
 const level=s=>s>=8.5?'C1':s>=6?'B2':s>=4?'B1':'Below B1';
 const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
@@ -480,7 +481,7 @@ function openTest(t){
     el('div',{},p.qs.map(q=>{const num=++n;return el('fieldset',{id:'f'+num},el('legend',EN,el('b',{},num+'. '),rich(q.q)),
       q.o.map((o,j)=>{const L='ABCD'[j];return el('label',{},el('input',{type:'radio',id:'q'+num+L,name:'q'+num,value:L,checked:st.a[num]===L}),el('span',EN,L+'. ',rich(o)))}),el('p',{className:'mark'}))}))));
   const form=el('form',{id:'quiz',autocomplete:'off'},passages,
-    el('p',{},el('button',{type:'submit',id:'submit',textContent:'Submit and see score'}),' ',el('button',{type:'button',id:'again',textContent:'Try again',onclick(){store.del(stateKey(cur.id));openTest([BUILTIN,...tests].find(x=>x.id===cur.id)||cur);scrollTo(0,0)}})),
+    el('p',{},el('button',{type:'submit',id:'submit',textContent:'Submit and see score'}),' ',el('button',{type:'button',id:'again',textContent:'Try again',onclick(){store.del(stateKey(cur.id));openTest([...BUILTIN,...tests].find(x=>x.id===cur.id)||cur);scrollTo(0,0)}})),
     el('p',{id:'warn',role:'alert'}));
   form.onchange=e=>{st.a[e.target.name.slice(1)]=e.target.value;warned=false;$('warn').textContent='';save();count()};
   // one recording at a time; play events do not bubble, so listen on the way down
@@ -547,10 +548,10 @@ function finish(){const{title,skill,minutes,passages}=cur;st.test={title,skill,m
 function renderTests(){
   const mine=people[uid]||[];
   $('new-link').hidden=!admin;
-  $('tests-msg').textContent=online===false?'Sign in to see your teacher’s tests. The built-in test works without signing in.':online===null?'Loading your tests…':'';
-  $('list').replaceChildren(...[BUILTIN,...tests].map(t=>{
+  $('tests-msg').textContent=online===false?'Sign in to see your teacher’s tests. The built-in tests work without signing in.':online===null?'Loading your tests…':'';
+  $('list').replaceChildren(...[...BUILTIN,...tests].map(t=>{
     const best=Math.max(-1,...mine.filter(a=>a.name===t.title).map(a=>a.score));
-    const own=admin&&t.id!=='builtin';
+    const own=admin&&!BUILTIN.includes(t);
     return el('article',{className:'card'},el('h3',{},t.title),
       el('p',{},t.skill+' · '+t.passages.reduce((n,p)=>n+p.qs.length,0)+' questions · '+t.minutes+' minutes'+(best>=0?' · your best '+best.toFixed(1):'')),
       el('a',{className:'btn',href:t.id==='builtin'?'#test':'#run-'+t.id},'Take test'),
@@ -927,7 +928,7 @@ $('editor').onsubmit=async e=>{
   if(err)return msg(err);
   const minutes=Math.round(+$('e-min').value);
   if(!(minutes>=1&&minutes<=240))return msg('Enter a time from 1 to 240 minutes.');
-  if([BUILTIN,...tests].some(t=>t.title===title&&t.id!==editing))return msg('Another test already has this title.');
+  if([...BUILTIN,...tests].some(t=>t.title===title&&t.id!==editing))return msg('Another test already has this title.');
   const doc={title,skill:$('e-skill').value,minutes,passages,src,at:Date.now()};
   if(new Blob([JSON.stringify(doc)]).size>250000)return msg('This test is too large to save. Split it in two.');
   if(!db)return msg('Saving is not available here. Your draft is kept in this browser.');
@@ -1021,7 +1022,7 @@ function refresh(){
   if(view==='editor'){$('editor').hidden=!admin;$('e-no').hidden=admin||online===null}
   // a saved test opens once its data arrives; an open one is never redrawn under the learner
   if(view==='run'&&wanted){
-    const t=[BUILTIN,...tests].find(x=>x.id===wanted);
+    const t=[...BUILTIN,...tests].find(x=>x.id===wanted);
     if(cur?.id===wanted){if(t&&t.at!==cur.at&&!st.done&&!st.end&&!Object.keys(st.a).length)openTest(t)}
     else if(t)openTest(t);else{cur=null;$('view-run').replaceChildren(el('p',{},online===null?'Loading the test…':'This test is not available.'))}
   }
