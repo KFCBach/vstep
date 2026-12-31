@@ -1,6 +1,7 @@
-// Classroom lessons, in teaching order. All texts and questions are written for this site: never paste in real exam material.
+// Classroom lessons, in teaching order for each skill. All texts and questions are written for this site: never paste in real exam material.
 // A question is [question, right answer, wrong, wrong, wrong]; each answer is "text | why it is right or wrong".
 // The right answer always comes first here; the page shuffles the answers. [A] to [D] answers keep their order.
+// Lessons whose id starts with l- are Listening: each text is the script of audio/<id>-<n>.mp3, where 0 is the example. Change a text, and its recording must be made again.
 // Learners' progress is stored by id: never change or reuse an id. **Two stars** make bold text.
 window.LESSONS = [
 {id: 'r-format', band: 'B1', title: 'How the Reading paper works',
@@ -268,6 +269,147 @@ Two years ago she left accounting and opened a shop. She earns slightly less, sh
 [`What is the main idea of the story?`, `An old skill gave Ha friends and a new life | Repairing clothes joins every paragraph after the first.`, `Accounting is a poor choice of job | She left it, but the text does not judge the job.`, `Ha’s English was weak at the office | True, but too narrow.`, `Life abroad is difficult for everyone | Too broad: this is one person’s story.`],
 [`Which title is best?`, `The tailor who found her street | It joins her old skill and the people she came to know.`, `How to repair a winter coat | The text gives no instructions.`, `Earning more money abroad | She earns slightly less.`, `Learning English in an office | Her English improved at home, not at the office.`],
 [`Which sentence is closest to the main point?`, `She earns slightly less, but she knows the name of everyone on the street. | It shows what she gained and what it cost.`, `She studied accounting and found work in an office. | This is only the start of the story.`, `One winter a neighbour asked her to repair a coat, then another came, and another. | This is one event that starts the change.`, `She planned to forget her old job as a tailor. | The story shows the opposite happening.`]]}]},
+
+{id: 'r-notices', band: 'B1', title: `Notices, leaflets and timetables`,
+seen: `Finding facts in everyday texts is part of the B1 level description in a published course book. The two sample papers we studied use longer passages; this is a first step for detail questions.`,
+learn: `You do not read a notice from the first word to the last. You **look for one thing**: a time, a price, a rule or a place.
+
+Look at the **layout** first. Headings, bold words, numbers and lines tell you where each kind of information is.
+
+Then find the **small words that change the rule**: “only”, “except”, “unless”, “until”, “at least”, “from”.
+
+Notices leave words out. “Closed Mondays” means “We are closed on Mondays”.`,
+steps: [`Read the question and decide what you need: a time, a price, a rule.`, `Jump to the right heading or line.`, `Read that line slowly, with its small words.`, `Check the rest for an exception.`],
+traps: [`Stopping before the line that says “except”.`, `Using the adult price for a child, or the weekday time for Sunday.`, `Mixing up “until” and “from”.`],
+example: {text: `**RIVERSIDE POOL**
+
+**Open:** Monday to Friday 6.30–21.00, weekends 8.00–18.00
+
+**Tickets:** adults £5, under 16s £3, under 4s free
+
+Children under 8 must swim with an adult. Tuesday evenings from 19.00: adults only.`,
+q: [`Can a 14-year-old swim alone at 19.30 on a Tuesday?`, `No, because only adults may swim then | “Tuesday evenings from 19.00: adults only.”`, `No, because the pool is closed | On Tuesdays it is open until 21.00.`, `Yes, if he pays £3 | The price is right, but not the time.`, `Yes, because he is over 8 | This rule is right, but there is another one for Tuesdays.`],
+think: `Three lines are useful: the opening hours, the rule about age 8, and the exception on Tuesday. The last line decides.`},
+practice: [
+{text: `**HILLTOP CYCLE HIRE**
+
+**Prices:** half a day £12, full day £18, helmet included. Child seat £4 extra.
+
+**You need:** a passport or driving licence, and a phone number. Bring a bank card, as we do not take cash.
+
+**Returning your bike:** by 17.30. For every half hour after that, you pay £5.
+
+**Going further?** Ask us for a free map. Please do not take the bikes onto the beach, because salt water damages them.
+
+Closed from November to February.`, qs: [
+[`How much does a full day with a child seat cost?`, `£22 | £18 and £4 extra.`, `£18 | This leaves out the child seat.`, `£16 | This is half a day with a child seat.`, `£23 | This adds a late charge, not a seat.`],
+[`How can customers pay?`, `By card only | “Bring a bank card, as we do not take cash.”`, `In cash only | They do not take cash.`, `By card or in cash | Cash is not possible.`, `By phone | They only need the number.`],
+[`What happens if you return the bike at 18.30?`, `You pay £10 more | 18.30 is two half hours after 17.30.`, `You pay £5 more | This is for one half hour.`, `You pay for a full day | The notice does not say this.`, `You lose your passport | The passport is only shown.`]]},
+{text: `**GREENFIELD COLLEGE: OPEN DAY, SATURDAY 14 MAY**
+
+**10.00** Welcome talk, main hall (repeated at 12.00)
+
+**10.30–13.00** Visit the classrooms and talk to teachers
+
+**11.00** Tour of the sports centre. Places are limited, so sign up at the front desk.
+
+**12.30** Student concert, garden (music room if wet)
+
+There is no parking at the college. A free bus leaves the station every 20 minutes from 9.30. Lunch is not provided, but the café is open all day.`, qs: [
+[`What must you do to see the sports centre?`, `Put your name down | “Sign up at the front desk.”`, `Come at 10.00 | The tour is at 11.00.`, `Buy a ticket | No ticket is mentioned.`, `Hear the talk first | The notice does not ask for this.`],
+[`Where will the concert be if it rains?`, `In the music room | “Music room if wet.”`, `In the garden | This is for dry weather.`, `In the main hall | The talks are there.`, `In the café | The café is for food.`],
+[`What is true of the open day?`, `You can hear the welcome talk twice | “Repeated at 12.00.”`, `You can park at the college | “There is no parking.”`, `You will get a free lunch | “Lunch is not provided.” The bus is free.`, `You can talk to teachers all day | This ends at 13.00.`]]}]},
+
+{id: 'r-letters', band: 'B1', title: `Personal letters and instructions`,
+seen: `Reading letters and simple instructions is part of the B1 level description in a published course book. We did not see either in the sample papers. The letters also help you with Writing Task 1.`,
+learn: `In a **personal letter**, look for three things: **what happened**, **how the writer feels**, and **what the writer wants from you**.
+
+Feelings may be said directly (“I was so disappointed”) or shown (“I read your card three times”).
+
+Wishes and requests: “I’d love to …”, “I wish …”, “Could you …?”, “Let me know if …”. When you reply to a letter, you must answer **every one** of them.
+
+In **instructions**, each verb is one action. Check the order (“before”, “until”, “once”) and the warnings (“never”, “do not”, “make sure”).`,
+steps: [`Letter: mark each event, each feeling and each question.`, `Count the things that need an answer.`, `Instructions: number the actions in the order you do them.`, `Read each warning twice.`],
+traps: [`Missing a question in the middle of a paragraph.`, `Taking a wish (“I wish I could come”) for a fact.`, `Doing the steps in the order you read them when “before” changes it.`],
+example: {text: `Dear Lan,
+
+Thank you for the photos of your new flat. I wish I could have been at the party, but Grandma was ill, and I didn’t want to leave her. She’s much better now and is already telling everyone what to do! I’d love to visit you in July. Would the first week suit you?
+
+Love, Mai`,
+q: [`Why did Mai miss the party?`, `She stayed with her grandmother | “Grandma was ill, and I didn’t want to leave her.”`, `She was ill herself | Her grandmother was ill.`, `She was not invited | “I wish I could have been” shows she wanted to come.`, `She was travelling in July | July is for a future visit.`],
+think: `“I wish I could have been at the party” means she was not there. The reason comes after “but”.`},
+practice: [
+{text: `Dear Tom,
+
+I’m sorry I haven’t written for so long. The new job takes all my time. The people are kind, but I’m the youngest by twenty years, and at lunch they talk about their grandchildren. I miss our Friday football more than I expected.
+
+Anyway, I’ve got some news. I’ve bought my uncle’s old boat! It needs a lot of work, and Dad thinks I’m mad. You’re good with engines, so could you come and look at it one weekend? I can’t pay you, but I can cook.
+
+By the way, did you ever hear back from the college? I’ve been hoping to see good news from you. And do you still have my blue sleeping bag? I’ll need it on the boat.
+
+Write soon,
+Jack`, qs: [
+[`How does Jack feel at work?`, `A little lonely | He is much younger than the others and misses his friends.`, `Angry with the people there | “The people are kind.”`, `Bored because there is little to do | The job takes all his time.`, `Proud to be the youngest | He gives this as a problem.`],
+[`What help does Jack want with the boat?`, `Someone to check its engine | “You’re good with engines, so could you come and look at it?”`, `Money to pay for the repairs | He talks about paying Tom, not about getting money.`, `Someone to cook on it | Jack will do the cooking.`, `Advice from his uncle | The boat was his uncle’s.`],
+[`Which question does Tom NOT need to answer?`, `Has he bought a boat? | Jack bought the boat and asks nothing about this.`, `Can he visit one weekend? | “Could you come … one weekend?”`, `Has he heard from the college? | “Did you ever hear back from the college?”`, `Does he have the sleeping bag? | “Do you still have my blue sleeping bag?”`]]},
+{text: `**YOUR NEW COFFEE MACHINE**
+
+**Before first use:** wash the glass jug and run the machine once with water only.
+
+**1.** Fill the tank with cold water. Never go above the MAX line.
+
+**2.** Put a paper filter in the holder and add coffee: one spoon for each cup.
+
+**3.** Close the lid and press ON. The light turns red. When it turns green, your coffee is ready.
+
+**4.** Do not remove the jug until the light is green, or hot water may run out.
+
+**Cleaning:** switch the machine off and let it cool for 30 minutes before you wash the holder. Do not put the machine itself in water.
+
+**If the red light flashes,** the tank is empty.`, qs: [
+[`What should you do before you make your first coffee?`, `Run the machine with only water in it | This is under “Before first use”.`, `Wash the whole machine in water | “Do not put the machine itself in water.”`, `Let it cool for 30 minutes | This is before cleaning.`, `Fill the tank above the MAX line | “Never go above the MAX line.”`],
+[`What does a flashing red light mean?`, `The machine needs water | “The tank is empty.”`, `The coffee is ready | This is a green light.`, `The machine is too hot | The text does not say this.`, `The lid is open | The lid is closed in step 3.`],
+[`When can you take the jug out?`, `When the light is green | “Do not remove the jug until the light is green.”`, `As soon as you press ON | The light is red then.`, `After 30 minutes | This time is for cleaning.`, `When hot water runs out | This is what may go wrong.`]]}]},
+
+{id: 'r-compare', band: 'B1', title: `Compare two short texts`,
+seen: `Comparing information from several sources is part of the B1 level description in a published course book. We did not see two-text questions in the sample papers. It trains restating, which many question types need.`,
+learn: `Two people write about the same thing. You need to see what they **share**, where they **differ**, and what **only one** of them says.
+
+Make a small table in your head or on paper: one line for each point, such as price, place and opinion, and one column for each text.
+
+The two texts use **different words** for the same point. “It cost a lot” and “not cheap” belong in the same line.
+
+To **restate** a text, keep the meaning and the strength, and change the words. “Most people liked it” is not “Everybody loved it”.`,
+steps: [`Read text A and list its points.`, `Read text B and put each point beside the same point in A.`, `Mark each line: same, different, or only one text.`, `For “both”, find proof in A and in B.`],
+traps: [`An option that is true for only one text.`, `Thinking that silence means disagreement. If B says nothing about the price, you do not know.`, `A restatement that is stronger than the text.`],
+example: {text: `**A.** We stayed at the Sea View for three nights. Our room was tiny, but it was spotless, and the owner drove us to the station himself.
+
+**B.** Don’t expect much space at the Sea View. Everything was very clean, though. Breakfast finished at eight, which is far too early for a holiday.`,
+q: [`What do both writers say about the hotel?`, `The rooms are small but clean | “Tiny … spotless” in A; “don’t expect much space … very clean” in B.`, `The owner is helpful | Only A says this.`, `Breakfast ends too early | Only B says this.`, `It is close to the station | A needed a lift, and B does not mention the station.`],
+think: `Line 1, size: tiny, not much space: same. Line 2, clean: spotless, very clean: same. The owner is only in A, and breakfast only in B.`},
+practice: [
+{text: `**A. Hoa, 19**
+
+I moved into a shared flat in September. I was nervous about living with strangers, and the first month was noisy. But we made some rules, and now it works well. The best thing is the money: I pay half of what a room of my own would cost. The worst thing is the kitchen, because nobody likes washing up.
+
+**B. Duc, 21**
+
+After a year in a shared flat, I’ve rented a small room by myself. It’s more expensive, and I have to work on Saturdays to pay for it. I still think it was the right choice. In the flat I could never study in the evenings, and somebody always left dirty plates in the sink. I do miss having someone to talk to, though, so I go back there for dinner most Sundays.`, qs: [
+[`What problem do both writers mention about sharing a flat?`, `Dirty dishes | “Nobody likes washing up” in A; “dirty plates in the sink” in B.`, `Living with strangers | Only Hoa was nervous about this.`, `Working at weekends | Duc works to pay for his own room.`, `The high price | Both say that sharing is cheaper.`],
+[`What do the writers agree about?`, `Living alone costs more | Hoa pays half; Duc’s room is “more expensive”.`, `Rules can solve the noise problem | Only Hoa says this.`, `Living alone is the best choice | Only Duc chose this.`, `Shared flats are too noisy to live in | Hoa’s flat works well now.`],
+[`Which sentence best restates Duc’s opinion?`, `He is glad he moved, but he misses the company | “The right choice”, but “I do miss having someone to talk to”.`, `He is sorry he moved and wants to go back | He goes back only for dinner.`, `He is completely happy and never sees his old flatmates | He goes back most Sundays.`, `He moved mainly because he wanted to save money | His new room costs more.`]]},
+{text: `**A. From a town newspaper**
+
+The council plans to close Bridge Street to cars from May. “Children will be able to walk to school safely, and the air will be cleaner,” says council member Rose Hill. Delivery vans may enter before nine in the morning.
+
+**B. A letter to the editor**
+
+I own a shoe shop in Bridge Street. I have nothing against clean air, and I walk to work myself. But most of my customers come from the villages, where there is no bus. If they can’t park near the shop, they will drive to the shopping centre instead. Before closing the street, the council should build a car park near it.
+
+Martin Cole`, qs: [
+[`What do both texts show about Rose Hill and Martin Cole?`, `Both see cleaner air as a good thing | She gives it as a reason; he has “nothing against clean air”.`, `Both want the street closed in May | He wants a car park first.`, `Both own shops in Bridge Street | Only Martin has a shop there.`, `Both are worried about village buses | Only Martin mentions the villages.`],
+[`What information is only in text B?`, `How customers travel to the shop | A says nothing about customers.`, `When the street will close | This is in text A.`, `Who may drive in the morning | This is in text A.`, `Why the council likes the plan | This is in text A.`],
+[`Which sentence best restates Martin’s view?`, `The plan could work if drivers had somewhere to park | He wants a car park “before closing the street”.`, `The street must never be closed to cars | Too strong: he asks for a car park first.`, `The shopping centre should be closed instead | He fears it; he does not ask for this.`, `People from the villages should walk | He walks himself, but he does not ask others to.`]]}]},
 
 {id: 'r-linkers', band: 'B2', title: 'Linking words and text structure',
 seen: `A skill you need for inference, sentence insertion, purpose and organisation questions.`,
@@ -605,5 +747,942 @@ practice: [
 {text: `It is minute 57. Binh has answered 36 questions on a paper test and copied 30 of them. Four questions are empty. He is also unsure about question 12: he chose B, and now he “has a feeling” that it is C, but he has found no line in the text for either.`, qs: [
 [`What should Binh do first?`, `Copy the six answers that are not on the sheet | Finished answers are worth nothing until they are on the sheet.`, `Think about question 12 again | One uncertain mark can wait.`, `Read passage 4 again to be sure of it | There are only three minutes left.`, `Check the 30 copied answers | They are already safe.`],
 [`What should he do with the four empty questions?`, `Guess all of them | A guess may win a mark; a blank cannot.`, `Leave them empty | This gives no chance of a mark.`, `Answer only one of them carefully | The other three would stay blank.`, `Write two answers for each | Every question has one right answer.`],
-[`What should he do about question 12?`, `Keep B unless he finds a line that supports C | A feeling is not a reason to change.`, `Change to C at once | He has no proof for C.`, `Leave it blank | He would lose his chance of a mark.`, `Choose D instead, because B and C are both uncertain | He has no reason to choose D.`]]}]}
+[`What should he do about question 12?`, `Keep B unless he finds a line that supports C | A feeling is not a reason to change.`, `Change to C at once | He has no proof for C.`, `Leave it blank | He would lose his chance of a mark.`, `Choose D instead, because B and C are both uncertain | He has no reason to choose D.`]]}]},
+
+// ---------- Listening ----------
+{id: 'l-format', band: 'B1', title: `How the Listening paper works`,
+seen: `The three parts and 35 questions come from the published exam format. “Played once” comes from the instructions in two universities’ sample papers.`,
+learn: `The Listening paper has **3 parts** and **35 questions**, and takes about 40 minutes. Every question has four options and one right answer.
+
+**Part 1** has 8 short announcements or messages, with 1 question each. **Part 2** has 3 conversations, with 4 questions each. **Part 3** has 3 talks, with 5 questions each.
+
+You hear each recording **once**. So the work starts before the sound does: read the questions first, and know what you are waiting for.
+
+In these lessons, play each recording once and answer. After you submit, the script opens. Then listen again with the script and find what you missed.`,
+steps: [`Read the question and underline its key words.`, `Look quickly at the four options. What is different between them?`, `Listen for the meaning, not only for the words in the options.`, `Choose an answer as soon as the recording ends.`, `Not sure? Guess, then look at the next question at once.`],
+traps: [`Reading the options for the first time while the recording plays.`, `Thinking about the last question while the next answer goes past.`, `Leaving a blank. A guess can be right.`],
+example: {text: `Good morning, everyone. The library will close at five o’clock today, not at eight, because of a staff meeting. If you want to borrow books, please take them to the front desk before a quarter to five. The study rooms upstairs are already closed. Thank you.`,
+q: [`What time will the library close today?`, `At 5:00 | “Will close at five o’clock today” answers the question.`, `At 4:45 | This is the last time to borrow books.`, `At 8:00 | This is the usual time. The speaker says “not at eight”.`, `At 8:45 | This time is never said.`],
+think: `The key words are “close” and “today”. Three times are in the recording or near it, but only one goes with closing today.`},
+practice: [
+{text: `Attention, passengers. The nine thirty train to Lincoln will now leave from platform six, not platform two. The train is on time. Please have your tickets ready, because staff will check them before you go onto the platform.`, qs: [
+[`What has changed?`, `The platform | It is “platform six, not platform two”.`, `The departure time | “The train is on time.”`, `The ticket price | Tickets are checked; prices are not mentioned.`, `The destination | The train still goes to Lincoln.`]]},
+{text: `**Woman:** Hi, Ben. Are you coming to the swimming pool after class?
+
+**Man:** I’d love to, but I’ve got a dentist’s appointment at four. How long will you be there?
+
+**Woman:** Until about six. Then we’re all going to have noodles at the place next to the station.
+
+**Man:** Oh, I can make that. I’ll meet you at the restaurant.
+
+**Woman:** Great. I’ll save you a seat.`, qs: [
+[`Why can’t Ben go swimming?`, `He has to see a dentist | He has “a dentist’s appointment at four”.`, `He has a class at four | The class ends before that; four is the appointment.`, `He has to catch a train | The station only shows where the restaurant is.`, `He does not like swimming | He says “I’d love to”.`],
+[`Where will Ben meet the others?`, `At a restaurant | “I’ll meet you at the restaurant.”`, `At the pool | He cannot get there in time.`, `At the station | The restaurant is next to it.`, `At the dentist’s | He goes there alone.`]]},
+{text: `Welcome to the first meeting of the gardening club. My name is Laura, and I started this club three years ago with only four neighbours. Today we have more than forty members. We meet here every Saturday morning, and we grow vegetables for the kitchen at the local primary school. You don’t need any experience. We’ll lend you gloves and tools, and older members will show you what to do. The only thing I ask is that you wear strong shoes, because the ground can be very wet. This morning we’re going to plant tomatoes, so let’s go outside.`, qs: [
+[`What does the club do with its vegetables?`, `It gives them to a school kitchen | They grow vegetables “for the kitchen at the local primary school”.`, `It sells them on Saturdays | Saturday is the day they meet.`, `It shares them between neighbours | Neighbours started the club with her.`, `It cooks them for its members | The kitchen belongs to the school.`],
+[`What should new members bring or wear?`, `Strong shoes | This is “the only thing I ask”.`, `Gloves | The club lends gloves.`, `Garden tools | The club lends tools.`, `Tomato plants | They will plant tomatoes today, but nobody is asked to bring any.`],
+[`How many people belong to the club now?`, `More than forty | “Today we have more than forty members.”`, `Four | This was the number of neighbours at the start.`, `Three | The club is three years old.`, `Fourteen | This only sounds like “forty”.`]]}]},
+
+{id: 'l-words', band: 'B1', title: `Hear the words you already know`,
+seen: `A skill you need for every part of the Listening paper.`,
+learn: `You may know a word on paper and still miss it by ear. In real speech, words join together and small words almost disappear.
+
+**Linking:** a final consonant joins the next vowel. “Turn it off” sounds like “tur-ni-toff”.
+
+**Weak words:** “to”, “of”, “can”, “have” and “them” are short and quiet. The strong words carry the message. In “I can meet you at two”, you hear MEET and TWO.
+
+**Can or can’t?** “Can” is short and weak. “Can’t” is long and strong. If you are not sure, listen to the next sentence: it usually shows which one is right.
+
+**Endings:** a small “-s” or “-ed” can change the answer: “ticket” or “tickets”, “I work there” or “I worked there”.`,
+steps: [`Listen for the strong words first.`, `Put them together into a message.`, `Use grammar and the next sentence to check the small words.`, `After you submit, listen again and read the script aloud with the speaker.`],
+traps: [`Stopping at one unknown sound and losing the rest of the sentence.`, `Hearing “can” when the speaker says “can’t”.`, `Missing “used to”, which means the fact is no longer true.`],
+example: {text: `Hi, Sam, it’s Nina. I’ve picked up your parcel, but I can’t drop it off tonight, because my car’s still at the garage. Can you come and get it? I’ll be in all evening.`,
+q: [`What does Nina want Sam to do?`, `Collect the parcel | “Come and get it” means collect it.`, `Send her a parcel | Nina already has Sam’s parcel.`, `Wait at home tonight | Nina will be in all evening, not Sam.`, `Take her car to the garage | The car is already there.`],
+think: `The words run together: “picked up”, “drop it off”, “come and get it”. The reason after “can’t” helps: with no car, Nina cannot bring it.`},
+practice: [
+{text: `I’m sorry, but you can’t leave your bikes in front of the main entrance. You can leave them behind the building, next to the café. It’s free, and there’s a camera there.`, qs: [
+[`Where can people leave their bikes?`, `Behind the building | “You can leave them behind the building.”`, `In front of the entrance | The speaker says “you can’t” about this place.`, `Inside the café | The place is next to the café.`, `Nowhere near here | There is a free place behind the building.`]]},
+{text: `My sister used to work at the airport, but she got tired of the night shifts. She’s a receptionist at a hotel in the old town now, and she walks to work.`, qs: [
+[`Where does the speaker’s sister work now?`, `At a hotel | She is “a receptionist at a hotel … now”.`, `At an airport | “Used to” means this is no longer true.`, `At a town museum | The hotel is in the old town; no museum is mentioned.`, `At a hospital | The night shifts were at the airport.`]]},
+{text: `Before you leave the room, please turn off the lights, but leave the computers on. They need to update tonight. And don’t forget to shut the windows, as it’s going to rain.`, qs: [
+[`What should people NOT turn off?`, `The computers | “Leave the computers on.”`, `The lights | These must be turned off.`, `The fans | Fans are not mentioned.`, `The heating | Heating is not mentioned.`]]},
+{text: `**Man:** Did you manage to get the tickets for the match?
+
+**Woman:** I got one. There was only one left, so I’ve given it to my brother. He’s a bigger fan than I am.
+
+**Man:** That’s kind of you. We could watch it at my place, then.
+
+**Woman:** I’d like that. I’ll bring some snacks.`, qs: [
+[`How many tickets did the woman buy?`, `One | “I got one. There was only one left.”`, `None | She got the last one.`, `Two | There was only one left.`, `Three | No number like this is said.`],
+[`Who will use the ticket?`, `The woman’s brother | “I’ve given it to my brother.”`, `The woman | She will watch at the man’s place.`, `The man | He will watch the match at home.`, `The man’s friend | No friend is mentioned.`]]},
+{text: `I should have taken an umbrella this morning. The forecast said it would stay dry all day, so I left it at home. Look at me now!`, qs: [
+[`What do we learn about the speaker?`, `He got wet | “I should have taken an umbrella” means he did not, and now he regrets it.`, `He lost his umbrella | He left it at home on purpose.`, `He used an umbrella | “Should have” means it did not happen.`, `He missed the forecast | He heard it, but it was wrong.`]]}]},
+
+{id: 'l-predict', band: 'B1', title: `Use the question before you listen`,
+seen: `A skill you need for every part of the Listening paper.`,
+learn: `You hear the recording once, but you can read the question before it starts. Those seconds tell you **what to wait for**.
+
+Look at the **question word**. “Where” needs a place, “why” needs a reason, “how much” needs a price.
+
+Look for a **limit**: “today”, “first”, “this year”, “the woman”. It tells you which fact to keep. The other facts are there to confuse you.
+
+Look at the options. Four prices? Get ready for more than one number. Four verbs? Listen for an action.`,
+steps: [`Find the question word and the limit.`, `Say in your head what you need: “a place, for tomorrow”.`, `Think of other words for the options.`, `While you listen, keep the fact that fits the limit.`],
+traps: [`Deciding on the answer from common sense before you listen.`, `Forgetting the limit and choosing the usual time instead of today’s time.`, `Trying to learn all the options by heart.`],
+example: {text: `Hello, this is a message for Mrs Lane from Green Street Garage. Your car is ready. We’re open until six on weekdays, but tomorrow is Saturday, so we’ll close at noon. The repair cost eighty pounds, and you can pay by card when you come.`,
+q: [`When does the garage close tomorrow?`, `At 12:00 | Tomorrow is Saturday, and it closes “at noon”.`, `At 6:00 | This is the weekday time.`, `At 8:00 | Eighty is the price.`, `It is closed all day | It is open in the morning.`],
+think: `Before listening: “when” and “tomorrow”, so wait for a time that belongs to tomorrow. “Until six” comes first, but it is for weekdays.`},
+practice: [
+{text: `Welcome to Bell’s Bakery. All our bread is half price after five o’clock today. Cakes are not in the sale, but if you buy two, you’ll get a free coffee.`, qs: [
+[`What can customers get for half price today?`, `Bread | “All our bread is half price after five.”`, `Cakes | “Cakes are not in the sale.”`, `Coffee | Coffee is free with two cakes.`, `Sandwiches | Sandwiches are not mentioned.`]]},
+{text: `Good evening, and welcome to the City Theatre. Tonight’s play starts at seven thirty and lasts for two and a half hours, with a break of twenty minutes. Food and drinks are not allowed in the hall, but the bar on the first floor is open now and during the break.`, qs: [
+[`How long is the break?`, `20 minutes | “With a break of twenty minutes.”`, `12 minutes | This only sounds a little like “twenty”.`, `30 minutes | Thirty is part of the starting time.`, `150 minutes | This is the length of the play.`],
+[`Where can people eat and drink?`, `On the first floor | The bar there is open.`, `In the hall | Food and drinks are not allowed there.`, `Outside the theatre | Nothing is said about this.`, `On the ground floor | The bar is on another floor.`]]},
+{text: `**Woman:** How was the job interview?
+
+**Man:** The questions were fine, but I got there ten minutes late.
+
+**Woman:** Oh no. Was it the traffic?
+
+**Man:** No, the roads were empty. I went to their old office, and they’d moved to the next street.
+
+**Woman:** Did they mind?
+
+**Man:** They were very nice about it. They’re going to phone me on Thursday.`, qs: [
+[`Why was the man late?`, `He went to the wrong place | He went to the old office.`, `He was stuck in traffic | “No, the roads were empty.”`, `He got up too late | He does not say this.`, `He had the wrong day | It was the right day.`],
+[`What will happen on Thursday?`, `The company will call him | “They’re going to phone me on Thursday.”`, `He will have another interview | No second interview is mentioned.`, `He will start work | He does not have the job yet.`, `The office will move | It has already moved.`]]},
+{text: `Students, a quick word about the trip to the science museum. We usually go by train, but this year we’ve hired a coach. It leaves from the school gate at eight. Bring a packed lunch, because the museum café is being repaired.`, qs: [
+[`How will the students travel this year?`, `By coach | “This year we’ve hired a coach.”`, `By train | “Usually” means other years.`, `By car | Cars are not mentioned.`, `On foot | They only meet at the school gate.`]]}]},
+
+{id: 'l-numbers', band: 'B1', title: `Numbers, times, dates and prices`,
+seen: `Detail is named in the exam format. Times, dates and amounts come up in the sample papers of two universities.`,
+learn: `A recording often has **two or three numbers**, and the options use all of them. Hearing a number is not enough. You must know what it belongs to.
+
+**-teen or -ty?** In “thirTEEN” the end is strong and long. In “THIRty” the beginning is strong and the end is short.
+
+**Times:** “half past six” is 6:30, “a quarter to six” is 5:45, and “ten past six” is 6:10. With “to”, the hour has not come yet.
+
+**Small sums:** sometimes you must add or take away. “It starts at nine and lasts ninety minutes” means it ends at 10:30.`,
+steps: [`Check what the question needs: a start, an end, a price for one, or a total.`, `Write each number with a one-word label: “9 open, 5 close”.`, `Listen for a change: “not … but …”, “now”, “instead”.`, `Do the sum if you need one, then choose.`],
+traps: [`Choosing the first number you hear.`, `Mixing up 13 and 30, or 15 and 50.`, `Hearing “a quarter to six” as a quarter past six.`],
+example: {text: `This week only, winter coats are down from ninety pounds to sixty. And if you’re a student, show us your card and we’ll take another ten pounds off.`,
+q: [`How much will a student pay for a coat this week?`, `£50 | Sixty pounds, less ten for students.`, `£60 | This is the price for other customers.`, `£80 | This takes ten from the old price.`, `£90 | This is the old price.`],
+think: `Notes: 90 old, 60 now, minus 10 student. The question says “a student”, so one more step is needed.`},
+practice: [
+{text: `The next guided tour of the castle begins at a quarter to three. Tours take forty minutes. Please wait by the large clock, and don’t be late, because we can’t let people join after the start.`, qs: [
+[`What time does the next tour start?`, `2:45 | “A quarter to three” is fifteen minutes before three.`, `3:15 | This is a quarter past three.`, `3:00 | The tour starts before three.`, `2:40 | Forty minutes is how long the tour takes.`]]},
+{text: `Hi, it’s Dan from the sports centre. You asked about the yoga class. It’s on Tuesdays, and there are thirteen people in the group at the moment, so there’s room for two more. It costs thirty pounds a month.`, qs: [
+[`How many people are in the yoga class now?`, `13 | “Thirteen people in the group at the moment.”`, `30 | This is the price in pounds.`, `15 | This would be the full class, after two more join.`, `2 | This is the number of free places.`]]},
+{text: `**Woman:** Two adults and three children, please.
+
+**Man:** That’s twelve pounds for each adult. Children under five are free. How old are yours?
+
+**Woman:** Three, eight and ten.
+
+**Man:** Then it’s six pounds each for the two older ones. That’s thirty-six altogether.
+
+**Woman:** Here you are. Is the last entry at half past four?
+
+**Man:** It was in winter. From April it’s half past five, and we close an hour later.`, qs: [
+[`How much does the woman pay?`, `£36 | “That’s thirty-six altogether.”`, `£24 | This is only the two adults.`, `£42 | This counts the youngest child, who is free.`, `£30 | This is not the total.`],
+[`How many of the children need a ticket?`, `Two | The three-year-old is free.`, `Three | Children under five do not pay.`, `One | Both older children pay.`, `None | Only children under five are free.`],
+[`What time does the place close now?`, `6:30 | The last entry is 5:30, and it closes “an hour later”.`, `5:30 | This is the last entry now.`, `4:30 | This was the last entry in winter.`, `7:30 | It closes one hour after the last entry, not two.`]]},
+{text: `Our first shop opened in 1995 with a staff of three. Ten years later we moved to this street, and last year we opened our twentieth shop.`, qs: [
+[`When did the shop move to this street?`, `In 2005 | Ten years after 1995.`, `In 1995 | This is when the first shop opened.`, `In 1998 | Three is the number of staff.`, `Last year | This is when the twentieth shop opened.`]]}]},
+
+{id: 'l-alike', band: 'B1', title: `Words that sound alike`,
+seen: `A published B1 course book teaches these distracting words. We did not confirm an example in a sample paper.`,
+learn: `Some wrong options are made from **sounds**, not from meaning. You hear a word, see a similar one, and choose too fast.
+
+**Similar sounds:** walk and work, coast and cost, live and leave, coffee and copy.
+
+**Same sound, different word:** weather and whether, wait and weight, meet and meat.
+
+**Same word, different meaning:** a “match” can be a game or a small stick for fire. You can “book” a table and read a book.
+
+**Opposites:** the speaker says “not cheap”, and an option says “cheap”. One small “not” changes everything.`,
+steps: [`Do not trust an option only because you heard the word.`, `Ask: what was the topic of the sentence?`, `Check that the option fits the topic, not only the sound.`, `Listen for “not”, “no”, “never” and “hardly”.`],
+traps: [`An option with the same word but another meaning.`, `An option with a word that only sounds the same.`, `An option that says the opposite.`],
+example: {text: `I’ve booked a table for six people at the Italian restaurant. It isn’t cheap, but the food is excellent, and it’s only a short walk from my office.`,
+q: [`What has the speaker done?`, `Arranged a meal | Booking a table means arranging to eat there.`, `Bought a book | “Booked” here means reserved.`, `Started work at a restaurant | “A short walk”, not “work”.`, `Found somewhere cheap | “It isn’t cheap.”`],
+think: `Each wrong option uses a sound or a word from the recording: booked and book, walk and work, isn’t cheap and cheap. The topic is a meal.`},
+practice: [
+{text: `I don’t mind the early start, and the people are friendly. But I live an hour away, so I walk to the station in the dark every morning. I’d like to find something closer.`, qs: [
+[`What is the speaker unhappy about?`, `The journey | The place is an hour away, and they want “something closer”.`, `The other workers | “The people are friendly.”`, `The early start | “I don’t mind the early start.”`, `The dark office | It is dark on the way to the station.`]]},
+{text: `**Man:** Do you know whether the museum is open on Mondays?
+
+**Woman:** It isn’t. It’s open every other day of the week, though.
+
+**Man:** Then let’s go on Tuesday. Shall we meet at the bank?
+
+**Woman:** Which bank? There are three in that street.
+
+**Man:** Sorry, I mean the river bank, by the old bridge.
+
+**Woman:** Oh, I see. That’s a lovely place to wait.`, qs: [
+[`What does the man ask about first?`, `Opening days | “Whether the museum is open on Mondays.”`, `The weather | He says “whether”, which means “if”.`, `Ticket prices | Prices are not mentioned.`, `The way to the museum | He asks about days, not directions.`],
+[`Where will they meet?`, `Beside a river | “The river bank, by the old bridge.”`, `Outside a bank with money machines | He means the other kind of bank.`, `In front of the museum | They will go to the museum later.`, `At the woman’s house | No house is mentioned.`]]},
+{text: `Passengers are asked not to leave their bags on the seats. The bus is full today, and some people are standing. There’s space for large bags at the back.`, qs: [
+[`What does the speaker want passengers to do?`, `Move their bags | Bags should not be on the seats; there is space at the back.`, `Leave the bus | “Leave” here means put or keep.`, `Stand at the back | The bags go to the back.`, `Show their tickets | Tickets are not mentioned.`]]},
+{text: `The hotel was hardly noisy at all, which surprised me, because it’s right on the coast road. The only problem was the cost. We paid far more than we’d planned.`, qs: [
+[`What was the problem with the hotel?`, `The price | “The only problem was the cost.”`, `The noise | “Hardly noisy at all” means it was quiet.`, `The position on the coast | “Coast” only sounds like “cost”.`, `The plan of the rooms | “Planned” is about money.`]]},
+{text: `The match has been put off until Saturday, because the ground is under water after the storm. Tickets for today can still be used then.`, qs: [
+[`What has happened?`, `A game has been moved to another day | “Put off until Saturday” means it will be played later.`, `A fire has been put out with water | “Put off” is not “put out”, and this match is a game.`, `A storm is expected on Saturday | The storm has already happened.`, `Fans must now buy new tickets for the game | Today’s tickets “can still be used”.`]]}]},
+
+{id: 'l-paraphrase', band: 'B1', title: `Same idea, different words`,
+seen: `A skill you need for every part. A 2015 training guide tells question writers to use different words from the recording.`,
+learn: `The right option usually says the same thing in **simpler or different words**. The recording says “It’s been cancelled”. The option says “It will not take place”.
+
+Wrong options often **repeat words** from the recording. So a familiar word is a reason to check, not a reason to choose.
+
+Three common changes: a **general word** (“bus” becomes “transport”), an **opposite with not** (“far” becomes “not near”), and a **phrasal verb** (“put off” becomes “delay”).`,
+steps: [`Read the options and think of another way to say each one.`, `Listen to the whole sentence, not to one word.`, `Say the message in your own simple words.`, `Choose the option that matches your words.`],
+traps: [`Choosing an option because it repeats three words from the recording.`, `Rejecting the right option because you did not hear its words.`],
+example: {text: `I’m afraid Doctor Reed is off sick today. We can offer you a time with one of her colleagues this afternoon, or you can see her next Monday.`,
+q: [`What is the caller told?`, `The doctor is not at work | “Off sick” means ill and not at work.`, `The doctor is off to see a sick person | It repeats “off” and “sick”, but the doctor is the one who is ill.`, `There are no times this afternoon | Another doctor is free this afternoon.`, `The doctor starts work at the clinic on Monday | She already works there.`],
+think: `The right option shares almost no words with the recording. The second option shares two, and it is wrong.`},
+practice: [
+{text: `I’m sorry, but we’ve run out of the vegetable soup. The tomato soup is just as good, and it doesn’t have any meat in it either.`, qs: [
+[`What does the waiter say about the vegetable soup?`, `There is none left | “We’ve run out of” it.`, `It has meat in it | “Either” shows that both soups have no meat.`, `It is better than the tomato soup | The tomato soup is “just as good”.`, `It takes a long time to cook | Cooking time is not mentioned.`]]},
+{text: `Hi, Mum. I’ve landed safely. My bag hasn’t turned up yet, but the airline thinks it’s on the next flight. I’ll ring you from the hotel.`, qs: [
+[`What is the speaker’s problem?`, `His luggage has not arrived | “My bag hasn’t turned up yet.”`, `His flight was late | He has landed; the next flight has the bag.`, `He cannot find his hotel | He will call from the hotel later.`, `He turned the wrong way | “Turned up” means arrived.`]]},
+{text: `**Woman:** What did you think of the course?
+
+**Man:** It was worth every penny. The teacher explained things so clearly.
+
+**Woman:** I thought about signing up, but I’m snowed under at work until June.
+
+**Man:** They’re running it again in September.
+
+**Woman:** Oh, that would suit me much better.`, qs: [
+[`What does the man think of the course?`, `It was good value | “Worth every penny” means the money was well spent.`, `It was too expensive | “Worth every penny” is praise.`, `It cost only a penny | The phrase is not about a real penny.`, `It was difficult to follow | The teacher was very clear.`],
+[`Why hasn’t the woman joined the course?`, `She is too busy | “Snowed under at work” means having too much work.`, `The weather is bad | “Snowed under” is not about snow here.`, `She has not signed the form | “Signing up” means joining.`, `The course is full | Nobody says this.`],
+[`When could the woman take the course?`, `In the autumn | It runs again in September, which suits her.`, `In June | June is when her busy time ends.`, `In the spring | No spring course is mentioned.`, `Next week | She is busy until June.`]]},
+{text: `The new sports hall won’t be ready in time for the start of term. Until it is, all indoor games will be cancelled. Outdoor activities will go ahead as usual.`, qs: [
+[`What are students told?`, `The hall will be finished late | It “won’t be ready in time”.`, `The hall is ready to use | It says the opposite.`, `All sport has been stopped | Outdoor activities continue.`, `The term will start later | Only the hall is late.`]]}]},
+
+{id: 'l-detail', band: 'B1', title: `Detail: people, things and actions`,
+seen: `Detail is named in the exam format. It was the most common type in the two sample papers we studied: 38 of 70 questions.`,
+learn: `A detail question asks for one fact that the speaker **says**: who, what, which, where or how.
+
+Typical questions: “What does the woman need?”, “Who will drive?”, “Which bag does he buy?”
+
+Most or all of the options may be **in the recording**. The skill is to tie each one to the right person, time or action.
+
+The questions usually follow the order of the recording. When you hear the answer to question 2, question 1 has gone.`,
+steps: [`Underline who and what the question is about.`, `Listen for each option and put a small mark: yes, no, or other person.`, `Keep the option that matches the question exactly.`],
+traps: [`A true fact about the wrong person.`, `A plan that somebody rejects.`, `Something that happened before, when the question asks about now.`],
+example: {text: `**Man:** Have you got everything for the picnic?
+
+**Woman:** Nearly. I’ve made the sandwiches, and Tom’s bringing fruit. We still need something to drink.
+
+**Man:** I’ll get some juice on the way.
+
+**Woman:** Perfect. My sister was going to bake a cake, but she hasn’t had time.`,
+q: [`What will the man bring?`, `Drinks | “I’ll get some juice on the way.”`, `Fruit | Tom is bringing this.`, `Sandwiches | The woman has made these.`, `A cake | Nobody is bringing a cake.`],
+think: `All four things are in the recording. Tie each one to a person: sandwiches and the woman, fruit and Tom, juice and the man, cake and nobody.`},
+practice: [
+{text: `Hello, this is Rosa from flat twelve. I’m going away on Friday for a week. Could you feed my cat? My neighbour usually does it, but he’s in hospital. You don’t need to water the plants, as my mother will come in for those.`, qs: [
+[`What does Rosa ask the listener to do?`, `Look after a pet | “Could you feed my cat?”`, `Water some plants | Her mother will do this.`, `Visit a neighbour | He is in hospital, but she does not ask for a visit.`, `Meet her mother | Her mother will come by herself.`]]},
+{text: `**Woman:** I’m looking for a rucksack for walking. This red one’s nice.
+
+**Man:** It is, but it isn’t waterproof. The grey one is, and it has more pockets.
+
+**Woman:** It looks heavy, though.
+
+**Man:** Try the green one, then. It’s waterproof too, and it’s the lightest we have.
+
+**Woman:** Oh, yes. That’s much better. I’ll take it.
+
+**Man:** Would you like a water bottle with it? They’re free this week.
+
+**Woman:** I’ve got one at home, thanks.`, qs: [
+[`Which rucksack does the woman buy?`, `The green one | “That’s much better. I’ll take it.”`, `The red one | It is not waterproof.`, `The grey one | She thinks it is heavy.`, `None of them | She says “I’ll take it”.`],
+[`Why does she choose it?`, `It is light | “It’s the lightest we have.”`, `It has more pockets | This is the grey one.`, `It is cheaper | Prices are not discussed.`, `It is her favourite colour | She first liked the red one.`],
+[`What does she say about the water bottle?`, `She does not need it | “I’ve got one at home, thanks.”`, `She will pay for it | The bottles are free.`, `She will come back for it | She says nothing about coming back.`, `She wants a bigger one | Size is not mentioned.`]]},
+{text: `Our school cook, Mr Price, is leaving after twenty years. The students have made him a card, and the teachers have collected money for a present. On Friday, his wife will bring a cake, and the school band will play in the dining room at one o’clock.`, qs: [
+[`What have the students done?`, `Made a card | “The students have made him a card.”`, `Collected money | The teachers did this.`, `Baked a cake | His wife will bring a cake.`, `Bought a present | The money for it is from the teachers.`],
+[`Where will the band play?`, `In the dining room | “In the dining room at one o’clock.”`, `In the playground | This place is not mentioned.`, `In the school kitchen | He works there, but the band will not play there.`, `At Mr Price’s home | The party is at school.`]]}]},
+
+{id: 'l-place', band: 'B1', title: `Where are they, and who is speaking?`,
+seen: `A published B1 course book teaches questions on place, speaker and activity. We did not find them in the two sample papers we studied.`,
+learn: `Some questions ask **where** the speakers are, **who** they are, or **what they are doing**. The speaker does not usually say it directly. You collect clues.
+
+Typical questions: “Where does this conversation take place?”, “Who is probably speaking?”, “What are they doing?”
+
+Good clues are **job words** (“Open wide, please”), **things in the place** (“platform”, “menu”, “X-ray”) and **how polite** the speakers are.
+
+Find **two clues**. A place that is only mentioned, such as “I’ve just come from the airport”, is not where they are now.`,
+steps: [`Read the four places or jobs and think of words for each one.`, `Write down two clue words while you listen.`, `Choose the option that fits both clues.`],
+traps: [`Choosing a place because its name is in the recording.`, `Using only one clue. A “ticket” can be for a train, a cinema or a parking fine.`],
+example: {text: `**Woman:** Have you taken anything like this before?
+
+**Man:** Only for headaches.
+
+**Woman:** Then take one of these after meals, twice a day. If you still feel bad on Friday, go back to your doctor.
+
+**Man:** Thank you. How much is that?`,
+q: [`Where are the speakers?`, `In a chemist’s | She explains the medicine, and he asks the price.`, `In a doctor’s room | “Go back to your doctor” shows she is not the doctor.`, `In a restaurant | “Meals” only tells him when to take the medicine.`, `In a hospital bed | He is buying something and leaving.`],
+think: `Clue 1: “take one … twice a day” means medicine. Clue 2: “How much is that?” means a shop. Together they give a chemist’s.`},
+practice: [
+{text: `**Man:** Window or aisle?
+
+**Woman:** Window, please. And can I take this bag with me?
+
+**Man:** Let me see. Yes, that’s small enough. The big one goes on the belt. Boarding is at gate fourteen, from ten past six.`, qs: [
+[`Where does this conversation take place?`, `At an airport | Bags, a gate and boarding are all airport clues.`, `At a train station | Trains have platforms, not gates and boarding.`, `In a bag shop | She is travelling with the bags.`, `On a plane | They have not boarded yet.`],
+[`What is the man’s job?`, `Checking in passengers | He gives seats and takes bags.`, `Flying planes | A pilot does not do this.`, `Cleaning windows | “Window” means a window seat.`, `Selling bags | He only looks at the size.`]]},
+{text: `Right, everybody, books closed, please. You’ve got forty minutes. Write your name at the top of the first page, and don’t start until I tell you. If you need more paper, put your hand up.`, qs: [
+[`Who is probably speaking?`, `A teacher | Books closed, forty minutes and hands up point to a test in class.`, `A writer | The students write, not the speaker.`, `A librarian | A librarian does not give a test.`, `A shop assistant | Paper is for the test, not for sale.`]]},
+{text: `**Woman:** Can you pass me the smaller brush? I want to do the edges.
+
+**Man:** Here. Shall I start on the second wall?
+
+**Woman:** Wait until this one’s dry. And move the sofa a bit, or we’ll get blue all over it.`, qs: [
+[`What are the speakers doing?`, `Painting a room | A brush, a wall, waiting for it to dry, and the colour blue.`, `Cleaning a sofa | They are moving it to keep it clean.`, `Building a wall | The wall is already there.`, `Brushing their hair | The brush is for the edges of the wall.`]]},
+{text: `**Man:** It’s the third time this month. The screen goes black after ten minutes.
+
+**Woman:** I see. Have you got the receipt with you?
+
+**Man:** Yes, here. I only bought it in May.
+
+**Woman:** Then it’s still under guarantee. We’ll send it away, and you should have it back in a week.`, qs: [
+[`What is the relationship between the speakers?`, `Customer and shop assistant | A receipt, a guarantee and a repair.`, `Patient and doctor | The problem is with a machine.`, `Student and teacher | Nothing is about a school.`, `Husband and wife | They speak politely, like strangers at work.`],
+[`What are they talking about?`, `A computer with a fault | “The screen goes black after ten minutes.”`, `A film with a bad ending | “Screen” is part of the machine.`, `A lost receipt | He has the receipt with him.`, `A late delivery | He has had it since May.`]]}]},
+
+{id: 'l-topic', band: 'B1', title: `Topic and purpose of a short message`,
+seen: `Main idea and speaker’s purpose are named in the exam format, and Part 1 of the sample papers has questions like these.`,
+learn: `**Topic** is what the message is about. **Purpose** is what the speaker wants to do with it: tell, warn, invite, thank, remind, advertise, complain or apologise.
+
+Typical questions: “What is the woman talking about?”, “What is the purpose of the message?”, “Why is the man calling?”
+
+Phrases that show purpose: “I’m calling to …”, “This is to let you know …”, “Don’t forget …”, “Would you like to …?”, “I’m sorry about …”
+
+The answer must fit the **whole** message. One detail is too small.`,
+steps: [`Listen carefully to the first sentence.`, `Notice words that come back again and again. They give the topic.`, `Ask: what should the listener know, feel or do after this?`, `Choose the option that covers the whole message.`],
+traps: [`Choosing one detail as the topic.`, `Missing a purpose that comes at the end, after a long greeting.`],
+example: {text: `Hi, Lucy, it’s Mark. I had a great time at your party on Saturday. The food was wonderful, and your friends were so nice. Anyway, I think I left my grey jacket on a chair in the kitchen. Could you have a look for me?`,
+q: [`Why is Mark calling?`, `To ask about something he lost | The request comes at the end: “Could you have a look for me?”`, `To thank Lucy’s friends for the food | He praises both, but this is only the beginning.`, `To invite Lucy to a party | The party has already happened.`, `To say sorry for leaving early | He left a jacket, not the party early.`],
+think: `“Anyway” shows that the real reason is coming. Everything before it is polite talk.`},
+practice: [
+{text: `Do you sit at a desk all day? Does your back hurt in the evening? Come to Fit and Well in Mill Road. Our trainers will make a plan just for you, and your first visit is free. Call us today.`, qs: [
+[`What is the purpose of this message?`, `To advertise a gym | It gives a problem, an offer and “Call us today”.`, `To describe an office job | The desk is only an example.`, `To give medical results | It speaks to everyone, not to one patient.`, `To warn people about a road | Mill Road is the address.`]]},
+{text: `This is a message for all residents. The lift will be out of order again tomorrow while engineers look at it. We know this has been difficult, especially for older people, and we’re very sorry. If you need help with shopping, please call the office.`, qs: [
+[`What is the message mainly about?`, `A lift that is not working | The lift, the engineers and the apology all belong to this topic.`, `Help with shopping | This is one detail at the end.`, `Jobs for engineers | The engineers are coming to repair it.`, `A new office for older people | The office is only the place to call.`]]},
+{text: `Hello, Mr Dean, it’s Karen from the bookshop. The history book you wanted has come in. We’ll keep it for you behind the desk until the end of the month. We’re open every day except Sunday.`, qs: [
+[`Why is Karen calling?`, `To say that an order has arrived | “The history book you wanted has come in.”`, `To ask for a book back | A shop sells books; this is not a library.`, `To say the shop will close | It is open every day except Sunday.`, `To suggest a different book | It is the book he wanted.`]]},
+{text: `Before we land, I’d like to tell you about the airport. It’s very large, and the walk to passport control takes about fifteen minutes. If you’re changing planes, follow the yellow signs, not the blue ones. Staff in green jackets can answer your questions.`, qs: [
+[`What is the speaker’s purpose?`, `To help passengers find their way | Walk, signs and staff all help people in the airport.`, `To describe what the staff wear | The jackets are one detail.`, `To warn passengers about a delay | No delay is mentioned.`, `To explain how to land a plane | “Before we land” gives the time.`]]},
+{text: `Thank you for staying at the Lakeside Hotel. We hope you enjoyed it. In your room you’ll find a short form with five questions. Please take two minutes to fill it in, because your ideas really help us. You can leave it at the front desk with your key.`, qs: [
+[`What does the speaker want?`, `Opinions from guests | The form and “your ideas really help us” show this.`, `Payment for the room | Money is not mentioned.`, `A longer stay | The guests are leaving.`, `A lost key | They give the key back as usual.`]]},
+{text: `Don’t forget, everyone, that the photo competition ends this Friday. We’ve had some lovely pictures already, but there’s still time to send yours. The subject is “my street”, and you can send up to three.`, qs: [
+[`What is the speaker doing?`, `Reminding people about a date | “Don’t forget … ends this Friday.”`, `Giving a prize to a winner | The competition is still open.`, `Complaining about some pictures | The pictures are “lovely”.`, `Teaching people how to take photos | There is no advice about taking photos.`]]}]},
+
+{id: 'l-request', band: 'B1', title: `Requests, suggestions and instructions`,
+seen: `Questions about what a speaker wants are in the sample papers. Instructions are one of the text types in the exam format.`,
+learn: `These questions ask what somebody **should do**: “What does the teacher want the students to do?”, “What does the man suggest?”, “What should you do first?”
+
+**Requests:** “Could you …?”, “I’d like you to …”, “Please make sure …”, “Would you mind …?”
+
+**Suggestions:** “Why don’t we …?”, “How about …?”, “You could …”, “If I were you, …”
+
+**Instructions:** a verb at the start (“Press the green button”). Listen for the order: “first”, “then”, “before”, “after”, “once”. The order you hear is not always the order you do. In “Before you open the box, wash your hands”, washing comes first.`,
+steps: [`Check who should do the action: the listener, the speaker or another person.`, `Listen for a request, suggestion or instruction phrase.`, `For steps, number them in the order you do them.`, `Watch for “don’t”, “instead” and “unless”.`],
+traps: [`Choosing an action that the speaker will do.`, `Choosing an action that the speaker says not to do.`, `Following the order of the words instead of “before” and “after”.`],
+example: {text: `To use the washing machine, put your clothes in and close the door. Before you press start, choose the right programme on the left. The powder goes in the small drawer at the top, and please don’t use more than one spoon.`,
+q: [`What must you do before you press start?`, `Choose a programme | “Before you press start, choose the right programme.”`, `Open the door | You close the door at the beginning.`, `Take out the drawer | The powder goes in the drawer; it stays in the machine.`, `Use two spoons of powder | “Don’t use more than one spoon.”`],
+think: `“Before” turns the order round: the programme comes first, then start.`},
+practice: [
+{text: `Please listen carefully. Your essays are due on Wednesday, but I won’t be here on that day. Don’t email them to me. Leave them in the box outside my office, and I’ll collect them on Thursday.`, qs: [
+[`What does the teacher want the students to do?`, `Put their essays in a box | “Leave them in the box outside my office.”`, `Send their essays by email | “Don’t email them to me.”`, `Meet her on Wednesday | She will not be there.`, `Finish their essays on Thursday | On Thursday she collects them.`]]},
+{text: `**Woman:** My phone’s so slow these days. I think I need a new one.
+
+**Man:** Have you tried deleting some of your photos? You’ve got thousands.
+
+**Woman:** But I want to keep them.
+
+**Man:** Then copy them onto your computer first. That’s what I did, and mine’s like new.
+
+**Woman:** All right, I’ll do that tonight. If it doesn’t work, will you come to the shop with me?
+
+**Man:** Of course.`, qs: [
+[`What does the man suggest?`, `Moving the photos to a computer | “Copy them onto your computer first.”`, `Buying a faster phone | This was the woman’s idea.`, `Taking fewer photos | He talks about photos she already has.`, `Going to the shop tonight | The shop is only if the plan does not work.`],
+[`What will the woman do tonight?`, `Follow the man’s advice | “All right, I’ll do that tonight.”`, `Look for a new phone | She will try his idea first.`, `Borrow his computer | She has her own computer.`, `Print her photos | Printing is not mentioned.`]]},
+{text: `This is how to make our quick bread. Mix the flour, salt and warm water in a large bowl. Cover the bowl with a cloth and leave it for an hour. While you’re waiting, heat the oven. Once the bread has grown to twice its size, shape it with your hands and bake it for half an hour. Don’t cut it until it’s cool.`, qs: [
+[`What should you do while the bread is under the cloth?`, `Heat the oven | “While you’re waiting, heat the oven.”`, `Shape the bread | You do this after it has grown.`, `Add warm water | This is part of the first step.`, `Wash the bowl | Washing is not mentioned.`],
+[`When can you cut the bread?`, `After it cools | “Don’t cut it until it’s cool.”`, `Before it is baked | It is shaped, not cut, before baking.`, `As soon as it leaves the oven | It is still hot then.`, `When it is twice its size | At this point you shape it.`]]},
+{text: `If you’re walking to the lake, go past the church and take the second path on the left. Don’t take the first one, because it goes through a farm, and the farmer doesn’t like visitors. When you reach the bridge, don’t cross it. The lake is on your right.`, qs: [
+[`What should walkers do at the bridge?`, `Stay on the same side | “Don’t cross it. The lake is on your right.”`, `Cross it and turn right | They must not cross it.`, `Take the second path | This is after the church.`, `Ask the farmer the way | He does not like visitors.`]]}]},
+
+{id: 'l-reason', band: 'B1', title: `Reasons and causes`,
+seen: `Seen in both sample papers we studied: 8 of 70 questions.`,
+learn: `A reason question asks **why** something happened or why somebody did it: “Why is the girl excited?”, “What caused the delay?”
+
+The speaker may not say “because”. Listen for “so”, “that’s why”, “as”, “since”, “due to”, “the thing is …”, or a short question: “How come?”
+
+Sometimes the speaker **rejects** a reason first: “It’s not the money. It’s the hours.” The real reason comes after.`,
+steps: [`Turn the question into a sentence: “She left early because …”`, `Listen just before and just after that event.`, `Cross out any reason that the speaker rejects.`, `Test your answer: does this really cause the event?`],
+traps: [`A true fact that is not the reason.`, `The result instead of the cause.`, `A reason that the other person guesses, and that is wrong.`],
+example: {text: `**Man:** You’re giving up your flat? Is the rent too high?
+
+**Woman:** The rent’s fine, and I love the area. The thing is, my company’s moving to the coast, and I don’t want to drive two hours a day.
+
+**Man:** I can understand that.`,
+q: [`Why is the woman leaving her flat?`, `Her job is moving | “The thing is, my company’s moving to the coast.”`, `Her rent is too high | This is the man’s guess. She says “The rent’s fine”.`, `She wants to live by the sea | The coast is where her company is going.`, `She dislikes the area | “I love the area.”`],
+think: `The man offers one reason, and the woman rejects it. “The thing is” brings the real one.`},
+practice: [
+{text: `Ladies and gentlemen, we’re sorry that this train has stopped. There’s nothing wrong with the train itself. A tree has fallen across the line in front of us after last night’s wind, and workers are moving it now. We should be on our way in about twenty minutes.`, qs: [
+[`Why has the train stopped?`, `Something is on the line | “A tree has fallen across the line.”`, `The train has a fault | “There’s nothing wrong with the train itself.”`, `The wind is too strong now | The wind was last night.`, `The workers are on strike | They are moving the tree.`]]},
+{text: `**Woman:** You look pleased. Did you pass your driving test?
+
+**Man:** That’s next week. No, I’ve just heard from the photo magazine. They’re going to use one of my pictures on the cover.
+
+**Woman:** That’s amazing! Which one?
+
+**Man:** The old fisherman mending his net. I nearly didn’t send it, because the light was so poor.
+
+**Woman:** So why did you?
+
+**Man:** My sister said his face told a whole story. She was right.
+
+**Woman:** Will they pay you?
+
+**Man:** Not much, but that’s not why I did it. I just wanted people to see it.`, qs: [
+[`Why is the man happy?`, `His photo will be on a magazine cover | “They’re going to use one of my pictures on the cover.”`, `He has passed his driving test | The test is next week.`, `He has got a job at a magazine | They are using one picture; it is not a job.`, `He has been paid a lot of money for a picture | The pay is “not much”.`],
+[`Why did he almost not send the picture?`, `The light was bad | “Because the light was so poor.”`, `The fisherman said no | The fisherman’s opinion is not mentioned.`, `His sister did not like it | She liked it.`, `It was too old | The fisherman is old, not the picture.`],
+[`Why did he send the picture to the magazine?`, `He hoped people would see it | “I just wanted people to see it.”`, `He needed the money | “That’s not why I did it.”`, `The magazine asked for it | He decided to send it.`, `The woman told him to | His sister encouraged him.`]]},
+{text: `People often ask why we don’t open the garden in July. They think it’s too hot for the flowers, but the flowers are fine. July is when the birds on the lake have their young, and they need quiet. So we close for four weeks, and we use the time to paint the visitor centre.`, qs: [
+[`Why does the garden close in July?`, `To protect the birds | The birds have their young and “need quiet”.`, `To save the flowers from the heat | People think so, but “the flowers are fine”.`, `To paint the visitor centre | They use the time for this; it is not the reason.`, `To give the staff a holiday | The staff paint during that time.`]]},
+{text: `I’ve stopped taking the bus to work. It isn’t slow, and it’s cheap enough. But since they changed the timetable, the first one gets me there at ten past eight, and I start at eight. So now I cycle, and I’ve lost two kilos.`, qs: [
+[`Why did the speaker stop taking the bus?`, `It arrives too late | It gets there at 8:10, and work starts at 8:00.`, `It costs too much | “It’s cheap enough.”`, `It takes too long | “It isn’t slow.”`, `She wanted to lose weight | Losing weight is a result of cycling.`]]}]},
+
+{id: 'l-part1', band: 'B1', title: `Part 1: eight short messages`,
+seen: `Eight recordings with one question each is the official format. The routine is study advice.`,
+learn: `Part 1 has eight recordings that have **nothing to do with each other**. Each one has a new speaker, a new place and one question.
+
+In the two sample papers we studied, 10 of the 16 questions in Part 1 asked for a **detail**. The others asked about purpose, a request, the topic or an inference.
+
+The marks here are the easiest to win, so do not carry one bad answer into the next recording. **Finish, guess, forget, look at the next question.**`,
+steps: [`Use the instruction time to read as many of the eight questions as you can.`, `Mark each question: detail, purpose, request or topic.`, `Listen, choose, and move your eyes down at once.`, `If you missed it, guess. Do not try to remember the recording.`],
+traps: [`Still thinking about question 3 when recording 4 begins.`, `Waiting for the topic of the last message to continue.`],
+example: {text: `Good afternoon. This is a call for the owner of a silver Toyota, parked by the side door. You’re not in trouble, but your lights are on, and your battery will soon be flat. Please go back to your car.`,
+q: [`Why should the driver go back to the car?`, `The lights are on | “Your lights are on, and your battery will soon be flat.”`, `The car is blocking a door | It is by the side door; nobody complains.`, `The driver must pay a fine | “You’re not in trouble.”`, `A tyre is flat | The battery will be flat.`],
+think: `A reason question in one short message. “But” brings the important part.`},
+practice: [
+{text: `You have reached Dr Moore’s surgery. We are closed for lunch and will open again at two. For repeat medicine, press one. To change an appointment, please call back after two. If this is an emergency, hang up and dial 115.`, qs: [
+[`What should you do to change an appointment?`, `Phone again later | “Please call back after two.”`, `Press one | This is for repeat medicine.`, `Dial 115 | This is for an emergency.`, `Leave a message | This is not offered.`]]},
+{text: `Hi, everyone, it’s Joe, your guide. Tomorrow’s boat trip is off, I’m afraid, because the sea will be rough. We’ve arranged a bus tour of the old villages instead. You’ll still get your lunch, and we’ll meet at the same time, by the hotel pool.`, qs: [
+[`What will be different tomorrow?`, `The activity | A bus tour “instead” of the boat trip.`, `The meeting time | “At the same time.”`, `The guide | Joe is still the guide.`, `The lunch | “You’ll still get your lunch.”`]]},
+{text: `Shoppers, please note that the car park closes at nine tonight, one hour before the shops. If your car is still inside after nine, you won’t be able to get it until seven tomorrow morning.`, qs: [
+[`When do the shops close tonight?`, `At 10:00 | The car park closes at nine, “one hour before the shops”.`, `At 9:00 | This is the car park.`, `At 8:00 | The shops close after the car park, not before it.`, `At 7:00 | This is when the car park opens again.`]]},
+{text: `Mum, it’s me. I know I said I’d cook tonight, but I’ve got to stay at work. There’s some soup in the fridge, so you only need to warm it up. Oh, and could you let the dog out? She’s been in all day.`, qs: [
+[`What has the speaker already prepared?`, `Some soup | “There’s some soup in the fridge.”`, `A walk for the dog | The speaker asks Mum to let the dog out.`, `Tonight’s hot meal | Mum has to warm the soup up.`, `Some work for Mum | The speaker is the one who is working.`]]},
+{text: `Welcome to the photography room. You may take pictures of everything here except the three glass plates in the middle. They’re over a hundred and fifty years old, and strong light could damage them. For the same reason, please don’t open the curtains.`, qs: [
+[`Why can’t visitors open the curtains?`, `Light may harm old objects | “For the same reason” goes back to “strong light could damage them”.`, `The curtains are very old | The glass plates are old.`, `Photos look better in the dark | This is not said.`, `The windows are broken | The glass here means the plates.`]]},
+{text: `Good evening. I’m calling about the flat in Hill Street. I saw the photos online, and it looks perfect for us. I’m not worried about the price, but the advert doesn’t say if children are welcome. We have two. Could you ring me back this evening?`, qs: [
+[`What does the caller want to know?`, `Whether children can live there | “The advert doesn’t say if children are welcome.”`, `How much the flat costs | “I’m not worried about the price.”`, `Whether there are any photos | He has seen them online.`, `Where the flat is | He knows it is in Hill Street.`]]}]},
+
+{id: 'l-changes', band: 'B2', title: `Changes of mind and corrections`,
+seen: `A trap you can meet in any detail question. It is described on practice sites; we could not hear the sample recordings.`,
+learn: `Speakers change their minds, correct themselves and reject ideas. The recording gives the first idea clearly, and then **replaces** it.
+
+**Corrections:** “sorry, I mean …”, “no, wait”, “actually”, “or rather”.
+
+**Changes of plan:** “I was going to …, but …”, “We’d planned to …”, “in the end”, “instead”.
+
+**Polite rejection:** “That’s a nice idea, but …”, “I’d rather …”, “I’m not sure about that”. It sounds friendly, but it means no.`,
+steps: [`Write the first value, but do not choose yet.`, `When you hear a change signal, cross it out and write the new one.`, `Check that both speakers agree.`, `Choose the last idea that nobody rejects.`],
+traps: [`Choosing as soon as you hear the first answer.`, `Taking “That’s a nice idea, but …” as a yes.`],
+example: {text: `**Woman:** Shall we say half past seven for dinner?
+
+**Man:** Fine. Oh, wait, my train doesn’t get in until twenty to eight. Can we make it eight?
+
+**Woman:** The kitchen closes early on Mondays. How about a quarter to?
+
+**Man:** If you order for me, that’ll work.
+
+**Woman:** Done. I’ll be there from half past.`,
+q: [`What time will the man arrive for dinner?`, `At about 7:45 | “How about a quarter to?” “That’ll work.” This is the last time they agree on.`, `At about 7:30 | This is when the woman will be there.`, `At about 7:40 | This is when his train gets in.`, `At about 8:00 | The woman says no: the kitchen closes early.`],
+think: `Four times, one agreement. Notes: 7:30 no, 7:40 train, 8:00 no, 7:45 yes.`},
+practice: [
+{text: `**Man:** I’ve decided on a present for Dad. I’m getting him a watch.
+
+**Woman:** He never wears the one he’s got.
+
+**Man:** That’s true. What about a book, then? No, he’s got piles he hasn’t read.
+
+**Woman:** He was looking at walking boots online last week.
+
+**Man:** Boots! But I don’t know his size.
+
+**Woman:** Give him a gift card for the outdoor shop. Then he can choose them himself.
+
+**Man:** I’d rather hand him a real present. I’ll ring Mum and ask what size he takes.
+
+**Woman:** Even better.`, qs: [
+[`What will the man probably buy?`, `Boots | He will ask Mum for the size, so he has chosen the boots.`, `A gift card | “I’d rather hand him a real present.”`, `A watch | Dad never wears his watch.`, `A book | Dad has too many books already.`],
+[`Why will he call his mother?`, `To find out a size | “Ask what size he takes.”`, `To share the cost | Money is not mentioned.`, `To ask what Dad would like | His sister has told him that.`, `To choose a gift card | He does not want a card.`]]},
+{text: `The meeting about the new park is on the fourteenth. Sorry, I’m reading last month’s notice. It’s the twenty-first, in the primary school. We’d hoped to use the town hall, but it’s being painted. Tea will be ready at six thirty, and we’ll begin at seven.`, qs: [
+[`When is the meeting?`, `On the 21st | The speaker corrects the date: “Sorry … It’s the twenty-first.”`, `On the 14th | This was last month’s date.`, `On the 7th | Seven is the starting time.`, `On the 30th | Thirty is part of the time for tea.`],
+[`Where will it be held?`, `In a school | “In the primary school.”`, `In the town hall | They had hoped to use it, but it is being painted.`, `In the new park | The park is the topic.`, `In a tea room | Tea is served at the meeting.`]]},
+{text: `**Woman:** So you’re studying law, like your father?
+
+**Man:** I started law, but I left after a year. I was going to change to history, and I’d even filled in the forms.
+
+**Woman:** What happened?
+
+**Man:** I got a summer job in a kitchen, and I loved it. Everybody thought I’d go back to university in the autumn. In the end, I signed up for cooking school instead.
+
+**Woman:** What did your father say?
+
+**Man:** He was angry for about a week. Then he tasted my fish soup.`, qs: [
+[`What is the man studying now?`, `Cooking | “In the end, I signed up for cooking school instead.”`, `Law | He left law after a year.`, `History | “I was going to change to history”, but he did not.`, `Nothing | He signed up for a school.`],
+[`How does his father probably feel now?`, `Happy enough with the choice | He was angry only “for about a week”, until he tasted the soup.`, `Still angry about it | The anger lasted about a week.`, `Sorry that he taught law | The father studied law; teaching is not mentioned.`, `Worried about his own health | Nothing is said about his health.`]]}]},
+
+{id: 'l-part2', band: 'B2', title: `Part 2: who says what?`,
+seen: `Three conversations with four questions each is the official format. The method is study advice.`,
+learn: `In Part 2 the hard thing is often not the words but the **person**. A question about the woman has a wrong option that belongs to the man.
+
+**Take notes in two columns**, W and M. Put one or two words in the right column each time somebody gives a fact or an opinion.
+
+**Agreeing:** “Exactly”, “So do I”, “Neither do I”, “Tell me about it”. The second speaker now has the same opinion.
+
+**Disagreeing politely:** “I see what you mean, but …”, “Do you think so?”, “I’m not so sure”.`,
+steps: [`Read all four questions. Circle “the man”, “the woman” or a name.`, `Predict the story from the questions.`, `Keep two columns while you listen, and move down with the questions.`, `For “both” or “agree”, look for the same idea in the two columns.`],
+traps: [`The other speaker’s opinion or plan.`, `Thinking that a question from one speaker is that speaker’s opinion.`],
+example: {text: `**Man:** I can’t believe they want to close the library on Sundays. It’s the only day I can go.
+
+**Woman:** Really? I always find it empty on Sundays. I see why they want to save the money.
+
+**Man:** They could close on a weekday morning instead.
+
+**Woman:** Now that would make sense. Hardly anyone is there before eleven.`,
+q: [`What do both speakers agree about?`, `Closing on a weekday morning would be better | The man suggests it, and the woman says “that would make sense”.`, `The library is the only place to go on Sundays | Sunday is the only day the man can go.`, `The library is too empty to stay open at all | The woman says only that Sundays are quiet.`, `Closing on Sundays is a good way to save some money | Only the woman sees the reason for this.`],
+think: `They disagree about Sunday. Then one idea goes into both columns: a weekday morning.`},
+practice: [
+{text: `**Woman:** So, how’s life in the country? Do you miss the city?
+
+**Man:** I miss the cinema, and I spend more on petrol. But I sleep so well. It’s completely quiet.
+
+**Woman:** I couldn’t live without my neighbours. I’d be lonely.
+
+**Man:** That’s the funny thing. I know more people now than I did in ten years in the city. Everybody stops to talk.
+
+**Woman:** And the children?
+
+**Man:** They complained for a month. Now they’re never indoors. Their school’s tiny, though, so they’ll have to change when they’re eleven.
+
+**Woman:** That’s a pity. My daughter’s school has twelve hundred students, and she loves it.
+
+**Man:** You should bring her here for a weekend.
+
+**Woman:** I’d love to, once her exams are over.`, qs: [
+[`What does the man like about his new home?`, `It is peaceful at night | “I sleep so well. It’s completely quiet.”`, `It is cheaper | He spends more on petrol.`, `It is near a cinema | He misses the cinema.`, `It has a big school | The school is tiny.`],
+[`Who thinks that country life would be lonely?`, `The woman | “I couldn’t live without my neighbours. I’d be lonely.”`, `The man | He knows more people now.`, `The man’s children | They are always outdoors.`, `The woman’s daughter | Her opinion of the country is not given.`],
+[`What will the man’s children do when they are eleven?`, `Go to another school | “They’ll have to change when they’re eleven.”`, `Move back to the city | Only the school will change.`, `Take their exams | The woman’s daughter has exams.`, `Join a school of 1,200 students | This is the woman’s daughter’s school.`]]},
+{text: `**Man:** Did you like the film?
+
+**Woman:** The story was a bit thin, but the acting was superb.
+
+**Man:** Superb? I didn’t believe in the father for a second. It looked beautiful, though.
+
+**Woman:** Oh, didn’t it? Those mountains! I want to go there now.
+
+**Man:** So do I. Where was it filmed?
+
+**Woman:** Norway, I think. But the book is set in Canada.
+
+**Man:** You’ve read it?
+
+**Woman:** Twice. It’s far better, because you know what the girl is thinking.
+
+**Man:** Can I borrow it?
+
+**Woman:** I’ve lent it to my cousin, but you can have it after her.`, qs: [
+[`What do both speakers like about the film?`, `The scenery | “It looked beautiful.” “Didn’t it? Those mountains!”`, `The acting | Only the woman likes it.`, `The story | The woman says it was “a bit thin”.`, `The music | Music is not mentioned.`],
+[`Why does the woman prefer the book?`, `It shows the girl’s thoughts | “You know what the girl is thinking.”`, `It is set in Norway | The film was made there.`, `It is shorter | Length is not mentioned.`, `It has a better father | Only the man speaks about the father.`],
+[`Who has the book now?`, `The woman’s cousin | “I’ve lent it to my cousin.”`, `The woman | She has lent it to someone.`, `The man | He will get it later.`, `The library | It is her own book.`]]}]},
+
+{id: 'l-next', band: 'B2', title: `What will happen next?`,
+seen: `Seen in Dong Thap University’s sample paper, in Part 2.`,
+learn: `These questions ask about the **end** of a conversation: “Where will the woman go next?”, “What will the man probably do?”, “How does the conversation end?”
+
+The answer is usually in the **last two or three turns**. Listen for “I’d better …”, “Let me …”, “I’ll …”, “OK, then”, “On second thoughts …”
+
+The conversation often names several actions. Put them in time order: **already done**, **next**, **later**.`,
+steps: [`Mark the word “next”, “first” or “end”, and the person.`, `Collect the actions, but wait for the end.`, `Notice words of order: “before that”, “on the way”, “as soon as”.`, `Choose the first action after the conversation.`],
+traps: [`An idea that somebody rejects.`, `An action that comes later, not next.`, `Something that the other person will do.`],
+example: {text: `**Woman:** I’m off to the post office. Do you need stamps?
+
+**Man:** Yes, please. But it’s ten to one. They shut for lunch at one.
+
+**Woman:** Oh, I’ll never make it. I’ll have my sandwich first, then, and go at two.
+
+**Man:** Eat with me. I’ll put the kettle on.`,
+q: [`What will the woman do next?`, `Have lunch | “I’ll have my sandwich first, then, and go at two.”`, `Go to the post office | This is later, at two.`, `Buy some stamps | She can only do this at the post office.`, `Make some tea | The man will do this.`],
+think: `Next: sandwich. Later: post office and stamps. Other person: tea.`},
+practice: [
+{text: `**Man:** I’ve looked everywhere for my passport. I’ve been through every drawer.
+
+**Woman:** Did you use it when you opened your bank account?
+
+**Man:** Yes, on Monday. Oh! I might have left it on the copy machine.
+
+**Woman:** The bank’s still open. You could be there in ten minutes.
+
+**Man:** I’d better phone them first. If they’ve got it, I’ll go straight over.
+
+**Woman:** And if they haven’t?
+
+**Man:** Then I’ll have to tell the police, and I really don’t want to do that.`, qs: [
+[`What will the man do next?`, `Call the bank | “I’d better phone them first.”`, `Drive to the bank | He will go only if they have it.`, `Report it to the police | This is only if the bank does not have it.`, `Look through the drawers | He has already done this.`],
+[`Where does he think his passport may be?`, `On a copy machine | “I might have left it on the copy machine.”`, `In a drawer | He has checked every drawer.`, `At the police station | He has not spoken to the police.`, `In the woman’s car | The car is not mentioned.`]]},
+{text: `**Woman:** The guests will be here at seven, and we’ve still got no bread.
+
+**Man:** I’ll go. The baker’s is just around the corner.
+
+**Woman:** Actually, could you finish the salad? I need some air, so I’ll get the bread.
+
+**Man:** All right. Are you going to change first?
+
+**Woman:** When I get back. It’s only five minutes. Oh, and don’t touch the cake. It has to cool before I put the cream on.
+
+**Man:** I wouldn’t dream of it.`, qs: [
+[`What will the woman do first?`, `Go to the baker’s | “I’ll get the bread”, and she will change after that.`, `Change her clothes | “When I get back.”`, `Put cream on the cake | The cake must cool first.`, `Finish the salad | The man will do this.`],
+[`What will the man do while she is out?`, `Prepare some food | “Could you finish the salad?” “All right.”`, `Welcome the guests | They come at seven, after she is back.`, `Taste the cake | She tells him not to touch it.`, `Buy the bread | He offered, but she will do it.`]]},
+{text: `**Man:** So your interview’s at three? You’ve got plenty of time.
+
+**Woman:** I know, but I hate being late. I’ve printed my certificates, and I’ve planned my route.
+
+**Man:** Then relax. Let’s go for a walk.
+
+**Woman:** In these shoes? No, I think I’ll go through my answers once more. Would you ask me some questions?
+
+**Man:** Of course. And afterwards I’ll drive you there.
+
+**Woman:** That’s kind, but the bus stops right outside.`, qs: [
+[`What will the speakers do now?`, `Practise for an interview | “Would you ask me some questions?” “Of course.”`, `Go for a walk | She says no because of her shoes.`, `Print some certificates | She has done this already.`, `Drive to the interview | This would be later, and she prefers the bus.`],
+[`How will the woman get to the interview?`, `By bus | “That’s kind, but the bus stops right outside.”`, `By car | “That’s kind, but” is a polite no.`, `On foot | The walk was only an idea for now.`, `By taxi | Nobody mentions a taxi.`]]}]},
+
+{id: 'l-attitude', band: 'B2', title: `Opinion, feeling and attitude`,
+seen: `Speakers’ opinions are named in the exam format, and both sample papers we studied have such questions: 5 of 70.`,
+learn: `These questions ask what a speaker **thinks or feels**: “How does the man feel about the plan?”, “What is the speaker’s opinion of …?”
+
+Mark each comment with **+**, **–** or **?**. Then listen for “but”, “still” and “to be honest”. What comes **after** them is usually the real opinion.
+
+People often soften bad news: “It wasn’t the best meal I’ve had” means it was not good. “I’m not completely sure” means doubt.
+
+Check the **strength**. “A little worried” is not “terrified”. “Quite useful” is not “perfect”.`,
+steps: [`Mark whose opinion you need.`, `Put the options in order from bad to good.`, `Write +, – or ? for each comment by that person.`, `Remove the options that are too strong, then choose.`],
+traps: [`The opinion of the wrong person.`, `An option that is too strong.`, `Stopping at the polite part, before “but”.`],
+example: {text: `**Woman:** What did you think of the new timetable?
+
+**Man:** Well, I can see they’ve worked hard on it, and the shorter lunch doesn’t bother me. But six lessons without a real break? I give it a month.`,
+q: [`How does the man feel about the timetable?`, `Doubtful that it will work | “I give it a month” means he thinks it will not last.`, `Pleased with the hard work behind it | This is the polite part before “but”.`, `Angry about the shorter lunch | “The shorter lunch doesn’t bother me.”`, `Excited about having more lessons | He sees six lessons as a problem.`],
+think: `Notes: + hard work, ? lunch, but – no break. The last comment decides.`},
+practice: [
+{text: `**Man:** You’ve been learning the violin for a year now. How’s it going?
+
+**Woman:** My teacher says I’m doing well. Honestly, though, I sound like a cat in a storm.
+
+**Man:** I heard you last night, and I thought it was lovely.
+
+**Woman:** That was the radio.
+
+**Man:** Oh. Well, will you give it up?
+
+**Woman:** Not a chance. It’s the best half hour of my day, even if nobody else thinks so.`, qs: [
+[`How does the woman feel about her playing?`, `She thinks it is poor, but she enjoys it | “Like a cat in a storm”, but “the best half hour of my day”.`, `She is proud of how well she plays | The teacher says she is doing well; she does not agree.`, `She is bored and wants to stop the lessons | “Not a chance.”`, `She is afraid of what her teacher thinks | The teacher is happy with her.`],
+[`Why is the man embarrassed?`, `He praised the wrong music | “That was the radio.”`, `He played the violin badly | He does not play.`, `He broke the radio | The radio was only playing.`, `He forgot her lesson | Nothing like this is said.`]]},
+{text: `Every year somebody tells me that paper books are dead. I don’t agree. I’m not against screens. I read the news on my phone like everyone else, and electronic books are wonderful for travelling. But when I want to remember something, I need a page, a pencil and a corner to fold. Our bookshops may get smaller. They won’t disappear.`, qs: [
+[`What is the speaker’s opinion of electronic books?`, `They are useful in some situations | They are “wonderful for travelling”, but not for remembering.`, `They are better than paper in every way | He needs paper to remember things.`, `They should be stopped | “I’m not against screens.”`, `They are only good for reading the news | News on the phone is a different example.`],
+[`What does he think will happen to bookshops?`, `They will survive | “They won’t disappear.”`, `They will soon close | He says they may get smaller, not close.`, `They will grow | “May get smaller” is the opposite.`, `They will sell phones | This is not mentioned.`]]},
+{text: `**Woman:** Have you heard that the company wants us to work from home two days a week?
+
+**Man:** I have, and I can’t wait. No traffic, no noise, and lunch in my own kitchen.
+
+**Woman:** I suppose so. I’ll save on fares. It’s just that I share a flat with two other people, and there’s one small table.
+
+**Man:** I hadn’t thought of that. Can’t you use the library?
+
+**Woman:** I could. I’m not saying it’s a bad plan. I’d just like to be asked first.`, qs: [
+[`How does the woman feel about the plan?`, `She has some worries about it | She sees a good side, but space is a problem and she was not asked.`, `She is strongly against it | “I’m not saying it’s a bad plan.”`, `She can’t wait for it to begin | This is the man.`, `She does not care about it | She talks about real problems.`],
+[`What would the woman like the company to do?`, `Ask the staff for their views | “I’d just like to be asked first.”`, `Pay for her travel | She will save on fares.`, `Give her a bigger table | The small table is at home; she does not ask for one.`, `Find her a new flat | She only describes her flat.`]]}]},
+
+{id: 'l-main', band: 'B2', title: `The main idea of a longer talk`,
+seen: `Main idea is named in the exam format, and both sample papers we studied ask what a recording is mainly about.`,
+learn: `The main idea is what the **whole** talk is about, not the most interesting part.
+
+Speakers often say it twice: near the **start** (“Today I’d like to look at …”) and near the **end** (“So what I hope you’ll remember is …”). But the first story or example may only be a way in.
+
+Use the other questions. In Part 3, five questions about one talk already tell you a lot about its topic.
+
+Test each option: is it **too narrow** (one detail), **too wide** (a huge subject), or **just right**?`,
+steps: [`Read the other questions for clues to the topic.`, `Write three or four topic words while you listen.`, `Listen hard to the first and the last sentences.`, `Answer this question last if you are not sure.`],
+traps: [`Too narrow: a detail you remember well.`, `Too wide: “the history of transport” for a talk about one bridge.`, `The opening story, which is only an introduction.`],
+example: {text: `When I was ten, my grandmother gave me a box of buttons. I thought it was a strange present. But every button came from somebody’s coat or dress, and she could tell me the story of each one. That’s what our small museum does. We don’t collect gold or famous paintings. We collect ordinary things, such as school bags, spoons and bus tickets, because they show how people really lived. So please, before you throw something old away, think of us.`,
+q: [`What is the talk mainly about?`, `A museum of everyday objects | “Ordinary things” and how people lived run through the talk.`, `The speaker’s grandmother and her many old buttons | This story is only the introduction.`, `How to throw things away | This is one sentence at the end.`, `Famous paintings | The museum does not collect these.`],
+think: `Topic words: museum, ordinary things, how people lived. The buttons lead us to the museum.`},
+practice: [
+{text: `Most of us think that we get our best ideas when we work hard at a desk. But ask people where they had their last good idea, and you’ll hear about showers, buses and long walks. So what’s going on? When we concentrate, the brain follows a few well-known paths. When we do something easy that we’ve done many times, such as washing up, the mind begins to wander. It joins thoughts that don’t usually meet. That doesn’t mean you can skip the hard work. The mind needs material first, so read, make notes, try and fail. Then stop. Put on your shoes and leave your phone at home, because a phone fills the empty space that ideas need. One group of designers I work with now has its meetings on foot. They come back with muddy boots, but also with answers. So next time you’re stuck, don’t sit there longer. Take a break, and let your mind do its work.`, qs: [
+[`What is the talk mainly about?`, `How breaks help us to have ideas | Every part leads to “Take a break, and let your mind do its work”.`, `Why we should walk to work | Walking is one kind of break.`, `How the human brain grows | This is much wider than the talk.`, `The dangers of using phones | The phone is one detail.`],
+[`According to the speaker, what must come before the break?`, `Hard work on the problem | “The mind needs material first.”`, `A long sleep | Sleep is not mentioned.`, `A meeting with designers | The designers are an example.`, `A cup of coffee | Coffee is not mentioned.`],
+[`Why should you leave your phone at home?`, `It gives your mind no empty space | “A phone fills the empty space that ideas need.”`, `It may get wet in the shower | The shower is a place where people have ideas.`, `Your boss may call you | This is not said.`, `It makes you walk more slowly | Speed is not mentioned.`]]},
+{text: `If you visited this valley sixty years ago, you’d have heard bells all day long. Every family kept goats, and every goat wore a bell. My uncle could name each animal from its sound. Then the road came. Young people found jobs in the city, and the goats were sold. By nineteen ninety there were only two herds left. Nobody planned what happened next. Without the goats, the bushes grew tall, and in the dry summers they burned. After three terrible fires, the council had an idea that made some people laugh. It paid families to bring the goats back. The goats eat the bushes, the ground stays clear, and we haven’t had a serious fire for eight years. There’s cheese to sell, too, and a few young people have come home. So the bells are back. They’re not there for the tourists. They’re the sound of the valley looking after itself.`, qs: [
+[`What is the main idea of the talk?`, `Bringing goats back has helped a valley | Loss, fire, return and good results all lead here.`, `Tourists enjoy hearing bells in the valley | The bells are “not there for the tourists”.`, `Young people leave for the city | This is one step in the story.`, `Making cheese is good business | Cheese is a small extra result.`],
+[`What happened after the goats were sold?`, `There were more fires | The bushes grew tall and burned in dry summers.`, `The road was closed | The road came before that.`, `The council built houses | This is not mentioned.`, `More tourists came to visit | Nothing is said about this.`],
+[`How did the council bring the goats back?`, `It paid families | “It paid families to bring the goats back.”`, `It bought two herds | Two herds were left in 1990.`, `It opened a farm school | No school is mentioned.`, `It moved the road | The road did not move.`]]}]},
+
+{id: 'l-signposts', band: 'B2', title: `Signposts and short notes`,
+seen: `A skill you need for the talks in Part 3. Questions on the order of a talk were seen only on practice sites.`,
+learn: `Good speakers tell you **where they are going**. These words are signposts.
+
+**Order:** “first of all”, “then”, “moving on to”, “finally”. **One more:** “another reason”, “what’s more”. **Contrast:** “however”, “on the other hand”. **Example:** “for instance”, “take …”. **End:** “to sum up”, “so”.
+
+Important points often come **after a contrast word**, and questions often ask about them.
+
+**Keep notes short.** Start a new line at each signpost. Write one to three words, not sentences. Use signs: ↑ more, ↓ less, → leads to, ✗ not, eg for an example.`,
+steps: [`Listen for how many parts the talk has: “three things”, “two reasons”.`, `Start a new line at each signpost.`, `Under it, write only the key word and any number.`, `Use the lines to find the answers to the questions.`],
+traps: [`Writing so much that you stop listening.`, `Taking an example for a main point.`, `Missing the next part because you are still writing about the last one.`],
+example: {text: `There are two things to think about when you choose a house plant. First, light. Most plants die because they stand in a dark corner. Secondly, water. You might think that too little water is the problem, but in fact people usually give too much. Take the cactus on my desk. I water it once a month, and it’s twelve years old.`,
+q: [`Why does the speaker talk about his cactus?`, `As an example of giving little water | “Take the cactus” is an example signpost, and it follows the water point.`, `As a third thing to think about | He said there are two things.`, `As an example of a plant in a dark place | Light was the first point, and it is finished.`, `As a warning not to buy a cactus | The cactus is healthy after twelve years.`],
+think: `Notes: 1 light, dark ✗. 2 water, too much ✗, eg cactus 1/month. The example belongs to point 2.`},
+practice: [
+{text: `I’d like to tell you about three ways to remember people’s names. The first is to use the name at once. When somebody says, “I’m Peter”, answer, “Nice to meet you, Peter.” The second way is to make a picture. If you meet Mrs Baker, imagine her with a tray of hot bread. It sounds silly, but silly pictures stay with us longest. However, both of these fail if you don’t do the last thing, and that’s to listen. Most of us don’t forget names. We never heard them, because we were busy thinking about what to say next. So slow down, look at the person, and if you miss the name, ask again. Nobody minds.`, qs: [
+[`What is the speaker’s third way to remember a name?`, `Listening carefully | “The last thing, and that’s to listen.”`, `Making a picture | This is the second way.`, `Saying the name at once | This is the first way.`, `Writing it down | He does not mention writing.`],
+[`What does he say about silly pictures?`, `We remember them well | “Silly pictures stay with us longest.”`, `They make people angry | “Nobody minds” is about asking again.`, `They work only for bakers | Mrs Baker is an example.`, `They take too long to make | Time is not mentioned.`],
+[`According to the speaker, why do most people “forget” names?`, `They never really heard them | They were thinking about what to say.`, `They meet too many people | Numbers of people are not mentioned.`, `They are too shy to ask | He says it is fine to ask; he does not give shyness as the reason.`, `They have a poor memory | He says it is not really forgetting.`]]},
+{text: `Good morning. Today I’m going to describe how our city became so green. Let me begin with the problem. In the nineteen eighties, summers here were getting hotter, and the streets had almost no shade. The first answer was simple: plant trees. The city planted ten thousand in five years. Unfortunately, more than half of them died, because nobody looked after them. That brings me to the second stage. Instead of planting more, the city gave each new tree to a family or a school. They watered it, and their name was put beside it. Deaths fell to one in ten. Finally, let’s look at today. The trees are tall now, and on a hot day the streets are four degrees cooler than they used to be. On the other hand, the roots are breaking some pavements, and repairs aren’t cheap. Still, when people were asked last year if they wanted fewer trees, only three in a hundred said yes.`, qs: [
+[`In what order does the speaker present the information?`, `The problem, two stages, the situation today | “Let me begin with the problem”, “the first answer”, “the second stage”, “finally … today”.`, `The situation today, the problem, two stages | Today comes last.`, `Two stages, the problem, the situation today | The problem comes first.`, `The problem, the situation today, two stages | The stages come before today.`],
+[`What changed in the second stage?`, `People took care of the trees | Each tree was given to a family or a school.`, `The city planted more trees | “Instead of planting more.”`, `The city chose stronger trees | The kind of tree is not mentioned.`, `The city repaired the pavements | This belongs to the last part.`],
+[`What problem do the trees cause today?`, `Damage to pavements | “On the other hand, the roots are breaking some pavements.”`, `Hotter streets | The streets are four degrees cooler.`, `Complaints from most people | Only three in a hundred want fewer trees.`, `Too many deaths | The deaths were in the first stage.`]]}]},
+
+{id: 'l-inference', band: 'B2', title: `Inference: what the speaker does not say`,
+seen: `Inference is named in the exam format, and both sample papers we studied have it: 4 of 70 questions.`,
+learn: `An inference question asks for something that is **true but not said**: “What can be known about the woman?”, “What does the man imply?”
+
+Join **two clues** and take **one small step**. “I’ll need to borrow a tie” and “the interview’s at nine” tell you that he does not own a tie. They do not tell you that he is poor.
+
+Ask: “**Which words prove this?**” If you cannot point to any, the option is a guess from real life.`,
+steps: [`Read each option as a claim that needs proof.`, `While you listen, note facts, not conclusions.`, `Match the facts to the options.`, `Choose the option with proof, even if it sounds less interesting.`],
+traps: [`Something that is likely in real life but has no proof here.`, `A step that is too big.`, `An option that repeats a word but changes the fact.`],
+example: {text: `**Man:** Excuse me, is this seat free?
+
+**Woman:** Yes, of course. Let me move my books. It’s busier than usual, isn’t it?
+
+**Man:** Is it? I’ve only just moved here. I’m still learning which bus goes where.
+
+**Woman:** Well, this one always fills up at the hospital.`,
+q: [`What can be known about the woman?`, `She often takes this bus | “Busier than usual” and “always fills up” show that she knows this bus well.`, `She works at the hospital | The bus stops there; her job is not mentioned.`, `She is new in the area | This is the man.`, `She is a student | Books are not enough proof.`],
+think: `Two clues, one small step: she knows what is usual and what always happens, so she rides here often.`},
+practice: [
+{text: `**Woman:** You’re up early.
+
+**Man:** I haven’t been to bed. The baby had other ideas.
+
+**Woman:** Oh dear. Isn’t it your big presentation today?
+
+**Man:** At ten. If I start talking about milk and nappies, please stop me.
+
+**Woman:** I’ll sit in the front row and cough. Have you eaten?
+
+**Man:** There’s cold coffee in the car.
+
+**Woman:** That’s not breakfast. Come on, the canteen’s open. My treat.`, qs: [
+[`What can be known about the man?`, `He is very tired | “I haven’t been to bed.”`, `He got up early to prepare | He did not sleep at all, because of the baby.`, `He works with children | The baby is his own.`, `He forgot his presentation | He knows it is at ten.`],
+[`What does the woman mean by “My treat”?`, `She will pay | A “treat” here is something you buy for someone.`, `She will cook | They are going to the canteen.`, `She has some sweets | Sweets are not mentioned.`, `She will give the talk | He will give it at ten.`],
+[`How are the speakers probably connected?`, `They work together | She will be at his presentation, and they share a canteen.`, `They are married | She does not know about his night.`, `They have just met | She knows about his big day.`, `They are a doctor and a patient | She cares, but nothing is medical.`]]},
+{text: `My first restaurant had six tables. In the first week I cooked for eleven people, and four of those were my family. I remember my father quietly leaving money under his plate, as if he were any other customer. Two years later you had to book a month ahead. People ask me for the secret. I tell them it was the soup, but really it was a woman from a newspaper who came in to get out of the rain.`, qs: [
+[`What does the speaker suggest about his first week?`, `Business was bad | Eleven people in a week, four of them family.`, `The food was bad | Few people came; nobody complained.`, `His father was angry | His father helped him quietly.`, `The restaurant was too small | Six tables were enough for eleven people.`],
+[`What can we understand about the woman from the newspaper?`, `She wrote something good about the restaurant | She came by chance, and then it became busy.`, `She was a friend of his family | She came in only because of the rain.`, `She gave him the secret of the soup | The soup is his own answer.`, `She booked a month ahead | This is what people did later.`],
+[`Why did the father leave money under his plate?`, `To help his son without saying so | He did it “quietly”, “as if he were any other customer”.`, `Because he had forgotten to pay | He did it on purpose.`, `Because the meal was too expensive | The price is not mentioned.`, `To thank the waiter | No waiter is mentioned.`]]}]},
+
+{id: 'l-not', band: 'B2', title: `What is NOT mentioned?`,
+seen: `Seen in Dong Thap University’s sample paper: 2 questions, both in Part 3.`,
+learn: `In a NOT question, three options are in the recording and **one is not**. You are looking for the one you did not hear.
+
+Typical questions: “What is NOT mentioned about …?”, “Which of these is NOT a reason?”
+
+You cannot keep four options in your head. **Tick them off** on paper as you hear them.
+
+The three true options are often said in **other words**, sometimes all together in a list, sometimes far apart.`,
+steps: [`Circle NOT before the recording starts.`, `Think of other words for each option.`, `Tick an option when you hear its idea.`, `The one without a tick is the answer.`],
+traps: [`Choosing something that you did hear, because you forgot the NOT.`, `Missing a tick because the speaker used other words.`, `Choosing something the speaker says “no” to. For “not mentioned”, it was still mentioned.`],
+example: {text: `Our evening classes are popular for several reasons. They don’t cost much, and the teachers are professionals who still do the job during the day. Most students also tell us they’ve made new friends here. And if you miss a lesson, you can watch it later on our website.`,
+q: [`What is NOT mentioned about the evening classes?`, `They give a certificate | Nothing is said about a certificate.`, `They are cheap | “They don’t cost much.”`, `The teachers have real experience | “Professionals who still do the job.”`, `The lessons are recorded | “You can watch it later on our website.”`],
+think: `Tick cheap, tick experience, tick recorded. No tick for a certificate.`},
+practice: [
+{text: `People sometimes ask why I moved my whole company to this little town. Well, the rent is a third of what I paid in the capital. My staff can cycle to work, so they arrive in a good mood. The young people here leave school with excellent computer skills. And I must admit that I like looking out at the hills. I was afraid that the internet would be slow, but it’s faster than before. The one thing I miss is a direct train to the airport.`, qs: [
+[`What is NOT given as a reason for moving?`, `Lower taxes | Taxes are not mentioned.`, `Cheaper rent | “The rent is a third of what I paid.”`, `Skilled young people | They have “excellent computer skills”.`, `A pleasant view | “I like looking out at the hills.”`],
+[`What does the speaker miss?`, `Easy travel to the airport | “A direct train to the airport.”`, `Fast internet | It is faster than before.`, `Cycling to work | The staff can cycle now.`, `His old staff | He moved the whole company.`]]},
+{text: `This is the oldest swimming pool in the country that is still open. When it was built in 1903, most houses in this street had no bathroom, so people came here to wash. They paid two pennies, and got soap and a towel. Later, schools brought children here for lessons, and in the nineteen thirties there were even concerts, with a floor laid over the water. During the war it became a hospital for a short time. Swimmers came back in 1946. Ten years ago the city wanted to knock the building down, but eight thousand people signed a letter to save it. Now it has been repaired, with solar panels on the roof, and it’s open every day of the year, except New Year’s Day.`, qs: [
+[`What was the building NOT used for?`, `A market | A market is not mentioned.`, `A hospital | “During the war it became a hospital.”`, `Concerts | “There were even concerts.”`, `Washing | “People came here to wash.”`],
+[`What did people get for two pennies?`, `Soap and a towel | “They paid two pennies, and got soap and a towel.”`, `A swimming lesson | Schools had lessons later.`, `A concert ticket | The concerts came in the 1930s.`, `A bathroom at home | They came because they had none.`],
+[`Why is the building still there?`, `Local people fought for it | “Eight thousand people signed a letter to save it.”`, `The city wanted to keep it | The city wanted to knock it down.`, `It was a famous hospital | It was a hospital only for a short time.`, `A school bought it | Schools only used the pool.`],
+[`What is NOT mentioned about the pool today?`, `The price of a ticket | Today’s price is not given.`, `Its source of energy | “Solar panels on the roof.”`, `The day it closes | It closes on New Year’s Day.`, `The recent repairs | “Now it has been repaired.”`]]}]},
+
+{id: 'l-news', band: 'B2', title: `News reports and interviews`,
+seen: `Following radio and TV is part of the B1 level description in a published course book. The exam has no separate news part; this practice helps with Part 3.`,
+learn: `A news report puts the **most important fact first**. The first sentence usually tells you who, what and where. The details come after.
+
+Listen for the **five Ws**: who, what, where, when, why.
+
+Notice **where the information comes from**: “Police say …”, “According to the mayor, …”, “Some residents believe …”. A fact and an opinion are not the same.
+
+In an interview, the question tells you what the next answer is about. Listen to the interviewer too.`,
+steps: [`Catch the first sentence of each story.`, `Write one word for each W.`, `Mark opinions with the name of the person.`, `At the end, say the story in one sentence.`],
+traps: [`Missing the first sentence and trying to guess the topic from a detail.`, `Taking one person’s opinion as a fact.`, `Mixing up what has happened and what may happen.`],
+example: {text: `Here is the local news. The bridge over the River Tane will stay closed until March, the council said this morning. Engineers found cracks in it last week. Shop owners on the east side say they’re already losing customers, and some believe that the work could be finished much sooner.`,
+q: [`What is the main news?`, `A bridge will be closed for some time | The first sentence gives the main fact.`, `Some shops have closed | They are losing customers; they have not closed.`, `A bridge has fallen into the river | It has cracks, but it is standing.`, `The work will finish sooner than planned | This is the opinion of some shop owners.`],
+think: `What: bridge closed. Where: River Tane. When: until March. Why: cracks. The rest is opinion.`},
+practice: [
+{text: `A thirteen-year-old girl from Hartley has become the youngest person to swim across Lake Orr. Maya Collins finished the fourteen-kilometre swim on Sunday in just under five hours. Her coach followed her in a small boat. Maya said the cold was harder than the distance. She has raised four thousand pounds for a children’s hospital, where her brother was a patient last year.`, qs: [
+[`Why is Maya in the news?`, `She has set a record | She is “the youngest person to swim across Lake Orr”.`, `She has saved her brother’s life | Her brother was in hospital last year.`, `She has crossed a lake in a boat | Her coach was in the boat.`, `She has won a race | Nobody was racing against her.`],
+[`What was the most difficult thing for her?`, `The temperature | “The cold was harder than the distance.”`, `The distance | The cold was harder.`, `The five hours without her coach | Her coach followed her all the way.`, `Raising the money | She does not say this was hard.`]]},
+{text: `**Woman:** Welcome back. With me in the studio is Oliver Grant, who has spent a year living without buying anything new. Oliver, why did you do it?
+
+**Man:** Everyone thinks it was for the planet. It wasn’t, at first. I’d lost my job, and I had to be careful. The planet came later.
+
+**Woman:** What was the hardest part?
+
+**Man:** Not clothes. I could mend those. It was other people’s birthdays. I felt terrible with nothing to give.
+
+**Woman:** And what did you do?
+
+**Man:** I started giving my time. I painted a friend’s fence. I taught my niece to ride a bike. She still talks about it.
+
+**Woman:** The year ended last month. What’s the first thing you bought?
+
+**Man:** A toothbrush. And then nothing for two weeks. The shops felt so loud.
+
+**Woman:** Some people say that if we all lived like you, shops would close and workers would lose their jobs.
+
+**Man:** They may be right. I’m not telling anyone to copy me. I’m only saying, wait a day before you pay.`, qs: [
+[`Why did Oliver begin the year?`, `He had little money | “I’d lost my job, and I had to be careful.”`, `He wanted to protect the planet | “It wasn’t, at first.”`, `A radio station asked him to | The interview came after the year.`, `He disliked noisy shops | He noticed the noise at the end.`],
+[`What was hardest for him?`, `Having no presents for people | “Other people’s birthdays … with nothing to give.”`, `Having no new clothes to wear at parties | He could mend his clothes.`, `Teaching his niece | This was a gift that worked well.`, `Living without a toothbrush | A toothbrush was only the first thing he bought.`],
+[`What does Oliver say about the effect on shops and jobs?`, `The critics could be right | “They may be right.”`, `The critics are wrong | He does not say this.`, `The effect would be good | He does not call it good.`, `The shops should close | He does not want to tell people what to do.`],
+[`What advice does he give?`, `Think before you buy | “Wait a day before you pay.”`, `Buy nothing for a year | “I’m not telling anyone to copy me.”`, `Give up birthdays | He gives his time instead.`, `Shop only once a month | No such rule is given.`]]}]},
+
+{id: 'l-function', band: 'C1', title: `Why does the speaker say this?`,
+seen: `Seen in Dong Thap University’s sample paper, in Part 3: 3 questions.`,
+learn: `These questions ask about the **job** of a sentence or an example: “Why does the professor mention …?”, “Why does the speaker say this?”
+
+The words are easy to hear. The answer is in the sentence **before** or **after**, because that is the point the example supports.
+
+Common jobs: to **give an example**, to **show a contrast**, to **correct a wrong idea**, to **introduce a topic**, to **get attention**, to **make a joke**, to **show how large something is**.
+
+Some questions are not real questions. “Does that mean we should all stop driving? Of course not.” The speaker asks it to stop a wrong conclusion.`,
+steps: [`Read the question and notice the line or the name.`, `When it comes, listen to the sentences on both sides.`, `Finish this sentence: “The speaker says this **to** …”`, `Choose the option with that job, not a fact about the example.`],
+traps: [`A true fact about the example that does not explain why it is there.`, `Taking a joke or an idiom word for word.`],
+example: {text: `Honey bees get all the attention. But there are more than twenty thousand kinds of bee, and most of them live alone, without a queen or any honey. Think of your street. If you only knew the people at number one, would you say you knew your neighbours? The bees we should worry about most are the ones we’ve never noticed.`,
+q: [`Why does the speaker talk about a street?`, `To show how little we know about bees | Knowing one house is like knowing one kind of bee.`, `To explain where bees live | The street is a comparison, not a place for bees.`, `To say that people are bad neighbours | This is not about real neighbours.`, `To describe a dangerous kind of bee | No bee is called dangerous.`],
+think: `Before: thousands of kinds. After: the ones we have never noticed. So the street makes that point clear.`},
+practice: [
+{text: `When the first elevators appeared, people were afraid of them. A strong rope can break, after all. So in 1854 Elisha Otis did something rather dramatic. He stood on a platform high above a crowd in New York and had the rope cut. The platform dropped a few centimetres and stopped. His safety brake had worked. Now, Otis didn’t invent the elevator. Lifting machines are as old as the pyramids. What he invented was trust. And trust changed the shape of our cities. Before elevators, the top floor was the cheapest, because nobody wanted to climb the stairs. Suddenly, it was the most expensive. Ask anyone who’s tried to rent a flat with a view. I tell this story to my engineering students every year. They’d like to talk about motors. I’d like them to remember the crowd.`, qs: [
+[`Why does the speaker mention the pyramids?`, `To show that lifting machines are very old | “Otis didn’t invent the elevator. Lifting machines are as old as the pyramids.”`, `To explain how the pyramids were built by engineers | This is not her subject.`, `To compare them with New York | They are not compared with a city.`, `To give an example of a tall building with lifts | The pyramids are used only for their age.`],
+[`Why does she say, “Ask anyone who’s tried to rent a flat with a view”?`, `To remind us that top floors are expensive today | It follows “Suddenly, it was the most expensive”.`, `To advise students to rent a flat | It is not real advice.`, `To complain about her own flat | She does not mention her own flat.`, `To show that people still fear lifts | The fear ended after 1854.`],
+[`What does she mean by “I’d like them to remember the crowd”?`, `Engineers must think about how people feel | The crowd’s fear and trust mattered as much as the motor.`, `Engineers should learn to speak in public | The crowd is not about public speaking.`, `Students should study the history of New York | New York is only the place of the story.`, `Too many people use elevators | Numbers of users are not mentioned.`]]},
+{text: `Let me ask you something. What did you have for lunch on the third of last month? Don’t worry, I can’t remember either. Now, what were you doing when you heard that you’d passed your most important exam? You see the difference. Our memory isn’t a camera. It’s more like an editor, who keeps the exciting pages and throws away the rest. And like some editors, it adds a little of its own. In one study, people were shown a film of a car accident. Those who were asked how fast the cars “smashed” into each other gave higher speeds than those who heard the word “hit”. A week later, some of them even remembered broken glass. There was no broken glass. So does that mean that we should never trust a witness? No. It means we should be careful how we ask.`, qs: [
+[`Why does the speaker ask about lunch?`, `To show that we forget ordinary days | Nobody can remember it; the exam is different.`, `To find out what the listeners eat | He does not want an answer.`, `To say that lunch is important before exams | The two questions are not connected like this.`, `To test one listener’s memory | He speaks to everyone and says it is normal.`],
+[`Why does he compare memory to an editor?`, `It chooses some things and changes others | It “keeps the exciting pages” and “adds a little of its own”.`, `It works slowly and makes many mistakes | Speed is not mentioned.`, `It records everything exactly | This would be a camera.`, `It is important for writers | Writing is not the topic.`],
+[`Why does he ask, “Does that mean that we should never trust a witness?”`, `To stop listeners from going too far | He answers “No” and gives a smaller conclusion.`, `To suggest that witnesses usually lie | They were not lying; the question changed their memory.`, `To admit that the study was wrong | He uses the study as proof.`, `To introduce a new study on witnesses | He is finishing, not beginning.`]]}]},
+
+{id: 'l-phrase', band: 'C1', title: `Phrases and idioms in context`,
+seen: `Seen once in Can Tho University’s sample paper, in Part 3. A 2015 training guide for question writers also names vocabulary.`,
+learn: `The question quotes a phrase: “What does the speaker mean by …?” The phrase is often an **idiom**, so the words alone do not give the meaning.
+
+You do not need to know it already. The speaker usually **helps you** just before or after: an example, a contrast, or the same idea in plain words.
+
+Listen to the **feeling**, too. Is the speaker pleased, worried or joking? It removes one or two options.`,
+steps: [`Read the phrase and guess: good or bad?`, `Listen to the sentence before it and the sentence after it.`, `Put each option in place of the phrase.`, `Choose the one that keeps the story the same.`],
+traps: [`The word-for-word meaning.`, `An option that repeats one word from the idiom.`],
+example: {text: `**Woman:** How’s the new boss?
+
+**Man:** He seems strict, but his bark is worse than his bite. Last week he shouted at me about a late report. Ten minutes later he brought me a coffee and said not to worry.`,
+q: [`What does the man mean by “his bark is worse than his bite”?`, `The boss is kinder than he sounds | He shouted, then brought a coffee.`, `The boss has a noisy dog | “Bark” and “bite” come from dogs, but this is about a person.`, `The boss is worse than the last one | They do not talk about the last boss.`, `The boss punishes people who are late | He told the man not to worry.`],
+think: `The example after the idiom explains it: loud first, kind ten minutes later.`},
+practice: [
+{text: `**Man:** Did you ask your parents about the trip?
+
+**Woman:** I did. Mum’s fine with it, but Dad’s sitting on the fence. One minute he says I’m old enough, and the next he’s reading me stories about lost passports.
+
+**Man:** Show him the plan. Mine came round once they’d seen the hotel booking.
+
+**Woman:** Came round to your house?
+
+**Man:** No! I mean they changed their minds and said yes.`, qs: [
+[`What does “sitting on the fence” mean here?`, `Not deciding | “One minute … and the next …” shows that he cannot decide.`, `Working in the garden | This is the word-for-word meaning.`, `Refusing to talk | He talks about it a lot.`, `Being very angry | He is worried, not angry.`],
+[`What did the man’s parents do?`, `They agreed after some time | “They changed their minds and said yes.”`, `They visited the woman’s house | She misunderstands “came round”.`, `They booked the hotel for him | They saw the booking.`, `They went on the trip with him | This is not said.`]]},
+{text: `When I opened my bakery, I bit off more than I could chew. I was baking all night, serving all day and doing the accounts on Sundays. After six months I fell asleep in a customer’s birthday cake. My sister said, “Something has to give.” She was right. I closed on Mondays, hired a student, and stopped making forty kinds of bread. Now we make nine. I thought people would complain, but sales went through the roof. We had to order a second oven. If you’re starting a business, my advice is simple. Don’t try to run before you can walk. Do a few things well, and let the rest wait.`, qs: [
+[`What does “I bit off more than I could chew” mean here?`, `She took on too much work | All night, all day and Sundays: it was too much.`, `She ate too much of her bread | It sounds like eating, but it is about work.`, `She paid too much for the shop | The price of the shop is not mentioned.`, `She made cakes that were hard to eat | The cakes were not the problem.`],
+[`What happened when “sales went through the roof”?`, `The bakery sold much more | They needed a second oven.`, `The building was damaged | The roof is not a real one here.`, `Customers complained about prices | She expected complaints, but they did not come.`, `The bakery sold less bread | A second oven shows the opposite.`],
+[`What did her sister mean by “Something has to give”?`, `Something must change | After this, she closed on Mondays and hired help.`, `She should give bread away | “Give” here is not about presents.`, `Customers should pay more | Prices are not mentioned.`, `Someone should give her a cake | The cake was only a funny moment.`],
+[`What does “Don’t try to run before you can walk” advise people to do?`, `Start with simple things | “Do a few things well, and let the rest wait.”`, `Take more exercise | It is not about sport.`, `Open a shop near home | The place is not mentioned.`, `Work faster than others | It says the opposite: go slowly.`]]}]},
+
+{id: 'l-traps', band: 'C1', title: `Trap clinic: why wrong options sound right`,
+seen: `The traps come from published practice advice, a 2015 training guide for question writers and our own analysis.`,
+learn: `You now know the question types. This lesson trains the last step: **finding out why a wrong option is wrong**.
+
+**About the facts:** the old fact before a correction; the right kind of fact about the wrong thing or person; a true fact that does not answer the question.
+
+**About the words:** the same word with another meaning; “not”, “hardly” or “no longer” that you missed; the opposite of what was said.
+
+**About the size:** one detail offered as the main idea; an option that is too strong, with “always”, “everyone” or “completely”.`,
+steps: [`Choose your answer as usual.`, `Give each other option the name of its trap: old fact, wrong person, word match, too strong.`, `If you cannot name the trap, think again about that option.`, `Keep a list of the traps that catch you most often.`],
+traps: [`Changing a good answer only because another option repeats words from the recording.`, `Using all your time on one question while the recording goes on.`],
+example: {text: `**Man:** Is the science course as hard as people say?
+
+**Woman:** The reading isn’t, and I don’t mind the exams. It’s the laboratory reports. You need one every week, and they take me the whole of Sunday.
+
+**Man:** I thought you had football on Sundays.
+
+**Woman:** I used to.`,
+q: [`What does the woman find difficult about the course?`, `The weekly reports | “It’s the laboratory reports.”`, `The exams | Rejected: “I don’t mind the exams.”`, `Everything about it | Too strong: the reading is not hard.`, `Playing football at the same time | Old fact: “I used to.”`],
+think: `Each wrong option has a trap with a name: rejected idea, too strong, old fact.`},
+practice: [
+{text: `**Woman:** I hear you’ve sold your car.
+
+**Man:** Nearly. Somebody offered me four thousand, but he wanted me to fix the brakes first. That’s six hundred. So I’ve said yes to a woman who’ll take it as it is for three and a half.
+
+**Woman:** Won’t you miss it?
+
+**Man:** Hardly. I’ve used it twice since the metro opened. My daughter’s the one who’s upset. She learned to drive in it.`, qs: [
+[`How much will the man get for his car?`, `3,500 | He has said yes to the woman who will pay “three and a half”.`, `4,000 | Trap: the offer he did not take.`, `600 | Trap: the cost of the brakes.`, `3,400 | Trap: four thousand less the repair, but he did not choose this.`],
+[`How does the man feel about losing the car?`, `He does not really mind | “Hardly” means almost not at all.`, `He is upset | Trap: wrong person. His daughter is upset.`, `He is extremely happy | Trap: too strong.`, `He is worried about driving the metro | Trap: word match. He only travels by metro.`]]},
+{text: `You may have read that the city’s young people no longer go to the theatre. The numbers say something different. It’s true that sales of full-price tickets to people under twenty-five have fallen by half since 2015. But in that time we’ve started ten-dollar Tuesdays, and on Tuesdays almost two thirds of the audience are students. If you add everything together, more young people come now than ever before. What has really changed is how they choose. They used to book weeks ahead. Now they decide on the same afternoon, often because of a message from a friend. For a theatre, that’s frightening. At noon we may have forty people, and by seven the house is full. My older colleagues would like the old days back. I wouldn’t. An audience that chooses you at the last minute really wants to be there. What I do worry about is the actors’ pay, because ten dollars doesn’t go far.`, qs: [
+[`What is the speaker’s main point about young people?`, `Their way of going to the theatre has changed | “What has really changed is how they choose.”`, `They have stopped going to the theatre | Trap: the wrong idea that he corrects.`, `They go only on Tuesdays | Trap: too strong. Tuesdays are popular, but “only” is not said.`, `They buy fewer full-price tickets | Trap: a true detail, but too narrow.`],
+[`What is true of full-price sales to under-25s since 2015?`, `They have fallen by half | “Have fallen by half since 2015.”`, `They have fallen by two thirds | Trap: wrong thing. Two thirds is the share of students on Tuesdays.`, `They have reached their highest level | Trap: this is all young visitors, not full-price sales.`, `They have not changed | Trap: the opposite.`],
+[`Who would like to go back to the old days?`, `Some people who work with the speaker | “My older colleagues would like the old days back.”`, `The speaker | Trap: wrong person. “I wouldn’t.”`, `The students | Trap: wrong person again.`, `Everyone at the theatre | Trap: too strong. The speaker does not agree.`],
+[`What is the speaker worried about?`, `What the actors earn | “What I do worry about is the actors’ pay.”`, `Empty seats at seven o’clock | Trap: the opposite. By seven it is full.`, `Messages between friends | Trap: these help the theatre.`, `The quality of the plays | Trap: not mentioned at all.`]]}]},
+
+{id: 'l-part3', band: 'C1', title: `Part 3: following a full talk`,
+seen: `Three talks with five questions each is the official format. The method is study advice.`,
+learn: `Part 3 has 15 of the 35 questions, so it is worth the most. One speaker talks for a few minutes, and nobody interrupts to help you.
+
+**Use the five questions as a map.** They usually follow the talk: question 1 near the start, question 5 near the end. A question about the whole talk can be anywhere.
+
+**If you get lost, wait for the next signpost** and find the question it belongs to. Losing one answer is normal. Losing three because you looked for one is the real danger.
+
+For B1, take the detail and reason questions first. For B2 and C1, you also need attitude, inference and the job of an example.`,
+steps: [`Read the five questions and write the type beside each: detail, reason, function, attitude, main idea.`, `Underline one key word in each. It tells you when to listen hard.`, `Keep your eyes on two questions: this one and the next.`, `Answer while you listen, and leave the main idea for last.`],
+traps: [`Waiting for an answer that has already gone.`, `Trying to understand every word of a difficult subject.`, `Using what you already know instead of what the speaker says.`],
+example: {text: `So why do some songs stay in our heads all day? One idea is that they’re simple. That’s partly true. But plenty of simple songs disappear in a minute. The songs that stay tend to have one small surprise, such as a jump or a silence where we don’t expect it. The brain goes back to it again and again, rather like a tongue to a broken tooth.`,
+q: [`Why does the speaker mention a broken tooth?`, `To show how the brain returns to a surprise | “Goes back to it again and again, rather like a tongue …”`, `To say that some songs are painful | It is a comparison about returning, not about pain.`, `To introduce a talk about health | The topic is songs.`, `To prove that simple songs are best | He says that being simple is not enough.`],
+think: `A function question: look at the words just before the example. They say what it is for.`},
+practice: [
+{text: `Good afternoon. I’m a sound engineer, but I’d like to talk to you today about silence. A few years ago I was asked to record the quietest place in the country. I drove for nine hours to a forest in the north, put up my microphones and waited. In twenty-four hours, the longest time without any human noise was eleven minutes. There was always a plane, a distant road or a machine.
+
+Does it matter? Birds certainly think so. In noisy cities, some of them now sing at a higher note so that they can be heard. Others sing at night, when the traffic stops. That may sound charming, but a bird that sings all night is a tired bird. And then there are the whales, which can call to each other across hundreds of kilometres, or could, before the ships came.
+
+What about us? We say that we get used to noise. We stop noticing it, that’s true, but the body doesn’t. In one study near an airport, people who said the planes no longer woke them still had faster hearts each time one passed.
+
+Now, I don’t want to go back to a world without engines. I like my car, and I love aeroplanes. But noise isn’t like other pollution. If you stop a factory from putting poison into a river, the river needs years to recover. If you switch off a noise, it’s gone at once. That’s why I’m hopeful. Quiet roads, better engines, a few hours each night without flights: we already know what to do.
+
+So here’s a small task for you. This evening, sit outside for ten minutes and write down everything that you hear. Most people fill a page. Then ask yourself which of those sounds you would miss.`, qs: [
+[`What did the speaker find in the forest?`, `It was never quiet for long | The longest time without human noise was eleven minutes.`, `It was completely silent for a day | He recorded for twenty-four hours, but there was noise.`, `It was full of birds that sang at night | The birds he describes are in cities.`, `It was too far from any road to record | He could hear a distant road.`],
+[`Why do some city birds sing at night?`, `There is less traffic then | They sing at night “when the traffic stops”.`, `They have more energy then | They become tired.`, `They are afraid of people | Fear is not mentioned.`, `The street lights wake them | Lights are not mentioned.`],
+[`Why does the speaker mention the study near an airport?`, `To show that noise affects us even if we do not notice it | “We stop noticing it … but the body doesn’t.”`, `To show that people can learn to sleep well with noise around them | The people thought so, but their hearts were faster.`, `To complain about the price of flying | Prices are not mentioned.`, `To explain why he dislikes aeroplanes | “I love aeroplanes.”`],
+[`Why does he compare noise with poison in a river?`, `To show that noise can be removed quickly | The river needs years; noise is “gone at once”.`, `To show that noise kills fish | He does not say this.`, `To say that factories are too loud | The factory in the example makes poison.`, `To prove that noise is the worst kind of pollution | He does not say which is worst.`],
+[`How does the speaker feel about the future?`, `Hopeful | “That’s why I’m hopeful … we already know what to do.”`, `Angry | He suggests answers calmly.`, `Uninterested | He gives the listeners a task.`, `Certain that engines must go | “I don’t want to go back to a world without engines.”`],
+[`What is the talk mainly about?`, `How human noise affects life, and what can be done | It covers animals, people and answers.`, `How to record sounds in a forest | Trap: only the opening story.`, `Why birds have changed their songs in noisy cities | Trap: one example, so too narrow.`, `The history of pollution all over the world | Trap: much too wide.`]]}]}
 ];

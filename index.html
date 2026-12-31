@@ -468,6 +468,11 @@ const uidNew=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 // a second click confirms, because the frame has no confirm() dialog
 const sure=(label,fn)=>el('button',{type:'button',className:'ghost',textContent:label,onclick(){if(this.dataset.sure)fn();else{this.dataset.sure=1;this.textContent='Confirm '+label.toLowerCase()}}});
 
+/* ---------- recordings ---------- */
+const player=(src,label)=>[el('audio',{controls:true,preload:'metadata',src,'aria-label':label,onerror(){this.nextSibling.textContent='This recording could not be loaded. Check your connection, or tell your teacher.'}}),el('p',{role:'alert'})];
+// one recording at a time; play events do not bubble, so listen on the way down
+document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>a!==e.target&&a.pause()),true);
+
 /* ---------- taking a test ---------- */
 const questions=()=>cur.passages.flatMap(p=>p.qs);
 const stateKey=id=>id==='builtin'?'vstep-reading':'vstep-test-'+id;
@@ -480,15 +485,13 @@ function openTest(t){
   if(st.test)t=cur={...t,...st.test}; // a submitted result keeps the questions and key it was marked with
   let n=0;
   const passages=t.passages.map((p,i)=>el('section',{className:'passage',id:'p'+(i+1)},
-    el('article',{tabIndex:0},el('h2',EN,rich(p.title)),p.audio&&[el('audio',{controls:true,preload:'metadata',src:p.audio,'aria-label':'Recording for '+p.title,onerror(){this.nextSibling.textContent='This recording could not be loaded. Check your connection, or tell your teacher.'}}),el('p',{role:'alert'})],p.text.split(/\n\s*\n/).filter(Boolean).map(x=>el('p',EN,rich(x)))),
+    el('article',{tabIndex:0},el('h2',EN,rich(p.title)),p.audio&&player(p.audio,'Recording for '+p.title),p.text.split(/\n\s*\n/).filter(Boolean).map(x=>el('p',EN,rich(x)))),
     el('div',{},p.qs.map(q=>{const num=++n;return el('fieldset',{id:'f'+num},el('legend',EN,el('b',{},num+'. '),rich(q.q)),
       q.o.map((o,j)=>{const L='ABCD'[j];return el('label',{},el('input',{type:'radio',id:'q'+num+L,name:'q'+num,value:L,checked:st.a[num]===L}),el('span',EN,L+'. ',rich(o)))}),el('p',{className:'mark'}))}))));
   const form=el('form',{id:'quiz',autocomplete:'off'},passages,
     el('p',{},el('button',{type:'submit',id:'submit',textContent:'Submit and see score'}),' ',el('button',{type:'button',id:'again',textContent:'Try again',onclick(){store.del(stateKey(cur.id));openTest([...BUILTIN,...tests].find(x=>x.id===cur.id)||cur);scrollTo(0,0)}})),
     el('p',{id:'warn',role:'alert'}));
   form.onchange=e=>{st.a[e.target.name.slice(1)]=e.target.value;warned=false;$('warn').textContent='';save();count()};
-  // one recording at a time; play events do not bubble, so listen on the way down
-  form.addEventListener('play',e=>form.querySelectorAll('audio').forEach(a=>a!==e.target&&a.pause()),true);
   form.onsubmit=e=>{e.preventDefault();const left=questions().length-Object.keys(st.a).length;
     if(left>0&&!warned){warned=true;$('warn').textContent=left+' questions are unanswered. Press Submit again to score anyway.';return}
     finish()};
@@ -679,6 +682,8 @@ function quiz(sets,body,answers,explain,done){
 /* ---------- classroom ---------- */
 // passed lessons are kept with the passed vocabulary levels, under the lesson's id
 const LESSONS=window.LESSONS||[];
+// a lesson's skill is the first letter of its id
+const skillOf=l=>({l:'Listening',r:'Reading'})[l.id[0]];
 const paras=(s,make=x=>el('p',EN,rich(x)))=>s.split('\n\n').map(make);
 // [A] to [D] are places in the text, so they stay in order
 const answersOf=q=>{const o=q.slice(1).map(x=>{const[t,why]=x.split(' | ');return{t,why}});return o[0].t[0]==='['?o.sort((x,y)=>x.t<y.t?-1:1):shuffle(o)};
@@ -688,34 +693,38 @@ function renderClass(){
   if(i>=0){
     if(vShown===h)return; // an open lesson is never redrawn under the learner
     vShown=h;
-    return lesson(i);
+    return lesson(LESSONS[i]);
   }
-  const{passed}=vocab(),next=LESSONS.find(l=>passed[l.id]==null);
-  box.replaceChildren(el('h1',{},'Classroom: Reading'),
-    el('p',{},'One short lesson for each Reading skill and question type. Read the method, study an example, then answer 6 practice questions. '+PASS*100+'% passes the lesson.'),
-    el('p',{},el('b',{},LESSONS.filter(l=>passed[l.id]!=null).length+' of '+LESSONS.length+' lessons passed.'),' Follow the order, or open any lesson you need.'),
-    next?el('p',{},el('a',{className:'btn',href:'#class-'+next.id},'Next: '+next.title)):'',
+  const{passed}=vocab(),groups=['Listening','Reading'].map(skill=>{
+    const list=LESSONS.filter(l=>skillOf(l)===skill),next=list.find(l=>passed[l.id]==null);
+    return el('section',{},el('h2',{},skill),
+      el('p',{},el('b',{},list.filter(l=>passed[l.id]!=null).length+' of '+list.length+' lessons passed.'),' Follow the order, or open any lesson you need.'),
+      next?el('p',{},el('a',{className:'btn',href:'#class-'+next.id},'Next: '+next.title)):'',
+      el('div',{className:'stages'},BANDS.map(band=>el('article',{},el('h3',{},band),el('ul',{className:'levels'},list.map((l,n)=>l.band===band&&
+        el('li',{},el('a',{href:'#class-'+l.id},n+1+'. '+l.title,el('b',{},passed[l.id]!=null?'Passed '+passed[l.id]+'%':'Start')))))))))});
+  box.replaceChildren(el('h1',{},'Classroom'),
+    el('p',{},'One short lesson for each Listening and Reading skill and question type. Read the method, study an example, then answer 6 practice questions. '+PASS*100+'% passes the lesson.'),
     uid?'':el('p',{},'Your progress is kept in this browser. Sign in to keep it in your account.'),
-    el('div',{className:'stages'},BANDS.map(band=>el('article',{},el('h3',{},band),el('ul',{className:'levels'},LESSONS.map((l,n)=>l.band===band&&
-      el('li',{},el('a',{href:'#class-'+l.id},n+1+'. '+l.title,el('b',{},passed[l.id]!=null?'Passed '+passed[l.id]+'%':'Start')))))))),
-    el('p',{},el('small',{},'The levels and the order are a study guide, not official. The texts are written for practice, and many of the people and places are invented.')));
+    el('p',{className:'row'},groups.map(g=>el('button',{type:'button',className:'ghost',textContent:g.firstChild.textContent,onclick:()=>g.scrollIntoView()}))),
+    ...groups,
+    el('p',{},el('small',{},'The levels and the order are a study guide, not official. The texts and recordings are written for practice, with computer voices, and many of the people and places are invented.')));
 }
-function lesson(i){
-  const l=LESSONS[i],next=LESSONS[i+1],ex=l.example,sets=[],answers=[],whys=[];
-  const body=l.practice.map((p,k)=>el('section',{className:'passage'},el('article',{tabIndex:0,'aria-label':'Text '+(k+1)},paras(p.text)),el('div',{},p.qs.map(q=>{
+function lesson(l){
+  const list=LESSONS.filter(x=>skillOf(x)===skillOf(l)),i=list.indexOf(l),next=list[i+1],hear=skillOf(l)==='Listening',ex=l.example,sets=[],answers=[],whys=[];
+  const body=l.practice.map((p,k)=>el('section',{className:'passage'},hear?el('article',{},el('h3',{},'Recording '+(k+1)),player('audio/'+l.id+'-'+(k+1)+'.mp3','Recording '+(k+1)),el('div',{className:'script',hidden:true},el('h3',{},'Script'),paras(p.text))):el('article',{tabIndex:0,'aria-label':'Text '+(k+1)},paras(p.text)),el('div',{},p.qs.map(q=>{
     const n=sets.length,o=answersOf(q),set=el('fieldset',{},el('legend',EN,el('b',{},n+1+'. '),rich(q[0])),o.map(({t})=>el('label',{},el('input',{type:'radio',name:'v'+n,value:t}),el('span',EN,t))),el('p',{className:'mark'}));
     sets.push(set);answers.push(q[1].split(' | ')[0]);whys.push(o.map(x=>x.why));
     return set}))));
   const o=answersOf(ex.q),right=ex.q[1].split(' | ')[0];
   $('view-class').replaceChildren(
-    el('p',{},el('a',{href:'#class'},'All lessons'),' · Lesson '+(i+1)+' of '+LESSONS.length+' · '+l.band),
+    el('p',{},el('a',{href:'#class'},'All lessons'),' · '+skillOf(l)+' · Lesson '+(i+1)+' of '+list.length+' · '+l.band),
     el('h1',{},l.title),el('p',{},el('small',{},l.seen)),...paras(l.learn,x=>both('p',x)),
     el('div',{className:'grid'},el('section',{className:'card'},el('h3',{},'What to do'),el('ol',{},l.steps.map(x=>both('li',x)))),el('section',{className:'card'},el('h3',{},'Common traps'),el('ul',{},l.traps.map(x=>both('li',x))))),
-    el('h2',{},'Worked example'),el('p',{},'Choose your answer first, then open the explanation.'),
-    el('section',{className:'passage'},el('article',{tabIndex:0,'aria-label':'Example text'},paras(ex.text)),el('div',{},el('p',EN,el('b',{},rich(ex.q[0]))),el('ul',{className:'options'},o.map(x=>el('li',EN,x.t))),
-      el('details',{},el('summary',{},'Show the answer and the thinking'),el('p',{},el('b',{},'Answer: '+right)),both('p',ex.think),el('ul',{className:'options'},o.map(x=>el('li',{},el('b',EN,x.t+': '),x.why)))))),
-    el('h2',{},'Practice'),
-    ...quiz(sets,body,answers,n=>{sets[n].querySelectorAll('label span').forEach((s,j)=>s.append(el('small',{className:'why',translate:true},whys[n][j])));return[]},(n,pass)=>({
+    el('h2',{},'Worked example'),el('p',{},hear?'Play the recording once and choose your answer. Then open the explanation to see the script.':'Choose your answer first, then open the explanation.'),
+    el('section',{className:'passage'},hear?el('article',{},player('audio/'+l.id+'-0.mp3','Example recording')):el('article',{tabIndex:0,'aria-label':'Example text'},paras(ex.text)),el('div',{},el('p',EN,el('b',{},rich(ex.q[0]))),el('ul',{className:'options'},o.map(x=>el('li',EN,x.t))),
+      el('details',{},el('summary',{},'Show the answer and the thinking'),el('p',{},el('b',{},'Answer: '+right)),...(hear?[el('h3',{},'Script'),...paras(ex.text)]:[]),both('p',ex.think),el('ul',{className:'options'},o.map(x=>el('li',{},el('b',EN,x.t+': '),x.why)))))),
+    el('h2',{},'Practice'),hear?el('p',{},'Read the questions first, then play each recording once, as in the exam. The scripts open after you submit.'):'',
+    ...quiz(sets,body,answers,n=>{sets[n].querySelectorAll('label span').forEach((s,j)=>s.append(el('small',{className:'why',translate:true},whys[n][j])));return[]},(n,pass)=>($('view-class').querySelectorAll('.script').forEach(x=>x.hidden=false),{
       title:pass?'lesson passed':'not passed yet',
       text:pass?'Read the notes under the questions you missed, then go on.':'You need '+Math.ceil(sets.length*PASS)+' correct answers to pass. Read the notes under each answer, look at the method again, then try once more.',
       links:[pass?(next?el('a',{className:'btn',href:'#class-'+next.id},'Next: '+next.title):''):el('button',{type:'button',textContent:'Try again',onclick(){vShown=null;renderClass();scrollTo(0,0)}}),el('a',{href:'#class'},'All lessons')],

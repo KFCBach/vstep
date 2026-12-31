@@ -273,7 +273,7 @@ with sync_playwright() as p:
 
     # classroom: complete lessons, feedback on every answer, 5 of 6 passes, and guest progress moves to the account
     lessons = pg.evaluate("LESSONS")
-    assert len({l['id'] for l in lessons}) == len(lessons) == 22
+    assert len({l['id'] for l in lessons}) == len(lessons)
     longest = 0
     for l in lessons:
         assert l['band'] in ('B1', 'B2', 'C1') and all(l[k] for k in ('title', 'seen', 'learn', 'steps', 'traps')), l['id']
@@ -285,7 +285,14 @@ with sync_playwright() as p:
             longest += len(options[0][0]) > max(len(o[0]) for o in options[1:])
         for text in [l['learn'], l['example']['think'], *l['steps'], *l['traps'], *[part['text'] for part in l['practice']], *[q[0] for q in qs]]:
             assert text.count('**') % 2 == 0, f'unclosed bold: {text[:60]}'
-    assert longest < 22 * 7 * .45, f'the right answer is the longest one in {longest} of {22 * 7} questions'
+    assert longest < len(lessons) * 7 * .45, f'the right answer is the longest one in {longest} of {len(lessons) * 7} questions'
+    # every Listening part has its recording, and no recording is left over
+    hear = [l for l in lessons if l['id'].startswith('l-')]
+    read = [l for l in lessons if l['id'].startswith('r-')]
+    assert hear and read and len(hear) + len(read) == len(lessons)
+    clips = {f"{l['id']}-{n}.mp3" for l in hear for n in range(len(l['practice']) + 1)}
+    assert clips == {f.name for f in (Path(__file__).parent.parent / 'audio').glob('l-*.mp3')}
+    plain = lambda text: ' '.join(text.replace('**', '').split())
     def take_lesson(l, wrong=0):
         """answers the lesson, missing the first questions"""
         pg.goto(url + '#class-' + l['id'])
@@ -297,29 +304,35 @@ with sync_playwright() as p:
             if right.startswith('['):
                 assert options == ['[A]', '[B]', '[C]', '[D]'], options
             f.locator('input').nth(next(i for i, o in enumerate(options) if (o != right) == (n < wrong))).check()
-        assert '[object' not in pg.inner_text('#view-class'), l['id']
+        assert '[object' not in pg.text_content('#view-class'), l['id']
+        # a script stays closed until the answers are in
+        script = plain(l['practice'][-1]['text'])
+        assert (script in plain(pg.inner_text('#view-class'))) != (l in hear), l['id']
+        assert pg.locator('#view-class .quiz audio').count() == (len(l['practice']) if l in hear else 0), l['id']
         pg.click('#view-class .quiz [type=submit]')
         pg.wait_for_selector('#view-class .quiz-result')
+        assert script in plain(pg.inner_text('#view-class')), l['id']
         # each note must sit beside its own answer
         for q, f in zip(qs, pg.locator('#view-class .quiz fieldset').all()):
             shown = f.locator('label').evaluate_all("o => o.map(x => [x.querySelector('input').value, x.querySelector('.why').textContent])")
             assert sorted(shown) == sorted(o.split(' | ') for o in q[1:]), shown
         return pg.inner_text('#view-class .quiz-result')
+    all_passed = lambda: all(f'{len(x)} of {len(x)} lessons passed' in pg.inner_text('#view-class') for x in (hear, read))
     take_lesson(lessons[0], 2)
     assert '4 of 6 correct: not passed yet' in pg.inner_text('#view-class .quiz-result')
     pg.goto(url + '#class')
-    assert '0 of 22 lessons passed' in pg.inner_text('#view-class') and pg.locator('#view-class .levels a').count() == 22
+    assert all(f'0 of {len(x)} lessons passed' in pg.inner_text('#view-class') for x in (hear, read)) and pg.locator('#view-class .levels a').count() == len(lessons)
     assert '5 of 6 correct: lesson passed' in take_lesson(lessons[0], 1)
     for l in lessons[1:]:
         assert '6 of 6 correct' in take_lesson(l), l['id']
     pg.goto(url + '#class')
-    assert '22 of 22 lessons passed' in pg.inner_text('#view-class') and 'Passed 83%' in pg.inner_text('#view-class')
+    assert all_passed() and 'Passed 83%' in pg.inner_text('#view-class')
     pg.click('text=Sign in with Google')
     pg.wait_for_selector('text=Sign out')
-    pg.wait_for_function("JSON.parse(sessionStorage.fs)['attempts/u2'].vocab.passed['r-timing'] === 100 && !localStorage['vstep-vocab']")
+    pg.wait_for_function("JSON.parse(sessionStorage.fs)['attempts/u2'].vocab.passed['l-part3'] === 100 && !localStorage['vstep-vocab']")
     kept = pg.evaluate("JSON.parse(sessionStorage.fs)")['attempts/u2']
     assert kept['vocab']['passed']['b1-3'] == 100 and kept['vocab']['words'] == after['vocab']['words'] and kept['list'] == after['list'], 'lessons lost other progress'
-    assert '22 of 22 lessons passed' in pg.inner_text('#view-class')
+    assert all_passed()
     pg.evaluate("sessionStorage.offline = 1")
     take_lesson(lessons[0])
     pg.wait_for_selector('#view-class >> text=Saved in this browser only.')
@@ -329,7 +342,13 @@ with sync_playwright() as p:
     pg.click('text=Sign out')
     pg.wait_for_selector('text=Sign in with Google')
     pg.goto(url + '#class')
-    pg.wait_for_selector('text=0 of 22 lessons passed')
+    pg.wait_for_selector(f'text=0 of {len(read)} lessons passed')
+    # recordings load, and starting one stops the other
+    pg.goto(url + '#class-l-format')
+    pg.wait_for_selector('#view-class audio')
+    playing = pg.evaluate("""async () => { const a = [...document.querySelectorAll('#view-class audio')].slice(0, 2)
+        a.forEach(x => x.muted = true); await a[0].play(); await a[1].play(); return a.map(x => !x.paused && x.duration > 3) }""")
+    assert playing == [False, True], playing
 
     # the teacher manages the words, and learners get the changed list
     pg.goto(url + '#words')
@@ -562,7 +581,7 @@ with sync_playwright() as p:
     # a lesson, switched while answering
     pg.goto(url + '#class')
     pg.reload()
-    pg.wait_for_selector('text=Đã đạt 0/22 bài học.')
+    pg.wait_for_selector('text=Đã đạt 0/25 bài học.')
     all_vietnamese('classroom')
     for l in lessons:
         pg.goto(url + '#class-' + l['id'])
