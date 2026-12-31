@@ -7,6 +7,7 @@ Static site for GitHub Pages, with Firebase for sign-in and saved data. No build
 - `firebase-config.js`: Firebase web app config. The values are public by design.
 - `vocab.js`: the starting vocabulary words, by band and level. The layout and editing rules are at the top of the file.
 - `lessons.js`: the Classroom lessons. The layout and editing rules are at the top of the file.
+- `reading.js`: the two Reading practice tests that ship with the site and work signed out. The editing rules are at the top of the file.
 - `vi.js`: Vietnamese for the page, matched by its English wording. The rules are at the top of the file.
 - `firestore.rules`: database access rules. The teacher's email is a placeholder.
 - `tests/check.py`: browser test using a fake Firebase. Run: `pip install playwright && playwright install chromium && python tests/check.py`
