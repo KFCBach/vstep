@@ -94,7 +94,7 @@ with sync_playwright() as p:
     pg.reload()
     pg.wait_for_selector('#learners td')
     row = pg.inner_text('#learners')
-    assert 'Lan' in row and '10.0 C1' in row and '7.0 B2' in row, row
+    assert 'Lan' in row and '10.0 on track for C1' in row and '7.0 on track for B2' in row, row
 
     # the teacher marks a learner, and the learner sees the mark but cannot delete it
     pg.click('[aria-label="View Lan"]')
@@ -113,7 +113,7 @@ with sync_playwright() as p:
     pg.evaluate("sessionStorage.who = 'u2'")
     pg.reload()
     pg.wait_for_selector('#history >> text=Teacher’s mark: Speaking task')
-    assert '8.5 C1' in pg.inner_text('#cards') and '6.5 B2' in pg.inner_text('#cards')
+    assert '8.5 on track for C1' in pg.inner_text('#cards') and '6.5 on track for B2' in pg.inner_text('#cards')
     marks = pg.locator('#history tr', has_text='Teacher’s mark')
     assert marks.count() == 2 and marks.locator('button').count() == 0, 'learner can delete a mark'
     assert pg.inner_text('#log-title') == 'Add a score' and pg.locator('#history button').count() == 2
@@ -160,13 +160,13 @@ with sync_playwright() as p:
     pg.wait_for_selector('#history >> text=Listen')
     assert '10.0 (3/3)' in pg.inner_text('#history')
     assert all(pg.evaluate(paused)), 'audio plays on after leaving the test'
-    # every score from 0.0 to 10.0 has exactly one row in the starting stage table
+    # every score from 0.0 to 10.0, rounded to the nearest 0.5, has exactly one row in the starting stage table
     pg.evaluate("sessionStorage.who = 'u2'")
     pg.goto(url + '#test')
     pg.reload()
     rows = pg.evaluate("[...document.querySelector('#start table').rows].slice(1).map(r => [...r.cells].map(c => c.textContent))")
     def stages(score):
-        found = []
+        found, score = [], int(score * 2 + .5) / 2
         for label, stage, _ in rows:
             n = [float(x) for x in re.findall(r'\d+\.\d', label)]
             if 'Below' in label and score < n[0] or 'above' in label and score >= n[0] or len(n) == 2 and n[0] <= score <= n[1]:
@@ -444,13 +444,13 @@ with sync_playwright() as p:
     pg.fill('#log-score', '8')
     pg.click('#log-btn')
     pg.wait_for_selector('text=Score saved.')
-    assert '8.0 B2' in pg.inner_text('#cards')
+    assert '8.0 on track for B2' in pg.inner_text('#cards')
     pg.evaluate("sessionStorage.who = 't'")
     pg.goto(url + '#teacher')
     pg.reload()
     pg.wait_for_selector('#learners td')
     row = pg.inner_text('#learners')
-    assert 'Lan' in row and '8.0 B2 (self)' in row and '8.5 C1 (self)' not in row, row
+    assert 'Lan' in row and '8.0 on track for B2 (self)' in row and '8.5 on track for C1 (self)' not in row, row
 
     # the teacher edits a test they have just opened, and gets the new version
     pg.goto(url + '#tests')
@@ -517,7 +517,7 @@ with sync_playwright() as p:
     pg.evaluate(redraw)
     assert pg.input_value('#m-note') == 'Good start.', 'a redraw wiped the comment'
     pg.click('#m-save')
-    pg.wait_for_selector('#essays >> text=6.0 B2')
+    pg.wait_for_selector('#essays >> text=6.0 on track for B2')
     # marking again replaces the mark, also when the page is opened directly
     pg.locator('#essays tr', has_text='Lan').locator('a').click()
     pg.reload()
@@ -525,10 +525,10 @@ with sync_playwright() as p:
     assert pg.input_value('#m-score') == '6' and pg.input_value('#m-note') == 'Good start.'
     pg.fill('#m-score', '6.5')
     pg.click('#m-save')
-    pg.wait_for_selector('#essays >> text=6.5 B2')
+    pg.wait_for_selector('#essays >> text=6.5 on track for B2')
     assert len(fs()['marks/u2']['list']) == old + 1, fs()['marks/u2']
     sign_in('u2', '#writing')
-    pg.click('#h-list >> text=6.5 B2')
+    pg.click('#h-list >> text=6.5 on track for B2')
     pg.wait_for_selector('#h-list >> text=Good start.')
     pg.click('#h-list >> text=Delete')
     pg.click('#h-list >> text=Confirm delete')
