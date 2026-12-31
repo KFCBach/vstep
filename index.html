@@ -230,8 +230,8 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 .why{display:block;font-weight:400}#view-class li{max-width:65ch}#view-class .levels li{max-width:none}#view-class .grid{margin-top:24px}.card ol,.card ul{margin:0;padding-left:1.3em}.card li+li{margin-top:6px}
 #dict{position:fixed;z-index:20;inset:auto 0 0;max-height:45vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px 12px 0 0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:0 0 24px #0a3b4133}
 @media (min-width:700px){#dict{inset:auto;width:400px;border-radius:12px}}
-/* Vietnamese waits behind a button, unless the whole page is in Vietnamese */
-:root[lang=en] #dict:not(.vi) [lang=vi],:root[lang=vi] #dict .show,#dict.vi .show{display:none}
+/* only the Translate button, before it is pressed */
+#dict.ask{inset:auto;width:auto;padding:0;border:0;border-radius:8px;overflow:visible}
 #dict .top{display:flex;justify-content:space-between;align-items:center;gap:12px}#dict h2{margin:0;font-size:1.3rem;overflow-wrap:anywhere}#dict h3{margin:16px 0 4px;font-size:1.05rem}#dict p{margin:4px 0}#dict ul{margin:4px 0 12px;padding-left:1.2em}#dict li+li{margin-top:8px}#dict li p{color:var(--muted)}
 #view-class .options{padding-left:1.3em}#view-class summary{min-height:44px;padding:10px 0;font-weight:600;color:var(--accent);cursor:pointer}
 </style>
@@ -502,7 +502,7 @@ function openTest(t){
   $('view-run').replaceChildren(
     el('h1',{},t.title),
     changed&&Object.keys(s.a||{}).length?el('p',{role:'status'},el('b',{},'Your teacher changed this test, so it starts again.')):'',
-    el('p',{},el('b',{},'Time: '+t.minutes+' minutes. '+questions().length+' questions, 1 point each.'),' Choose one answer for each question. Highlight a word to look it up. The real exam does not allow a dictionary.'),
+    el('p',{},el('b',{},'Time: '+t.minutes+' minutes. '+questions().length+' questions, 1 point each.'),' Choose one answer for each question. Highlight a word and press Translate. The real exam does not allow a dictionary.'),
     el('p',{},'Practice material, not real exam questions. Your score is saved to your progress when you submit.'),
     el('button',{type:'button',id:'go',textContent:'Start '+t.minutes+'-minute timer',onclick(){st.end=Date.now()+t.minutes*6e4;save();paint()}}),
     el('div',{id:'result',role:'status',tabIndex:-1}),form);
@@ -720,7 +720,7 @@ function lesson(i){
     el('h2',{},'Worked example'),el('p',{},'Choose your answer first, then open the explanation.'),
     el('section',{className:'passage'},el('article',{tabIndex:0,'aria-label':'Example text'},paras(ex.text)),el('div',{},el('p',EN,el('b',{},rich(ex.q[0]))),el('ul',{className:'options'},o.map(x=>el('li',EN,x.t))),
       el('details',{},el('summary',{},'Show the answer and the thinking'),el('p',{},el('b',{},'Answer: '+right)),both('p',ex.think),el('ul',{className:'options'},o.map(x=>el('li',{},el('b',EN,x.t+': '),x.why)))))),
-    el('h2',{},'Practice'),el('p',{},'Highlight a word to look it up.'),
+    el('h2',{},'Practice'),el('p',{},'Highlight a word and press Translate to look it up.'),
     ...quiz(sets,body,answers,n=>{sets[n].querySelectorAll('label span').forEach((s,j)=>s.append(el('small',{className:'why',translate:true},whys[n][j])));return[]},(n,pass)=>({
       title:pass?'lesson passed':'not passed yet',
       text:pass?'Read the notes under the questions you missed, then go on.':'You need '+Math.ceil(sets.length*PASS)+' correct answers to pass. Read the notes under each answer, look at the method again, then try once more.',
@@ -757,13 +757,21 @@ const panel=$('dict');
 let looking='',inPanel=false;
 const hideWord=()=>{looking='';inPanel=false;panel.hidden=true};
 function placePanel(range){
-  const box=range.getBoundingClientRect(),h=panel.offsetHeight,phone=innerWidth<700;
+  const box=range.getBoundingClientRect(),h=panel.offsetHeight,phone=innerWidth<700&&!panel.className,gap=panel.className?20:8; // 20 clears the phone's selection handles
   panel.style.left=phone?'':Math.max(8,Math.min(box.left,innerWidth-panel.offsetWidth-8))+'px';
-  panel.style.top=phone?'':Math.max(8,box.bottom+8+h<=innerHeight?box.bottom+8:box.top-h-8>=8?box.top-h-8:innerHeight-h-8)+'px';
+  panel.style.top=phone?'':Math.max(8,box.bottom+gap+h<=innerHeight?box.bottom+gap:box.top-h-gap>=8?box.top-h-gap:innerHeight-h-8)+'px';
   if(phone&&box.bottom>innerHeight-h-16)scrollBy(0,box.bottom-innerHeight+h+16); // keep the word above the panel
 }
 const sense=([def,ex,syn])=>el('li',{},el('span',EN,def),ex&&el('p',{},el('b',{},'Example:'),' ',el('i',EN,ex)),syn?.length>0&&el('p',{},el('b',{},'Synonyms:'),' ',el('span',EN,syn.join(', '))));
 const part=(pos,vi,senses)=>[el('p',{},el('small',{},pos),' ',el('b',{lang:'vi',translate:false},vi)),senses.length>0&&el('ul',{},senses.map(sense))];
+// highlighting only offers the look-up; pressing Translate opens it
+let asked;
+function askWord(text,range){
+  looking=text;asked=range;panel.className='ask';
+  panel.replaceChildren(el('button',{type:'button',onclick:()=>showWord(text,range)},'Translate'));
+  panel.hidden=false;placePanel(range);
+}
+addEventListener('scroll',()=>{if(!panel.hidden&&panel.className)placePanel(asked)},true);
 async function showWord(text,range){
   looking=text;
   const draw=(w,...body)=>{
@@ -771,14 +779,13 @@ async function showWord(text,range){
     panel.replaceChildren(el('div',{className:'top'},el('h2',EN,text),el('button',{type:'button',className:'ghost',onclick:hideWord},'Close')),el('div',{},body.flat()),
       el('p',{},el('b',{},'Cambridge Dictionary:'),' ',link('english','English'),' · ',link('english-vietnamese','English–Vietnamese')),
       el('p',{},el('small',{},el('a',{href:'dictionary/LICENSE.txt',target:'_blank',rel:'noopener'},'Sources: Wiktionary and WordNet'))));
-    panel.classList.remove('vi');panel.hidden=false;panel.scrollTop=0;placePanel(range)};
+    panel.className='';panel.hidden=false;panel.scrollTop=0;placePanel(range)};
   draw(text,el('p',{},'Looking it up…'));
   let found;
   try{found=await findWord(text)}catch(e){if(looking===text)draw(text,el('p',{},'The dictionary could not be loaded. Check your connection.'));return}
   if(looking!==text)return;
   const names=[text,...found.map(e=>e.w)],mine=ALL.flatMap(l=>l.words).find(x=>names.includes(x.w.toLowerCase()));
   draw(found[0]?.w||text,
-    (mine||found.some(e=>e.parts.some(p=>p[1])))&&el('button',{type:'button',className:'show',onclick(){panel.classList.add('vi');placePanel(range)}},'Show Vietnamese'),
     mine&&[el('h3',{},'From the Vocabulary tab'),...part(mine.pos,mine.vi,[[mine.def,mine.ex]])],
     ...found.flatMap(e=>[(mine||e.w!==text)&&el('h3',EN,e.w),...e.parts.flatMap(p=>part(...p))]),
     !found.length&&!mine&&el('p',{},'Not in this dictionary. Try one word, or open Cambridge below.'));
@@ -793,7 +800,7 @@ function lookUpSelection(){
   if(a===b&&a.nodeType===3){const t=a.data;if(isWord(t[i]))while(isWord(t[i-1]))i--;if(isWord(t[j-1]))while(isWord(t[j]))j++;text=t.slice(i,j)}
   text=text.replaceAll('’',"'").replace(/\s+/g,' ').toLowerCase().replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'').replace(/'s$/,'');
   if(!text||text.length>60||text.split(' ').length>5)return hideWord();
-  if(text!==looking)showWord(text,range);
+  if(text!==looking)askWord(text,range.cloneRange());
 }
 let selecting;
 document.addEventListener('selectionchange',()=>{clearTimeout(selecting);selecting=setTimeout(lookUpSelection,300)});

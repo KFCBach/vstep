@@ -96,15 +96,13 @@ with sync_playwright() as p:
                 n.parentElement.scrollIntoView({block: 'center'}); getSelection().setBaseAndExtent(n, i, n, i + word.length); return } } throw Error('no ' + word) }""", word)
     def looked_up(word, *expected):
         highlight(word)
+        pg.wait_for_selector('#dict.ask')
+        assert pg.inner_text('#dict') == 'Translate'
+        pg.click('#dict button')
         pg.wait_for_function('t => document.querySelector("#dict:not([hidden])")?.textContent.includes(t)', arg=expected[0], timeout=5000)
-        pg.click('#dict .show')
         shown = pg.inner_text('#dict')
         assert all(t in shown for t in expected) and '[object' not in shown, (word, shown)
     pg.goto(url + '#run-reading-1')
-    highlight('tailor')
-    pg.wait_for_selector('#dict >> text=making and altering garments')
-    assert 'thợ may' not in pg.inner_text('#dict'), 'Vietnamese shown before the button is pressed'
-    pg.click('#dict button >> text=Close')
     looked_up('volunteers', 'tình nguyện viên', 'without payment', 'Example:', 'Synonyms:', 'unpaid worker')
     assert '/english-vietnamese/volunteer' in pg.get_attribute('#dict a:has-text("Vietnamese")', 'href')
     pg.click('#dict button')
@@ -629,6 +627,7 @@ with sync_playwright() as p:
     passage = pg.evaluate("JSON.parse(document.querySelector('#builtin').textContent).passages[0].text.split('\\n')[0]")
     assert passage in pg.inner_text('#view-run'), 'a passage was translated'
     highlight('morning')
+    pg.click('#dict >> text=Dịch')
     pg.wait_for_selector('#dict >> text=buổi sáng')
     all_vietnamese('dictionary')
     pg.click('#dict button')
