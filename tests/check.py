@@ -344,7 +344,8 @@ with sync_playwright() as p:
     # every Listening part has its recording, and no recording is left over
     hear = [l for l in lessons if l['id'].startswith('l-')]
     read = [l for l in lessons if l['id'].startswith('r-')]
-    assert hear and read and len(hear) + len(read) == len(lessons)
+    grammar = [l for l in lessons if l['id'].startswith('g-')]
+    assert hear and read and grammar and len(hear) + len(read) + len(grammar) == len(lessons)
     clips = {f"{l['id']}-{n}.mp3" for l in hear for n in range(len(l['practice']) + 1)}
     assert clips == {f.name for f in (Path(__file__).parent.parent / 'audio').glob('l-*.mp3')}
     plain = lambda text: ' '.join(text.replace('**', '').split())
@@ -372,11 +373,11 @@ with sync_playwright() as p:
             shown = f.locator('label').evaluate_all("o => o.map(x => [x.querySelector('input').value, x.querySelector('.why').textContent])")
             assert sorted(shown) == sorted(o.split(' | ') for o in q[1:]), shown
         return pg.inner_text('#view-class .quiz-result')
-    all_passed = lambda: all(f'{len(x)} of {len(x)} lessons passed' in pg.inner_text('#view-class') for x in (hear, read))
+    all_passed = lambda: all(f'{len(x)} of {len(x)} lessons passed' in pg.inner_text('#view-class') for x in (hear, read, grammar))
     take_lesson(lessons[0], 2)
     assert '4 of 6 correct: not passed yet' in pg.inner_text('#view-class .quiz-result')
     pg.goto(url + '#class')
-    assert all(f'0 of {len(x)} lessons passed' in pg.inner_text('#view-class') for x in (hear, read)) and pg.locator('#view-class .levels a').count() == len(lessons)
+    assert all(f'0 of {len(x)} lessons passed' in pg.inner_text('#view-class') for x in (hear, read, grammar)) and pg.locator('#view-class .levels a').count() == len(lessons)
     assert '5 of 6 correct: lesson passed' in take_lesson(lessons[0], 1)
     for l in lessons[1:]:
         assert '6 of 6 correct' in take_lesson(l), l['id']

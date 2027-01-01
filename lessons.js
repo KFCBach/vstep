@@ -2,6 +2,7 @@
 // A question is [question, right answer, wrong, wrong, wrong]; each answer is "text | why it is right or wrong".
 // The right answer always comes first here; the page shuffles the answers. [A] to [D] answers keep their order.
 // Lessons whose id starts with l- are Listening: each text is the script of audio/<id>-<n>.mp3, where 0 is the example. Change a text, and its recording must be made again.
+// Lessons whose id starts with r- are Reading, and g- are Grammar.
 // Learners' progress is stored by id: never change or reuse an id. **Two stars** make bold text.
 window.LESSONS = [
 {id: 'r-format', band: 'B1', title: 'How the Reading paper works',
@@ -1684,5 +1685,485 @@ So here’s a small task for you. This evening, sit outside for ten minutes and 
 [`Why does the speaker mention the study near an airport?`, `To show that noise affects us even if we do not notice it | “We stop noticing it … but the body doesn’t.”`, `To show that people can learn to sleep well with noise around them | The people thought so, but their hearts were faster.`, `To complain about the price of flying | Prices are not mentioned.`, `To explain why he dislikes aeroplanes | “I love aeroplanes.”`],
 [`Why does he compare noise with poison in a river?`, `To show that noise can be removed quickly | The river needs years; noise is “gone at once”.`, `To show that noise kills fish | He does not say this.`, `To say that factories are too loud | The factory in the example makes poison.`, `To prove that noise is the worst kind of pollution | He does not say which is worst.`],
 [`How does the speaker feel about the future?`, `Hopeful | “That’s why I’m hopeful … we already know what to do.”`, `Angry | He suggests answers calmly.`, `Uninterested | He gives the listeners a task.`, `Certain that engines must go | “I don’t want to go back to a world without engines.”`],
-[`What is the talk mainly about?`, `How human noise affects life, and what can be done | It covers animals, people and answers.`, `How to record sounds in a forest | Trap: only the opening story.`, `Why birds have changed their songs in noisy cities | Trap: one example, so too narrow.`, `The history of pollution all over the world | Trap: much too wide.`]]}]}
+[`What is the talk mainly about?`, `How human noise affects life, and what can be done | It covers animals, people and answers.`, `How to record sounds in a forest | Trap: only the opening story.`, `Why birds have changed their songs in noisy cities | Trap: one example, so too narrow.`, `The history of pollution all over the world | Trap: much too wide.`]]}]},
+
+{id: 'g-sentence', band: 'B1', title: `Build a correct sentence`,
+seen: `VSTEP has no separate grammar paper, but grammar is one of the things marked in Writing and Speaking. This lesson covers the slips that are easiest to remove.`,
+learn: `An English sentence needs a **subject** and a **verb**: “My sister works in Hue.” Keep the order **subject + verb + object + place + time**: “We had lunch at home yesterday.”
+
+**Never leave out “be” or “it”.** Vietnamese can say “Trời nóng”, but English needs “**It is** hot.”
+
+**Agreement:** with he, she, it or one person or thing, the present simple verb takes **-s**: “The class starts at 7.” Be careful when other words stand between them: “The **books** on the table **are** new.”
+
+**Plurals:** after two, many, some or a few, countable nouns need the plural: “three friends”, “many children”. Words such as information, advice, homework and furniture have no plural.
+
+**Articles:** use **a/an** for one thing mentioned for the first time, and **the** when the reader knows which one: “I bought **a** bag. **The** bag is blue.” Use no article for things in general: “Children need sleep.”`,
+steps: [`Find the main verb in each sentence.`, `Find its subject. Is it one or more than one?`, `Check the ending: -s on the verb or on the noun.`, `Look at each single countable noun. Does it have a, an, the, my or this?`],
+traps: [`Two verbs for one subject: “I am agree.” Say “I agree.”`, `“There have many people.” Say “There are many people.”`, `Putting “very much” between the verb and its object: “I like very much music.” Say “I like music very much.”`],
+example: {text: `A learner writes in an email:
+
+“The rooms in this hotel **is** clean.”`,
+q: [`How should the learner correct the word in bold?`, `are | The subject is “rooms”, which is plural.`, `be | “Be” must change its form after a subject here.`, `has | “Clean” is an adjective, so it needs a form of “be”.`, `no change | “Hotel” is close to the verb, but it is not the subject.`],
+think: `Ask: what is clean? The rooms, not the hotel. “Rooms” is plural, so the verb is “are”.`},
+practice: [
+{text: `**From an email to a friend**
+
+My new town is small but friendly. There (1) ____ two parks near my flat. My neighbour, who has three dogs, (2) ____ there every morning. She gave me some useful (3) ____ about the shops.`, qs: [
+[`Which word fits gap 1?`, `are | “Two parks” is plural, and English uses “there are”.`, `have | “Có” is “there is/are”, not “there have”.`, `is | “Is” would need one park.`, `has | “There has” cannot be used like this.`],
+[`Which word fits gap 2?`, `walks | The subject is “my neighbour”: one person, so add -s.`, `walk | “Three dogs” is not the subject.`, `walking | A verb in -ing cannot stand alone here.`, `are walking | The subject is one person, and “every morning” shows a habit.`],
+[`Which word fits gap 3?`, `advice | It is uncountable, so it has no plural.`, `advices | “Advice” never takes -s.`, `advise | This is the verb.`, `an advice | “Some” is already there, and “advice” cannot follow “an”.`]]},
+{text: `**From a short essay**
+
+(4) ____ very hot in the city in summer, so many people stay indoors. My family bought (5) ____ air conditioner last year. (6) ____`, qs: [
+[`Which words fit gap 4?`, `It is | English needs “it” and “be” to talk about the weather.`, `Is | The subject is missing.`, `The weather | The verb “be” is missing.`, `It has | “Hot” is an adjective and needs “be”.`],
+[`Which word fits gap 5?`, `an | It is one machine, mentioned for the first time, and “air” starts with a vowel sound.`, `a | Use “an” before a vowel sound.`, `some | “Some” would need a plural: “air conditioners”.`, `no word | A single countable noun cannot stand alone.`],
+[`Which sentence can go in gap 6?`, `We use it every evening in July. | Subject, verb, object, then time.`, `We every evening in July use it. | The time should not come between subject and verb here.`, `We use every evening it in July. | The object must follow the verb directly.`, `Use we it every evening in July. | The subject comes before the verb.`]]}]},
+
+{id: 'g-punctuation', band: 'B1', title: `Capitals, apostrophes and full stops`,
+seen: `You need this in both Writing tasks. Clear sentence ends make a letter or essay easier to read.`,
+learn: `Use a **capital letter** to start a sentence, for the word **I**, and for names of people, places, languages, nationalities, days and months: “On Monday Lan and I speak English.” Seasons and school subjects such as summer and history need none.
+
+An **apostrophe** shows missing letters: “it is” becomes “it’s”, “do not” becomes “don’t”. Short forms are fine in a letter to a friend. In an essay or a formal letter, write the full form.
+
+An apostrophe also shows who owns something. One owner: “my brother**’s** room”. Plural owner with -s: “my parent**s’** room”. Plural without -s: “the children**’s** room”.
+
+**Its** and **it’s** are different. “The dog ate **its** food” means the food belongs to the dog. “**It’s** late” means “it is late”.
+
+Two full sentences cannot be joined by only a comma. Use a **full stop** or a **joining word**: “I was tired. I went home.” or “I was tired, **so** I went home.”`,
+steps: [`Read your text once only for full stops and capitals.`, `At each comma, ask: is there a full sentence on both sides with no joining word?`, `At each “it’s”, read “it is”. If it sounds wrong, write “its”.`, `In an essay, change short forms to full forms.`],
+traps: [`An apostrophe in a normal plural: “two bus’s”. Write “two buses”.`, `A small “i” for yourself.`, `One sentence that goes on for five lines with only commas.`],
+example: {text: `A learner writes in an essay:
+
+“The city is growing fast, **its** roads are full.”`,
+q: [`What is wrong with this sentence?`, `Only a comma joins two sentences | “The city is growing fast” and “its roads are full” can both stand alone.`, `“Its” needs an apostrophe | The roads belong to the city, so “its” is right.`, `“City” needs a capital letter | It is not the name of a city.`, `Nothing is wrong, because both parts talk about the same city | The same topic is not enough: a joining word or a full stop is needed.`],
+think: `Cover each half in turn. Both halves are full sentences, so write “The city is growing fast, **and** its roads are full.”`},
+practice: [
+{text: `**From a letter to a friend**
+
+Guess what! My (1) ____ new restaurant opened (2) ____. I have only one sister, and she is so happy. The restaurant is near the river, and (3) ____ always full.`, qs: [
+[`Which word fits gap 1?`, `sister’s | One sister, so the apostrophe comes before -s.`, `sisters’ | This means more than one sister.`, `sisters | There is no sign of who owns the restaurant.`, `sister | “Restaurant” needs to show its owner.`],
+[`Which words fit gap 2?`, `on Friday | Days of the week take a capital letter.`, `on friday | The day needs a capital letter.`, `On Friday | “On” is in the middle of the sentence.`, `on Friday’s | Nothing belongs to Friday here.`],
+[`Which word fits gap 3?`, `it’s | “It is always full.”`, `its | This would mean that something belongs to the restaurant.`, `its’ | This form does not exist.`, `it | The verb “is” is missing.`]]},
+{text: `**From an essay**
+
+Many students work part time. (4) ____ Some of them learn to manage money. (5) ____ parents are often proud of this. However, a job (6) ____ always a good idea before an exam.`, qs: [
+[`Which one can go in gap 4?`, `They need money, and they want experience. | “And” joins the two sentences correctly.`, `They need money, they want experience. | Only a comma joins two full sentences.`, `They need money they want experience. | There is nothing between the two sentences.`, `They need money. they want experience. | The second sentence needs a capital letter.`],
+[`Which words fit gap 5?`, `The students’ | The parents of many students: -s, then the apostrophe.`, `The student’s | This means one student, but the text speaks of many.`, `The students | The apostrophe is missing.`, `the students’ | It starts a sentence, so it needs a capital letter.`],
+[`Which form fits gap 6 best in an essay?`, `is not | Use the full form in an essay.`, `isn’t | The grammar is right, but short forms are too informal for an essay.`, `is’nt | The apostrophe takes the place of the missing “o”.`, `isnt | The apostrophe is missing.`]]}]},
+
+{id: 'g-present', band: 'B1', title: `Present simple and present continuous`,
+seen: `You need this to talk about yourself in Speaking and to give your news in a letter.`,
+learn: `Use the **present simple** for habits, facts and things that stay the same: “I **live** in Da Nang.” “She **doesn’t eat** meat.” “**Do** you **play** sport?”
+
+Use the **present continuous** (am/is/are + -ing) for now, for a temporary time around now, and for change: “I’**m staying** with my aunt this month.” “Prices **are rising**.”
+
+Time words help. Simple: always, usually, often, every day, on Mondays. Continuous: now, at the moment, this week, these days.
+
+Some verbs describe a **state**, not an action, and normally stay simple: know, believe, want, need, like, prefer, understand, belong, own. Say “I **need** help now”, not “I am needing”.
+
+**Have** and **think** can do both. “I **have** a car” (own) but “I’**m having** lunch” (action). “I **think** it’s good” (opinion) but “I’**m thinking** about my plans” (action in your head).`,
+steps: [`Ask: is this usual, or only for now?`, `Look for a time word.`, `Check if the verb is a state verb.`, `Build the whole form: do/does for the simple, am/is/are for the continuous.`],
+traps: [`Mixing the two forms: “I am live in Hue.”`, `Leaving out “be”: “She working now.”`, `Adding -s twice: “Does he works?” Say “Does he work?”`],
+example: {text: `**Examiner:** What do you do?
+
+**Learner:** I’m a teacher, but this month I ____ in my uncle’s shop, because he is ill.`,
+q: [`Which form is best?`, `am helping | It is temporary: “this month”.`, `help | This suggests a normal habit, but he usually teaches.`, `helping | “Am” is missing.`, `am help | After “am”, the verb needs -ing.`],
+think: `The usual job is in the simple: “I’m a teacher”. The special situation has an end, so it takes the continuous.`},
+practice: [
+{text: `**From an email**
+
+Hi Ben,
+
+I (1) ____ this email on the train. I usually (2) ____ to work by motorbike, but it’s at the garage this week. The mechanic says it (3) ____ a new engine.`, qs: [
+[`Which words fit gap 1?`, `am writing | It is happening at this moment.`, `write | The present simple does not show “right now”.`, `writing | The verb “am” is missing.`, `am write | The verb needs -ing after “am”.`],
+[`Which word or words fit gap 2?`, `go | “Usually” shows a habit.`, `am going | This week is different, but the sentence is about the usual way.`, `goes | The subject is “I”, so there is no -s.`, `am go | Do not mix “am” with the simple form.`],
+[`Which word or words fit gap 3?`, `needs | “Need” is a state verb, and “it” takes -s.`, `is needing | “Need” is a state verb, so use the simple form.`, `need | The -s is missing after “it”.`, `is need | Do not mix “is” with the simple form.`]]},
+{text: `**From a Speaking practice**
+
+**Examiner:** (4) ____ your city?
+
+**Learner:** Yes, a lot. But it (5) ____ quickly these days. My parents (6) ____ a small house near the market, and now there are tall buildings all around it.`, qs: [
+[`Which words fit gap 4?`, `Do you like | “Like” is a state verb, and questions in the simple need “do”.`, `Are you liking | “Like” normally stays in the simple form.`, `Are you like | This asks if the learner is similar to the city.`, `Does you like | “You” goes with “do”.`],
+[`Which words fit gap 5?`, `is changing | It is a change in progress: “these days”.`, `change | After “it” the simple form would need -s, and the continuous is better for a change in progress.`, `are changing | “It” goes with “is”.`, `changing | The verb “is” is missing.`],
+[`Which word or words fit gap 6?`, `own | “Own” is a state verb, and “parents” is plural.`, `are owning | “Own” is not used in the continuous.`, `owns | “Parents” is plural, so there is no -s.`, `are own | Do not mix “are” with the simple form.`]]}]},
+
+{id: 'g-past', band: 'B1', title: `Past simple, past continuous and present perfect`,
+seen: `You need this to tell a story in Speaking, to give news in a letter, and to follow the order of events in Listening and Reading.`,
+learn: `**Past simple** (worked, went): a finished action at a finished time. “I **visited** Hoi An **in 2024**.” The question and the negative use **did** + the base verb: “I **didn’t go**.”
+
+**Past continuous** (was/were + -ing): an action in progress at a past moment. It often gives the background, and the past simple gives the event: “I **was cooking** when the lights **went** out.”
+
+**Present perfect** (have/has + past participle): the past connected with now. Use it for life experience, for news, and for something that started in the past and continues: “I **have lived** here **since 2020**.”
+
+**Since** + a starting point (since Monday). **For** + a length of time (for three days).
+
+**Just** = a moment ago. **Already** = earlier than expected. **Yet** = until now, in questions and negatives, at the end. **Still** = the situation continues: “I’ve **just** eaten.” “She’s **already** left.” “Have you finished **yet**?” “I **still** haven’t heard from him.”`,
+steps: [`Look for a finished time: yesterday, last week, in 2024, ago. Then use the past simple.`, `No finished time, and it matters now? Use the present perfect.`, `Was it in the middle of happening? Use the past continuous.`, `Check the verb form: go, went, gone.`],
+traps: [`Present perfect with a finished time: “I have seen him yesterday.”`, `Past tense after did: “I didn’t went.”`, `Present simple for something that started in the past: “I live here since 2020.”`],
+example: {text: `“I ____ my leg three weeks ago, so I can’t play football now.”`,
+q: [`Which form is right?`, `broke | “Three weeks ago” is a finished time.`, `have broken | This cannot go with “ago”.`, `was breaking | It happened in one moment; it was not in progress.`, `break | The present simple cannot tell a past event here.`],
+think: `The result is now, but the sentence says when it happened. A finished time always wins: use the past simple.`},
+practice: [
+{text: `**From a letter to a friend**
+
+You won’t believe my weekend! On Saturday I (1) ____ home when it suddenly started to rain. I (2) ____ an umbrella, so I ran into a small café. Guess who was there? Our old teacher! We talked for an hour. I (3) ____ her since then, but she has already sent me two funny messages.`, qs: [
+[`Which words fit gap 1?`, `was walking | It was in progress when the rain started.`, `have walked | “On Saturday” is a finished time.`, `am walking | The story is in the past.`, `were walking | “I” goes with “was”.`],
+[`Which words fit gap 2?`, `didn’t have | Did + the base verb “have”.`, `didn’t had | After “didn’t” use the base verb.`, `haven’t had | The story is at a finished time.`, `don’t have | The story is in the past.`],
+[`Which words fit gap 3?`, `haven’t seen | “Since then” goes from that day until now.`, `don’t see | “Since then” starts in the past, so the present simple does not fit.`, `didn’t saw | After “didn’t” use the base verb.`, `haven’t saw | The past participle of “see” is “seen”.`]]},
+{text: `**From a Speaking practice**
+
+**Examiner:** Have you ever travelled by plane?
+
+**Learner:** Yes, I (4) ____ to Ha Noi twice. The last time (5) ____ in March.
+
+**Examiner:** And have you been to another country?
+
+**Learner:** No, not (6) ____, but I hope to go to Korea.`, qs: [
+[`Which words fit gap 4?`, `have flown | Life experience with no date.`, `have flew | The past participle of “fly” is “flown”.`, `am flying | It is an experience, not something happening now.`, `fly | The present simple does not show experience until now.`],
+[`Which word or words fit gap 5?`, `was | “The last time” in March is a finished time.`, `has been | A finished time needs the past simple.`, `were | “The last time” is singular.`, `is being | The trip is over.`],
+[`Which word fits gap 6?`, `yet | “Not yet” means “not until now”.`, `already | “Already” means it has happened.`, `just | “Just” means a moment ago.`, `since | “Since” needs a starting point after it.`]]}]},
+
+{id: 'g-future', band: 'B1', title: `Talking about the future`,
+seen: `You need this for plans in a letter, for predictions in Speaking, and for plans that change in Listening.`,
+learn: `**Be going to** + verb: a plan you already have, or a result you can see coming. “We’**re going to paint** the kitchen.” “Look at those clouds. It’**s going to rain**.”
+
+**Present continuous:** an arrangement, usually with a time and another person. “I’**m meeting** Hoa at six.”
+
+**Will** + verb: a decision made while speaking, an offer, a promise, or what you think about the future. “The phone’s ringing. I’**ll get** it.” “I think people **will work** less.”
+
+**Present simple** for timetables: “The bus **leaves** at 8.15.”
+
+After **when, if, before, after, until** and **as soon as**, use the present, not will: “I’ll call you **when I arrive**.”`,
+steps: [`Ask: is it decided already, or are you deciding now?`, `If there is a time and a person, think of the present continuous.`, `For an opinion about the future, use “I think … will”.`, `Look for when, if, before, after and until, and use the present after them.`],
+traps: [`Using two forms together: “I will going to study.”`, `Leaving out “be”: “I going to study.”`, `Will after when: “when I will finish”. Say “when I finish”.`],
+example: {text: `**Mai:** These bags are so heavy!
+
+**Nam:** Wait, I ____ you.`,
+q: [`What does Nam say?`, `’ll help | He decides now and makes an offer.`, `’m helping | This sounds like something arranged before.`, `help | The present simple does not make an offer here.`, `going to help | “Am” is missing, and he did not plan this.`],
+think: `Nam did not know about the bags before. A new decision or an offer takes “will”.`},
+practice: [
+{text: `**From an email**
+
+Hi Linh,
+
+Great news: I’ve got the tickets! We (1) ____ to Da Lat on 5 May. The train (2) ____ at 7.30, so don’t be late. I’ll send you the seat numbers as soon as I (3) ____ them.`, qs: [
+[`Which words fit gap 1?`, `are going | The tickets are bought, so it is an arrangement.`, `going | The verb “are” is missing.`, `will going | “Will” takes the base verb: “will go”.`, `went | 5 May is in the future.`],
+[`Which word or words fit gap 2?`, `leaves | It is a timetable.`, `leave | “The train” is singular, so add -s.`, `is leave | Do not mix “is” with the base verb.`, `has left | The trip is still to come.`],
+[`Which word or words fit gap 3?`, `get | After “as soon as” use the present.`, `will get | No “will” after “as soon as”.`, `am going to get | No future form after “as soon as”.`, `got | The numbers have not come yet.`]]},
+{text: `**Two friends are talking.**
+
+**Ha:** Are you free on Sunday?
+
+**Duc:** Sorry, no. (4) ____ We booked the table last week.
+
+**Ha:** Oh dear, I’ve left my wallet at home.
+
+**Duc:** Don’t worry. (5) ____
+
+**Ha:** Thanks! Do you think shops (6) ____ cash in twenty years?
+
+**Duc:** Probably not.`, qs: [
+[`Which answer fits gap 4?`, `I’m having lunch with my cousins. | It is an arrangement with other people.`, `I have lunch with my cousins every day. | This is a habit and does not answer about Sunday.`, `I’ll have lunch with my cousins, I think. | This sounds undecided, but the table is booked.`, `I going to have lunch with my cousins. | The verb “am” is missing.`],
+[`Which answer fits gap 5?`, `I’ll pay for you. | He offers at this moment.`, `I pay for you. | The present simple does not make an offer.`, `I’m paying for you since today. | “Since” does not go with this form.`, `I will to pay for you. | There is no “to” after “will”.`],
+[`Which words fit gap 6?`, `will accept | It is a prediction after “do you think”.`, `are accept | “Are” cannot go before a base verb.`, `accepted | “In twenty years” is in the future.`, `will accepting | “Will” takes the base verb.`]]}]},
+
+{id: 'g-modals', band: 'B1', title: `Can, must, have to, should`,
+seen: `You need this for rules and notices in Reading and Listening, and for advice in a letter or in Speaking.`,
+learn: `After can, could, must, should and may, use the **base verb**, with no “to” and no -s: “She **can swim**.” “You **should see** a doctor.”
+
+**Permission:** “You **can** park here.” “**May** I come in?” is more formal. **Not allowed:** “You **can’t** park here.” “You **mustn’t** smoke.”
+
+**Necessary:** must and have to. Use **have to** for rules made by others: “I **have to** wear a uniform.” In the past, both become **had to**.
+
+Very different in the negative: **mustn’t** = it is not allowed. **Don’t have to** = it is not necessary, but you can. “You **don’t have to** pay” means it is free.
+
+**Past ability:** **could** for a general ability (“I **could** read at four”). For one successful action, use **was/were able to**: “The door was locked, but we **were able to** get in.” In the negative, **couldn’t** works for both.`,
+steps: [`Decide the meaning: allowed, not allowed, necessary, not necessary, advice or ability.`, `Check the time: now or past?`, `Write the base verb after the modal.`],
+traps: [`Adding “to”: “You should to rest.”`, `Reading “don’t have to” as “must not”.`, `“Must” for the past: “Yesterday I must work.” Say “I had to work.”`],
+example: {text: `**Library notice**
+
+Visitors do not have to show a card to read here. They need one to borrow books.`,
+q: [`What does the notice say?`, `You can read here without a card. | “Do not have to” means it is not necessary.`, `You must not show a card. | That would be “must not”.`, `You need a card to come in and read. | The notice says the opposite.`, `You cannot borrow books here. | You can, if you have a card.`],
+think: `“Do not have to” takes away a duty. It does not forbid anything.`},
+practice: [
+{text: `**Swimming pool rules**
+
+All swimmers must shower before they enter the water. You mustn’t run near the pool. You don’t have to bring a towel, because we lend them for free. Children under 10 can swim only with an adult.`, qs: [
+[`What is not allowed?`, `Running near the pool | “You mustn’t run.”`, `Bringing your own towel | You do not have to, but you can.`, `Having a shower before swimming | This is necessary.`, `Borrowing a towel | The pool lends towels for free.`],
+[`What does the text say about towels?`, `It is not necessary to bring one. | “Don’t have to” means no duty.`, `You must bring one. | The text says you don’t have to.`, `You are not allowed to bring one. | That would be “mustn’t”.`, `You should buy one at the pool. | They are free to borrow.`],
+[`Which sentence is true for a child of eight?`, `He can swim if his father is with him. | “Only with an adult.”`, `He can swims alone. | After “can” there is no -s, and he needs an adult.`, `He doesn’t have to shower. | “All swimmers must shower.”`, `He must to stay at home. | There is no “to” after “must”, and he may swim with an adult.`]]},
+{text: `**From an email**
+
+I’m sorry I missed your party. I (4) ____ late because two people were ill. I (5) ____ you because my phone had no battery. You look tired in the photos, by the way. You (6) ____ a holiday!`, qs: [
+[`Which words fit gap 4?`, `had to work | A past duty.`, `must work | “Must” does not talk about a past duty here.`, `have to worked | “Have to” takes the base verb, and the past is “had to”.`, `had work | “To” is missing.`],
+[`Which words fit gap 5?`, `couldn’t call | It was not possible in the past.`, `can’t call | The party is over, so use the past.`, `couldn’t to call | There is no “to” after “could”.`, `mustn’t call | This means it is not allowed.`],
+[`Which words fit gap 6?`, `should take | Friendly advice: should + base verb.`, `should to take | There is no “to” after “should”.`, `should taking | Use the base verb, not -ing.`, `should takes | There is no -s after a modal verb.`]]}]},
+
+{id: 'g-usedto', band: 'B1', title: `Used to, would and past habits`,
+seen: `You need this to compare past and present in Speaking and essays, and to follow memories in Reading and Listening.`,
+learn: `**Used to** + base verb: a past habit or situation that is different now. “I **used to live** in a village.” It tells the reader that you do not live there now.
+
+In questions and negatives with did, write **use to**: “**Did** you **use to** play here?” “We **didn’t use to** have a car.”
+
+**Would** + base verb can also tell a repeated past action: “Every summer we **would swim** in the river.” Do not use it for states such as be, have, live or like: say “I **used to have** long hair”.
+
+For something that happened once, or for a fixed number of times, use the **past simple**: “I **broke** my arm in 2019.” “We **went** there three times.”
+
+Do not mix it up with **be used to** + noun or -ing, which means something is normal for you: “I **am used to getting** up early.”`,
+steps: [`Ask: did it happen many times, or just once?`, `Once: past simple. Many times: used to.`, `If it is an action, you may change to would after the first sentence.`, `After did or didn’t, write “use to”.`],
+traps: [`Used to for the present: “I use to get up at six.” Say “I usually get up at six.”`, `“I am used to live here” when you mean a past home.`, `Used to with a single event: “I used to buy this phone last week.”`],
+example: {text: `“My father used to smoke.”`,
+q: [`What do we understand?`, `He smoked in the past, but he does not now. | “Used to” shows a change.`, `He smokes every day. | That would be “he smokes”.`, `He is comfortable with the smell of smoke. | That would be “he is used to smoke”.`, `He smoked only once. | “Used to” is for habits.`],
+think: `“Used to” gives two facts at once: it was true before, and it is not true now.`},
+practice: [
+{text: `**My grandmother’s street**
+
+My grandmother’s street (1) ____ very quiet. Every evening the neighbours would sit outside and tell stories. They didn’t (2) ____ televisions, so talking was their entertainment. In 2015 the city (3) ____ a wide road there, and now nobody sits outside.`, qs: [
+[`Which words fit gap 1?`, `used to be | A past state that is different now.`, `would be | “Would” does not describe a past state such as “be quiet”.`, `is used to be | After “is used to” comes a noun or -ing.`, `use to be | Without “did”, the form is “used to”.`],
+[`Which words fit gap 2?`, `use to have | After “didn’t” there is no -d.`, `used to have | “Didn’t” already shows the past.`, `use to having | Use the base verb after “use to” here.`, `had | After “didn’t” use the base verb.`],
+[`Which word or words fit gap 3?`, `built | One event with a date.`, `used to build | It happened once, so it is not a habit.`, `would build | “Would” is for repeated actions.`, `has built | “In 2015” is a finished time.`]]},
+{text: `**From a Speaking practice**
+
+**Examiner:** What did you do in your free time as a child?
+
+**Learner:** I (4) ____ with my cousins by the lake nearly every day. We (5) ____ little boats from paper and race them.
+
+**Examiner:** And now?
+
+**Learner:** Now I (6) ____ online games after dinner. I miss the lake!`, qs: [
+[`Which words fit gap 4?`, `used to play | A past habit that has ended.`, `use to play | In a positive sentence, write “used”.`, `am used to play | After “am used to” comes a noun or -ing, and the meaning is different.`, `have played | The habit ended in childhood.`],
+[`Which words fit gap 5?`, `would make | A repeated past action, in the same form as “race”: would make and race.`, `made | “Race” is a base verb, so “made … and race” does not match.`, `would made | “Would” takes the base verb.`, `were making | “Were making … and race” does not match.`],
+[`Which words fit gap 6?`, `usually play | A habit now: usually + present simple.`, `use to play | “Used to” has no present form.`, `used to play | “Now” shows the present.`, `would play | “Would” here speaks of past habits.`]]}]},
+
+{id: 'g-conditionals', band: 'B1', title: `If sentences: zero, first and second`,
+seen: `You need this to give advice in a letter, to explain results in an essay, and to answer “What would you do if …?” in Speaking.`,
+learn: `**Zero** (always true): if + present, present. “If you **heat** ice, it **melts**.”
+
+**First** (possible in the future): if + present, **will** + verb. “If it **rains**, we **will stay** at home.” You can also use can, should or an order in the second part: “If you’re tired, **go** to bed.”
+
+**Second** (imagined, or not likely): if + **past simple**, **would** + verb. “If I **had** more time, I **would learn** French.” The verb is past, but the meaning is now or the future.
+
+For advice, use “**If I were you, I would** …”. “Were” is used for all persons in this phrase.
+
+**Unless** = if not: “You won’t pass **unless** you practise.” Put a comma after the if part when it comes first.`,
+steps: [`Ask: always true, possible, or imagined?`, `Choose the verb in the if part: present or past.`, `Put will or would only in the other part.`, `Check the comma.`],
+traps: [`Will or would after if: “If I will have time …”`, `Mixing the types: “If I had money, I will travel.”`, `Two negatives with unless: “unless you don’t hurry”. Say “unless you hurry”.`],
+example: {text: `**Examiner:** What would you do if you won a lot of money?
+
+**Learner:** If I ____ a lot of money, I would build a school in my village.`,
+q: [`Which word or words are right?`, `won | The second type needs the past simple after “if”.`, `win | “Would build” shows that it is imagined.`, `would win | “Would” stays out of the if part.`, `will win | “Will” stays out of the if part.`],
+think: `The examiner asks about an imagined situation. Repeat the grammar of the question: if + won, I would …`},
+practice: [
+{text: `**From a letter of advice**
+
+Dear Tom,
+
+If you (1) ____ to Viet Nam in December, you will need a jacket in the north. If I (2) ____ you, I would start in Ha Noi and travel south. You won’t get cheap train tickets (3) ____ you book early.`, qs: [
+[`Which word or words fit gap 1?`, `come | First type: present after “if”.`, `will come | No “will” after “if” here.`, `came | “You will need” shows a real possibility, so use the present.`, `comes | “You” takes no -s.`],
+[`Which word fits gap 2?`, `were | “If I were you” is the phrase for advice.`, `am | The writer cannot be Tom, so it is imagined.`, `be | The verb must be in the past form here.`, `will be | “Will” stays out of the if part.`],
+[`Which word fits gap 3?`, `unless | “If you don’t book early.”`, `if | This gives the opposite meaning.`, `because | Booking early is not the reason for failing.`, `so | “So” brings in a result.`]]},
+{text: `**From an essay about cities**
+
+When a city has few trees, it gets hotter. If people (4) ____ cars for every short trip, the air becomes dirty. I live in a city with no metro. If we had one, many people (5) ____ their motorbikes at home. The council is discussing a plan now. If it (6) ____ the plan this year, work will begin in spring.`, qs: [
+[`Which word or words fit gap 4?`, `use | Zero type, a general truth: present in both parts.`, `used | “Becomes” is present, so the if part is present too.`, `would use | “Would” stays out of the if part.`, `uses | “People” is plural.`],
+[`Which words fit gap 5?`, `would leave | There is no metro, so it is imagined: if + past, would.`, `will leave | “If we had” does not go with “will”.`, `left | The result part needs “would”.`, `would left | “Would” takes the base verb.`],
+[`Which word or words fit gap 6?`, `accepts | A real possibility: “work will begin”.`, `accepted | “Will begin” shows the first type.`, `will accept | No “will” after “if” here.`, `accept | “It” needs -s.`]]}]},
+
+{id: 'g-comparison', band: 'B1', title: `Comparing things`,
+seen: `You need this in Speaking Part 2, where you compare choices, and in essays about two sides.`,
+learn: `**Two things:** short adjectives take **-er than** (cheap**er than**); long ones take **more … than** (**more** expensive **than**). Two syllables with -y change to **-ier** (easy, eas**ier**).
+
+**Three or more:** **the** cheap**est**, **the most** expensive. Irregular: good, better, the best; bad, worse, the worst; far, further, the furthest.
+
+**The same or not:** “The train is **as fast as** the bus.” “The bus is **not as comfortable as** the train” means the train is more comfortable.
+
+**Enough** comes after an adjective but before a noun: “warm **enough**”, “**enough** money”. **Too** means more than is good: “too cold to swim”.
+
+**So** + adjective, **such** + (a/an) + adjective + noun: “It was **so** good.” “It was **such a** good film.” **Like** + noun means similar to (“a house **like** ours”); **as** gives a job or use (“She works **as** a nurse”).`,
+steps: [`Count the things: two, or three and more?`, `Count the syllables of the adjective.`, `Use than after a comparative, and the before a superlative.`, `Say why: “The park is better than the cinema because it is free.”`],
+traps: [`Comparing twice: “more cheaper”.`, `“Then” for “than”.`, `“Enough warm” for “warm enough”.`],
+example: {text: `“Your class can have a picnic, see a film or visit a museum. Which is the best choice?”
+
+“I think the picnic is best, because it is ____ the other two.”`,
+q: [`Which words are right?`, `cheaper than | “Cheap” is short, so add -er, then “than”.`, `more cheaper than | “More” and -er cannot go together.`, `cheapest than | “Than” goes with the comparative.`, `more cheap then | The form and the word “then” are both wrong.`],
+think: `The picnic is on one side and “the other two” on the other side. That makes two sides, so use the comparative.`},
+practice: [
+{text: `**From a Speaking practice**
+
+There are three ways to get to the beach. The bus is (1) ____ of the three, at only 20,000 dong. A taxi is not (2) ____ the bus, because it costs ten times more. Hiring a bicycle costs 50,000 dong, but the beach is far and I’m not (3) ____.`, qs: [
+[`Which words fit gap 1?`, `the cheapest | It compares three things, so use “the” and -est.`, `cheaper | For three things use the superlative.`, `the most cheapest | “Most” and -est cannot go together.`, `cheapest than | “Than” does not go with a superlative.`],
+[`Which words fit gap 2?`, `as cheap as | “Not as … as” means the taxi costs more.`, `as cheaper as | Use the normal adjective between “as” and “as”.`, `so cheap than | “So” does not go with “than”.`, `as cheap than | The second word must be “as”.`],
+[`Which words fit gap 3?`, `fit enough | “Enough” comes after an adjective.`, `enough fit | The order is wrong.`, `fitter than | Nothing follows “than” to compare with.`, `the fit | “The” does not go with a normal adjective here.`]]},
+{text: `**From an email**
+
+The new flat is great. It’s much (4) ____ our old one, so we finally have space for guests. It was (5) ____ lucky find! My brother works (6) ____ a driver, and he moved all our things in one morning.`, qs: [
+[`Which words fit gap 4?`, `bigger than | Short adjective: double the g, add -er, then “than”.`, `more big than | “Big” is short, so it takes -er.`, `biggest than | Two flats are compared, so use -er.`, `bigger then | “Then” is about time.`],
+[`Which words fit gap 5?`, `such a | “Such a” + adjective + noun.`, `so | “So” goes before an adjective without a noun.`, `so a | This order is not possible.`, `such | “Find” is a single countable noun here, so it needs “a”.`],
+[`Which word fits gap 6?`, `as | It is his job.`, `like | This means he is similar to a driver but is not one.`, `than | There is no comparative here.`, `so | “So” does not introduce a job.`]]}]},
+
+{id: 'g-relative', band: 'B1', title: `Who, which, that, where`,
+seen: `You need this to join ideas in Writing, and to understand long sentences in Reading.`,
+learn: `A **relative clause** tells us which person, thing or place we mean: “The woman **who lives next door** is a doctor.” Without it, we ask “Which woman?”
+
+Use **who** or **that** for people, **which** or **that** for things, **where** for places, and **whose** for “his, her, their”: “the boy **whose** bike was stolen”.
+
+The relative word **replaces** the pronoun. Do not say both: “the book that I bought **it**”. Say “the book that I bought”.
+
+You can leave out who, which or that when another **subject** follows: “the film (that) **we** saw”. You cannot leave it out when the verb follows: “the film **that made** us cry”.
+
+Use **where** when the clause already has its own subject and object: “the town **where I was born**”. If something is missing after the verb, use which or that: “the town **that I visited**”.`,
+steps: [`Find the noun you want to explain.`, `Put the clause directly after that noun.`, `Choose the word: person, thing, place or owner.`, `Remove the extra it, he, she or them.`],
+traps: [`“Who” for things: “the car who I bought”.`, `“What” as a relative word: “the thing what I need”. Say “the thing that I need”.`, `Forgetting the main verb: “The man who lives here very kind.” Say “is very kind”.`],
+example: {text: `A learner wants to join two sentences:
+
+“I have a friend. She speaks four languages.”`,
+q: [`Which sentence joins them correctly?`, `I have a friend who speaks four languages. | “Who” takes the place of “she”.`, `I have a friend who she speaks four languages. | “Who” and “she” do the same job, so use only one.`, `I have a friend which speaks four languages. | “Which” is for things.`, `I have a friend speaks four languages. | The verb follows, so “who” cannot be left out.`],
+think: `The same person is in both sentences: a friend, she. Replace “she” with “who” and put it directly after “friend”.`},
+practice: [
+{text: `**From a letter**
+
+The hotel (1) ____ we stayed was near the old market. The woman (2) ____ runs it makes the best soup in town. I still dream about the soup that she (3) ____ on our last night!`, qs: [
+[`Which word fits gap 1?`, `where | “We stayed” is complete: we stayed there.`, `which | It would need “in”: “which we stayed in”.`, `who | “Who” is for people.`, `what | “What” cannot follow the noun “hotel”.`],
+[`Which word fits gap 2?`, `who | It is a person, and the subject of “runs”.`, `which | “Which” is for things.`, `whose | “Whose” needs a noun after it.`, `she | Two sentences need a relative word to join them.`],
+[`Which word or words fit gap 3?`, `cooked | “That” already stands for the soup.`, `cooked it | “It” repeats “that”.`, `cooked them | “Soup” is not plural, and “that” is enough.`, `who cooked | “She” is already the subject.`]]},
+{text: `**From an essay**
+
+Students (4) ____ work at night often feel tired in class. A job can also teach skills (5) ____ school does not teach. However, a student (6) ____ marks are falling should stop working for a while.`, qs: [
+[`Which word or words fit gap 4?`, `who | It is the subject of “work”, and it is about people.`, `they | “They work at night often feel” has two verbs with no link.`, `which | “Which” is for things.`, `no word | “Work” follows directly, so the relative word must stay.`],
+[`Which word fits gap 5?`, `that | “Skills that school does not teach”: “that” is the object.`, `who | Skills are not people.`, `where | “Teach” still needs an object here.`, `what | “What” cannot follow the noun “skills”.`],
+[`Which word fits gap 6?`, `whose | The marks belong to the student.`, `who | “Who marks are” is not possible.`, `who’s | This means “who is”.`, `their | It cannot join the two parts of the sentence.`]]}]},
+
+{id: 'g-passive', band: 'B1', title: `The passive`,
+seen: `You meet the passive often in Reading passages and notices. In an essay it helps you write about facts without “people” in every sentence.`,
+learn: `**Active:** the subject does the action. “Workers **clean** the streets.” **Passive:** the subject receives it. “The streets **are cleaned**.”
+
+Form: **be + past participle**. The form of “be” shows the time. Now: “Rice **is grown** here.” Past: “The bridge **was built** in 1998.” Future: “You **will be told** tomorrow.” After a modal: “Phones **must be turned** off.”
+
+Use it when the person is unknown or not important, or when the thing matters more: “My bike **was stolen**.” Add **by** only if the person is useful to know: “The song was written **by** her father.”
+
+Verbs without an object have no passive: happen, arrive, die, appear. Say “The accident **happened** at night”, not “was happened”.
+
+Vietnamese often has no passive word: “Cầu xây năm 1998.” In English, ask “Did the bridge build something?” No, so it needs the passive.`,
+steps: [`Ask: does the subject do the action or receive it?`, `If it receives it, choose be in the right time.`, `Add the past participle: made, written, sold.`, `Keep by only if the reader needs it.`],
+traps: [`Leaving out “be”: “English spoken here every day by all staff.”`, `Using the base verb: “It was build in 1998.”`, `Using the passive in every sentence. Most of your sentences should stay active.`],
+example: {text: `**Notice**
+
+Lost items ____ at the front desk for 30 days.`,
+q: [`Which words are right?`, `are kept | The items do not keep anything; someone keeps them.`, `keep | Lost items cannot do this action.`, `are keep | Use the past participle “kept”.`, `is kept | “Items” is plural.`],
+think: `Who keeps the items? The staff, but the notice does not need to say so. The items receive the action: are + kept.`},
+practice: [
+{text: `**How fish sauce is made**
+
+Fish sauce (1) ____ from two things only: small fish and salt. First, the fish are mixed with salt and put in large wooden barrels. The barrels (2) ____ for about a year. Then the liquid is taken out and bottled. Last year, millions of bottles (3) ____ to other countries.`, qs: [
+[`Which words fit gap 1?`, `is made | Present passive: the sauce does not make itself.`, `makes | The sauce does not make anything.`, `is make | Use the past participle “made”.`, `are made | “Fish sauce” is singular.`],
+[`Which words fit gap 2?`, `are left closed | Plural and present, like the other steps.`, `leave closed | Someone leaves them closed; the barrels do not act.`, `is left closed | “Barrels” is plural.`, `are leaving closed | This is active, but the barrels receive the action.`],
+[`Which words fit gap 3?`, `were sold | “Last year”: past passive.`, `are sold | “Last year” needs the past.`, `sold | Bottles do not sell things to countries.`, `were selling | This is active, and someone else sold the bottles.`]]},
+{text: `**News in brief**
+
+An accident (4) ____ at the central market last night when a gas cooker caught fire. Nobody (5) ____, and the fire was put out in twenty minutes. The market must (6) ____ before it can open again, a city official said.`, qs: [
+[`Which word or words fit gap 4?`, `happened | “Happen” has no object, so it has no passive.`, `was happened | “Happen” cannot be passive.`, `happens | “Last night” needs the past.`, `is happened | “Happen” cannot be passive, and the time is past.`],
+[`Which words fit gap 5?`, `was hurt | The people would receive the action; “nobody” takes “was”.`, `were hurt | “Nobody” is followed by a singular verb.`, `was hurted | The past participle of “hurt” is “hurt”.`, `is hurting | This means a person feels pain or causes it now.`],
+[`Which words fit gap 6?`, `be cleaned | After a modal: be + past participle.`, `cleaned | “Be” is missing after “must”.`, `is cleaned | After “must” use “be”, not “is”.`, `be clean it | “It” has no place in this passive, and the verb form is wrong.`]]}]},
+
+{id: 'g-patterns', band: 'B1', title: `Verb + to do or doing`,
+seen: `These small forms appear in almost every sentence you write or say, so they are worth learning with the verb.`,
+learn: `**Verb + to do:** want, hope, decide, plan, agree, offer, promise, need, learn, would like. “I **hope to see** you soon.”
+
+**Verb + doing:** enjoy, finish, avoid, mind, suggest, practise, keep, give up, can’t help. “She **enjoys cooking**.” Like, love, hate, start and begin can take both with almost the same meaning.
+
+**Verb + person + to do:** ask, tell, want, invite, advise, allow, help. “My teacher **advised me to read** more.” But **let** and **make** take the base verb: “My parents **let me go**.”
+
+**After a preposition, use -ing:** good **at drawing**, interested **in learning**, thank you **for helping**, instead **of driving**. In “I’m **looking forward to hearing** from you”, “to” is a preposition too.
+
+**To do** also answers “why?”: “I went to the shop **to buy** milk”, not “for buy milk”.`,
+steps: [`Look at the word before the gap: a verb, a person or a preposition?`, `Preposition: use -ing.`, `Verb: remember which form it takes.`, `Write new verbs in your notebook with their pattern: “avoid doing”.`],
+traps: [`“I suggest you to go.” Say “I suggest going” or “I suggest that you go”.`, `“I look forward to hear from you” at the end of a letter.`, `“Want” + that: “I want that you come.” Say “I want you to come.”`],
+example: {text: `The end of a letter:
+
+“Thank you for ____ me to your wedding.”`,
+q: [`Which form is right?`, `inviting | “For” is a preposition, so use -ing.`, `invite | A base verb cannot follow “for”.`, `to invite | Do not put “to” after “for”.`, `invited | A past form cannot follow “for” here.`],
+think: `The word before the gap is “for”. All prepositions follow the same rule, so you do not need to remember the main verb.`},
+practice: [
+{text: `**From a letter to a friend**
+
+Dear Anna,
+
+I’ve decided (1) ____ a cooking course! My sister suggested (2) ____ together, so we start next Monday. My boss lets me (3) ____ work early on Mondays, so I won’t be late.`, qs: [
+[`Which words fit gap 1?`, `to take | “Decide” + to do.`, `taking | “Decide” does not take -ing.`, `take | “To” is missing.`, `for take | “For” cannot go before a base verb.`],
+[`Which word or words fit gap 2?`, `learning | “Suggest” + doing.`, `to learn | “Suggest” does not take “to do”.`, `us to learn | “Suggest” does not take person + to do.`, `learn | A base verb cannot follow “suggested” directly.`],
+[`Which word or words fit gap 3?`, `leave | “Let” + person + base verb.`, `to leave | “Let” does not take “to”. “Allow” does.`, `leaving | “Let” does not take -ing.`, `left | After “let me” use the base verb.`]]},
+{text: `**From a request letter**
+
+Dear Sir or Madam,
+
+I am interested in (4) ____ your evening class. I am writing (5) ____ about the price and the start date. I look forward to (6) ____ from you.`, qs: [
+[`Which word or words fit gap 4?`, `joining | “In” is a preposition, so use -ing.`, `join | A base verb cannot follow “in”.`, `to join | Do not put “to” after “in”.`, `joined | A past form cannot follow “in” here.`],
+[`Which words fit gap 5?`, `to ask | It gives the reason for writing.`, `for ask | “For” cannot go before a base verb.`, `ask | “To” is needed to show the purpose.`, `for to ask | Use only “to”.`],
+[`Which word fits gap 6?`, `hearing | In “look forward to”, “to” is a preposition.`, `hear | This common mistake treats “to” as part of the verb.`, `heard | A past form cannot follow “to” here.`, `be heard | This means other people listen to you.`]]}]},
+
+{id: 'g-questions', band: 'B1', title: `Questions, direct and polite`,
+seen: `You need this in Writing Task 1, where letters often ask for information, and to understand the questions in Speaking.`,
+learn: `**Direct questions** put a helping verb before the subject: “Where **do you** live?” “**Is she** ready?” “What **did they** say?”
+
+If **who** or **what** is the subject, there is no do or did: “**Who called** you?” Compare “Who **did you call**?”
+
+**Polite questions** begin with a phrase such as “Could you tell me …”, “I would like to know …” or “Do you know …”. After the phrase, use the **normal sentence order**: “Could you tell me where **the office is**?”
+
+In the second part, **do, does and did disappear**: “What time **does** it **open**?” becomes “Could you tell me what time it **opens**?”
+
+If the answer is yes or no, use **if** or **whether**: “I would like to know **if** breakfast is included.” After “I would like to know”, end with a full stop, not a question mark.`,
+steps: [`Write the direct question first.`, `Choose a polite opening for a formal letter.`, `Put the subject before the verb and remove do, does or did.`, `Use if for a yes or no question.`],
+traps: [`Question order after the polite phrase: “Could you tell me where is the office?”`, `“I want to know …” in a formal letter. It sounds like an order.`, `No helping verb: “Where you live?”`],
+example: {text: `A learner is writing to a language centre and wants to ask: “When does the course start?”`,
+q: [`Which polite question is right?`, `Could you tell me when the course starts? | Normal order, and “does” is gone.`, `Could you tell me when does the course start? | This keeps the order of a direct question.`, `Could you tell me when the course start? | “The course” needs “starts”.`, `Could you tell me when starts the course? | The subject must come before the verb.`],
+think: `Start from “the course starts”. Put “Could you tell me when” in front of it. Nothing else changes.`},
+practice: [
+{text: `**From a letter to a hotel**
+
+Dear Sir or Madam,
+
+I would like to stay at your hotel for two nights in June. Could you tell me how much (1) ____? I would also like to know (2) ____ there is a swimming pool. Finally, do you know which bus (3) ____ to the hotel from the airport?`, qs: [
+[`Which words fit gap 1?`, `a double room costs | Normal order after “Could you tell me”.`, `does a double room cost | Remove “does” after the polite phrase.`, `costs a double room | The subject must come before the verb.`, `a double room cost | “A double room” needs “costs”.`],
+[`Which word fits gap 2?`, `if | The answer is yes or no.`, `that | It asks for information, so “that” does not fit.`, `what | “There is a swimming pool” is complete, so “what” has no job.`, `do | No “do” after “I would like to know”.`],
+[`Which word or words fit gap 3?`, `goes | “Which bus” is the subject, so no helping verb.`, `does go | Remove “does” here.`, `go | “Which bus” is singular.`, `is go | Do not mix “is” with the base verb.`]]},
+{text: `**From a letter to a friend**
+
+Hi Mark,
+
+Congratulations on the new job! Who (4) ____ you about it? And what (5) ____ every day? Tell me everything! By the way, do you remember where (6) ____ that lovely lamp? I want one too.`, qs: [
+[`Which word or words fit gap 4?`, `told | “Who” is the subject, so there is no “did”.`, `did tell | “Who” is the subject, so “did” is not needed.`, `did you tell | “You” is already after the gap.`, `tell | The verb needs the past form here.`],
+[`Which words fit gap 5?`, `do you do | A direct question: do + subject + verb.`, `you do | The helping verb is missing.`, `are you do | “Are” cannot go with a base verb.`, `do you | The main verb is missing.`],
+[`Which words fit gap 6?`, `you bought | Normal order after “do you remember where”.`, `did you buy | Remove “did” in the second part.`, `bought you | The subject comes before the verb.`, `you did bought | “Did” is not needed, and it takes a base verb.`]]}]},
+
+{id: 'g-linkers', band: 'B1', title: `Because, so, although, however`,
+seen: `Linking your ideas is part of the marking in both Writing tasks, and it helps a listener follow you in Speaking.`,
+learn: `**Reason:** because + subject + verb; because of + noun. “We stayed in **because it rained**.” “We stayed in **because of the rain**.”
+
+**Result:** so joins two parts of one sentence: “It rained, **so** we stayed in.” Therefore starts a new sentence: “It rained. **Therefore**, we stayed in.”
+
+**Contrast:** but and although join two parts of one sentence: “**Although** it rained, we went out.” However starts a new sentence and takes a comma: “It rained. **However**, we went out.”
+
+**One link is enough.** Vietnamese uses pairs: “Vì … nên …”, “Tuy … nhưng …”. English uses only one: “**Because** I was ill, I stayed at home.” Not “Because … so …” or “Although … but …”.
+
+**Adding and giving examples:** also, in addition, for example, such as. “For example” can start a sentence. “Such as” goes before nouns inside a sentence: “fruits **such as** mangoes”.`,
+steps: [`Say how the two ideas are connected: reason, result, contrast or example.`, `Choose one linking word.`, `Check what follows it: a full sentence or only a noun?`, `Check the full stop and the comma.`],
+traps: [`Two links for one idea: “Although he is old, but he is strong.”`, `Half a sentence: “Because it was cheap.” Join it to the main idea.`, `Starting every sentence with a linking word.`],
+example: {text: `A learner writes:
+
+“Although the phone was expensive, ____”`,
+q: [`Which ending is right?`, `I bought it. | “Although” already shows the contrast.`, `but I bought it. | “Although” and “but” do the same job.`, `however I bought it. | This is a second contrast word, and it is not needed.`, `so I didn’t buy it. | “So” brings in a result, but “although” promises a surprise.`],
+think: `In Vietnamese you would say “Tuy … nhưng …”. In English, delete one of the two words.`},
+practice: [
+{text: `**From a letter to a friend**
+
+I’m sorry I didn’t write last week. I was busy (1) ____ my exams. They were hard, (2) ____ I think I passed. Because I have no classes this month, (3) ____ visit you. What do you think?`, qs: [
+[`Which word or words fit gap 1?`, `because of | “My exams” is only a noun.`, `because | “Because” needs a subject and a verb after it.`, `so | “So” brings in a result, not a reason.`, `although | “Although” needs a full sentence part, and there is no contrast.`],
+[`Which word fits gap 2?`, `but | It joins two parts of one sentence with a contrast.`, `because | Passing is not the reason that they were hard.`, `however | “However” needs a new sentence.`, `so | Passing is a surprise after hard exams, not a result.`],
+[`Which words fit gap 3?`, `I can | “Because” is already there, so no second link.`, `so I can | This copies “Vì … nên …”.`, `therefore I can | One link is enough.`, `and I can | “And” is a second link and breaks the sentence.`]]},
+{text: `**From an essay**
+
+Online lessons save time. (4) ____, they can be lonely. Some students lose interest quickly (5) ____ nobody checks their work. Schools can help in simple ways, (6) ____ weekly calls and small study groups.`, qs: [
+[`Which word fits gap 4?`, `However | It starts a new sentence and shows a contrast.`, `Although | “Although” cannot stand before a comma alone.`, `Therefore | Being lonely is not a result of saving time.`, `For example | It is not an example of saving time.`],
+[`Which word or words fit gap 5?`, `because | A reason with subject and verb: “nobody checks”.`, `because of | “Because of” takes only a noun.`, `so | The checks come first as the reason, not as the result.`, `however | It cannot join two parts of one sentence like this.`],
+[`Which words fit gap 6?`, `such as | It introduces nouns as examples inside the sentence.`, `so as | This is part of “so as to”, which shows purpose.`, `because of | Calls are an example, not a reason.`, `in addition | This adds a new idea; it does not give examples.`]]}]}
 ];

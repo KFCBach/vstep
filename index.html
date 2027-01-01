@@ -717,7 +717,7 @@ function quiz(sets,body,answers,explain,done){
 // passed lessons are kept with the passed vocabulary levels, under the lesson's id
 const LESSONS=window.LESSONS||[];
 // a lesson's skill is the first letter of its id
-const skillOf=l=>({l:'Listening',r:'Reading'})[l.id[0]];
+const skillOf=l=>({l:'Listening',r:'Reading',g:'Grammar'})[l.id[0]];
 const paras=(s,make=x=>el('p',EN,rich(x)))=>s.split('\n\n').map(make);
 // [A] to [D] are places in the text, so they stay in order
 const answersOf=q=>{const o=q.slice(1).map(x=>{const[t,why]=x.split(' | ');return{t,why}});return o[0].t[0]==='['?o.sort((x,y)=>x.t<y.t?-1:1):shuffle(o)};
@@ -729,15 +729,15 @@ function renderClass(){
     vShown=h;
     return lesson(LESSONS[i]);
   }
-  const{passed}=vocab(),groups=['Listening','Reading'].map(skill=>{
+  const{passed}=vocab(),groups=['Listening','Reading','Grammar'].map(skill=>{
     const list=LESSONS.filter(l=>skillOf(l)===skill),next=list.find(l=>passed[l.id]==null);
     return el('section',{},el('h2',{},skill),
       el('p',{},el('b',{},list.filter(l=>passed[l.id]!=null).length+' of '+list.length+' lessons passed.'),' Follow the order, or open any lesson you need.'),
       next?el('p',{},el('a',{className:'btn',href:'#class-'+next.id},'Next: '+next.title)):'',
-      el('div',{className:'stages'},BANDS.map(band=>el('article',{},el('h3',{},band),el('ul',{className:'levels'},list.map((l,n)=>l.band===band&&
+      el('div',{className:'stages'},BANDS.filter(band=>list.some(l=>l.band===band)).map(band=>el('article',{},el('h3',{},band),el('ul',{className:'levels'},list.map((l,n)=>l.band===band&&
         el('li',{},el('a',{href:'#class-'+l.id},n+1+'. '+l.title,el('b',{},passed[l.id]!=null?'Passed '+passed[l.id]+'%':'Start')))))))))});
   box.replaceChildren(el('h1',{},'Classroom'),
-    el('p',{},'One short lesson for each Listening and Reading skill and question type. Read the method, study an example, then answer 6 practice questions. '+PASS*100+'% passes the lesson.'),
+    el('p',{},'One short lesson for each Listening and Reading skill and question type, and for the grammar you need at B1. Read the method, study an example, then answer 6 practice questions. '+PASS*100+'% passes the lesson.'),
     uid?'':el('p',{},'Your progress is kept in this browser. Sign in to keep it in your account.'),
     el('p',{className:'row'},groups.map(g=>el('button',{type:'button',className:'ghost',textContent:g.firstChild.textContent,onclick:()=>g.scrollIntoView()}))),
     ...groups,
