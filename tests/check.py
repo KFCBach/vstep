@@ -91,7 +91,7 @@ with sync_playwright() as p:
 
     # highlighting a word in a passage looks it up
     def highlight(word):
-        pg.evaluate("""word => { for (const a of document.querySelectorAll('#view-run article')) { const w = document.createTreeWalker(a, 4);
+        pg.evaluate("""word => { for (const a of document.querySelectorAll('#view-run article, #view-vocab article, #view-vocab fieldset')) { const w = document.createTreeWalker(a, 4);
             while (w.nextNode()) { const n = w.currentNode, i = n.data.indexOf(word); if (i < 0) continue;
                 n.parentElement.scrollIntoView({block: 'center'}); getSelection().setBaseAndExtent(n, i, n, i + word.length); return } } throw Error('no ' + word) }""", word)
     def looked_up(word, *expected):
@@ -105,7 +105,7 @@ with sync_playwright() as p:
     pg.goto(url + '#run-reading-1')
     looked_up('volunteers', 'tình nguyện viên', 'without payment', 'Example:', 'Synonyms:', 'unpaid worker')
     assert '/english-vietnamese/volunteer' in pg.get_attribute('#dict a:has-text("Vietnamese")', 'href')
-    pg.click('#dict button')
+    pg.click('#dict .ghost >> nth=-1')
     looked_up('olunteer', 'tình nguyện viên') # part of a word
     looked_up('take part', 'tham gia')
     looked_up('broken', 'vỡ', '\nbreak\n') # its own meaning and the verb
@@ -115,7 +115,7 @@ with sync_playwright() as p:
     pg.click('#dict h3 >> nth=0') # reading the panel does not close it
     pg.wait_for_timeout(400)
     assert pg.is_visible('#dict')
-    pg.click('#dict button >> text=Close')
+    pg.click('#dict .ghost >> nth=-1')
     assert not pg.is_visible('#dict')
     looked_up('volunteers', 'tình nguyện viên')
     pg.click('h1:visible')
@@ -123,6 +123,23 @@ with sync_playwright() as p:
     looked_up('volunteers', 'tình nguyện viên')
     pg.goto(url + '#tests')
     assert not pg.is_visible('#dict')
+
+    # it works on the Vocabulary pages too, and the word can be heard
+    pg.evaluate("window.said = []; speechSynthesis.speak = u => said.push([u.text, u.lang]); document.querySelector('#view-run').replaceChildren()")
+    pg.goto(url + '#vocab-b1-1')
+    looked_up('borrow', 'From the Vocabulary tab', 'mượn')
+    pg.click('#dict [aria-label="Listen to borrow"]')
+    pg.click('#view-vocab [aria-label="Listen to household"]')
+    assert pg.evaluate('said') == [['borrow', 'en-GB'], ['household', 'en-GB']], pg.evaluate('said')
+    pg.goto(url + '#vocab-b1-1-test')
+    for where in '#view-vocab legend', '#view-vocab label span':
+        pg.locator(where).first.scroll_into_view_if_needed()
+        word = pg.evaluate('''where => { const w = document.createTreeWalker(document.querySelector(where), 4); let n;
+            while (n = w.nextNode()) { const all = [...n.data.matchAll(/[a-z]{4,}/g)], m = all[all.length - 1]; if (m) { getSelection().setBaseAndExtent(n, m.index, n, m.index + m[0].length); return m[0] } } }''', where)
+        pg.click('#dict.ask button')
+        pg.wait_for_selector('#dict .top h2')
+        assert pg.inner_text('#dict h2') == word
+        pg.click('#dict .ghost >> nth=-1')
 
     pg.evaluate("sessionStorage.who = 't'")
     pg.goto(url + '#teacher')
@@ -649,7 +666,7 @@ with sync_playwright() as p:
     pg.click('#dict >> text=Dịch')
     pg.wait_for_selector('#dict >> text=buổi sáng')
     all_vietnamese('dictionary')
-    pg.click('#dict button')
+    pg.click('#dict .ghost >> nth=-1')
     pg.click('#go')
     pg.check('#q1D')
     pg.click('#lang')
