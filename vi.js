@@ -189,6 +189,8 @@ window.VI = {
 "Dictionary": "Từ điển",
 "Close": "Đóng",
 "Translate": "Dịch",
+"Listen": "Nghe",
+"Listen to {}": "Nghe từ {1}",
 "Looking it up…": "Đang tra…",
 "The dictionary could not be loaded. Check your connection.": "Không tải được từ điển. Hãy kiểm tra kết nối mạng.",
 "Not in this dictionary. Try one word, or open Cambridge below.": "Từ điển này không có mục đó. Hãy thử một từ, hoặc mở Cambridge bên dưới.",

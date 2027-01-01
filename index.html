@@ -246,7 +246,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 @media (min-width:700px){#dict{inset:auto;width:400px;border-radius:12px}}
 /* only the Translate button, before it is pressed */
 #dict.ask{inset:auto;width:auto;padding:0;border:0;border-radius:8px;overflow:visible}
-#dict .top{display:flex;justify-content:space-between;align-items:center;gap:12px}#dict h2{margin:0;font-size:1.3rem;overflow-wrap:anywhere}#dict h3{margin:16px 0 4px;font-size:1.05rem}#dict p{margin:4px 0}#dict ul{margin:4px 0 12px;padding-left:1.2em}#dict li+li{margin-top:8px}#dict li p{color:var(--muted)}
+#dict .top,.card .top{display:flex;justify-content:space-between;align-items:center;gap:12px}#dict h2{margin:0;font-size:1.3rem;overflow-wrap:anywhere}#dict h3{margin:16px 0 4px;font-size:1.05rem}#dict p{margin:4px 0}#dict ul{margin:4px 0 12px;padding-left:1.2em}#dict li+li{margin-top:8px}#dict li p{color:var(--muted)}
 #view-class .options{padding-left:1.3em}#view-class summary{min-height:44px;padding:10px 0;font-weight:600;color:var(--accent);cursor:pointer}
 </style>
 <div id="view-tests" class="wrap" hidden>
@@ -651,10 +651,19 @@ function renderVocab(){
     }))))),
     el('p',{},el('small',{},'Words are placed in B1, B2 and C1 as a study guide. This is not an official VSTEP word list.')));
 }
+// the device's own voice reads the word; with no English voice, the device picks from the language
+const speech=window.speechSynthesis;
+speech?.getVoices(); // the first call only starts loading them
+function say(w){
+  const u=new SpeechSynthesisUtterance(w),all=speech.getVoices(),by=re=>all.find(v=>re.test(v.lang));
+  u.lang='en-GB';u.voice=by(/^en[-_]GB/i)||by(/^en/i)||null;u.rate=.9;
+  speech.cancel();speech.speak(u);
+}
+const listen=w=>speech&&el('button',{type:'button',className:'ghost','aria-label':'Listen to '+w,onclick:()=>say(w)},'Listen');
 function vocabLearn(i){
   const l=LEVELS[i],go=()=>el('p',{className:'row'},el('a',{className:'btn',href:'#vocab-'+l.id+'-test'},'Take the test'),el('a',{href:'#vocab'},'All levels'));
-  $('view-vocab').replaceChildren(el('h1',{},l.name+': '+l.title),el('p',{},'Study these '+l.words.length+' words, then take the test.'),go(),
-    el('div',{className:'grid'},l.words.map(x=>el('article',{className:'card'},el('h3',EN,x.w),el('small',{},x.pos),el('p',{style:'color:var(--ink)'},el('b',{lang:'vi'},x.vi),el('br'),el('span',EN,x.def)),el('p',EN,x.ex)))),go());
+  $('view-vocab').replaceChildren(el('h1',{},l.name+': '+l.title),el('p',{},'Study these '+l.words.length+' words, then take the test.'),el('p',{},'Highlight a word and press Translate to look it up.'),go(),
+    el('div',{className:'grid'},l.words.map(x=>el('article',{className:'card'},el('div',{className:'top'},el('h3',EN,x.w),listen(x.w)),el('small',{},x.pos),el('p',{style:'color:var(--ink)'},el('b',{lang:'vi'},x.vi),el('br'),el('span',EN,x.def)),el('p',EN,x.ex)))),go());
 }
 function vocabTest(i){
   const l=LEVELS[i],back=reviewWords(i),qs=shuffle([...l.words,...back]).map(vocabQuestion),need=Math.ceil(qs.length*PASS),next=LEVELS[i+1];
@@ -662,7 +671,7 @@ function vocabTest(i){
     el('p',EN,key==='w'?x.ex.replace(inText(x.w),'$1______'):x.ex),back.includes(x)&&el('p',{},el('small',{},'From an earlier level')),
     o.map(t=>el('label',{},el('input',{type:'radio',name:'v'+n,value:t}),el('span',EN,t))),el('p',{className:'mark'})));
   const words={};
-  $('view-vocab').replaceChildren(el('h1',{},l.name+' test'),el('p',{},el('b',{},qs.length+' questions. You need '+need+' correct to pass.'),back.length?' '+back.length+' of them are words from earlier levels.':''),
+  $('view-vocab').replaceChildren(el('h1',{},l.name+' test'),el('p',{},el('b',{},qs.length+' questions. You need '+need+' correct to pass.'),back.length?' '+back.length+' of them are words from earlier levels.':''),el('p',{},'Highlight a word and press Translate to look it up.'),
     ...quiz(sets,sets,qs.map(({x,key})=>x[key]),(n,ok)=>{const{x}=qs[n];words[x.w]=[ok?(vocab().words[x.w]?.[0]||0)+1:0,Date.now()];return[x.w+': ',el('span',{lang:'vi'},x.vi)]},(right,pass)=>({
       title:pass?'you passed '+l.name:'not passed yet',
       text:pass?(next?next.name+' is open.':'You have finished every level.')+(right<qs.length?' The words you missed will come back in later tests.':''):'You need '+need+' correct answers to open the next level. Check the answers below, study the words again, then try a new test.',
@@ -752,7 +761,7 @@ function lesson(l){
 }
 
 /* ---------- dictionary ---------- */
-// highlighting a word in an exam text or question looks it up in dictionary/, one file per first letter
+// highlighting a word in an exam text or question, or on a Vocabulary page, looks it up in dictionary/, one file per first letter
 const IRREGULAR=Object.fromEntries(('am:be is:be are:be was:be were:be been:be has:have had:have does:do did:do done:do goes:go went:go gone:go said:say made:make took:take taken:take came:come saw:see seen:see knew:know known:know got:get gotten:get gave:give given:give found:find thought:think told:tell became:become left:leave felt:feel brought:bring began:begin begun:begin kept:keep held:hold wrote:write written:write stood:stand heard:hear meant:mean met:meet ran:run paid:pay sat:sit spoke:speak spoken:speak lay:lie lain:lie led:lead grew:grow grown:grow lost:lose fell:fall fallen:fall sent:send built:build understood:understand drew:draw drawn:draw broke:break broken:break spent:spend rose:rise risen:rise drove:drive driven:drive bought:buy wore:wear worn:wear chose:choose chosen:choose ate:eat eaten:eat flew:fly flown:fly forgot:forget forgotten:forget forgave:forgive forgiven:forgive froze:freeze frozen:freeze hid:hide hidden:hide rode:ride ridden:ride rang:ring rung:ring sang:sing sung:sing sank:sink sunk:sink shook:shake shaken:shake stole:steal stolen:steal swam:swim swum:swim swept:sweep taught:teach threw:throw thrown:throw tore:tear torn:tear woke:wake woken:wake won:win slept:sleep sold:sell shot:shoot sought:seek dealt:deal dug:dig drank:drink drunk:drink fed:feed fought:fight fled:flee hung:hang laid:lay lent:lend lit:light bent:bend bit:bite bitten:bite blew:blow blown:blow bound:bind bred:breed caught:catch crept:creep dreamt:dream learnt:learn burnt:burn spelt:spell spilt:spill spun:spin sprang:spring sprung:spring stuck:stick stung:sting struck:strike strove:strive striven:strive swore:swear sworn:swear swung:swing wept:weep wound:wind withdrew:withdraw withdrawn:withdraw overcame:overcome undertook:undertake undertaken:undertake arose:arise arisen:arise bore:bear borne:bear beaten:beat shone:shine shrank:shrink shrunk:shrink showed:show shown:show slid:slide dying:die lying:lie tying:tie worse:bad worst:bad further:far furthest:far men:man women:woman children:child people:person feet:foot teeth:tooth mice:mouse geese:goose lives:life leaves:leaf knives:knife wives:wife halves:half shelves:shelf thieves:thief wolves:wolf loaves:loaf themselves:themself criteria:criterion phenomena:phenomenon analyses:analysis crises:crisis hypotheses:hypothesis').split(' ').map(x=>x.split(':')));
 // the forms a word may be listed under, most likely first
 function baseForms(w){
@@ -799,7 +808,7 @@ async function showWord(text,range){
   looking=text;
   const draw=(w,...body)=>{
     const slug=encodeURIComponent(w.replaceAll(' ','-')),link=(kind,name)=>el('a',{href:'https://dictionary.cambridge.org/dictionary/'+kind+'/'+slug,target:'_blank',rel:'noopener'},name);
-    panel.replaceChildren(el('div',{className:'top'},el('h2',EN,text),el('button',{type:'button',className:'ghost',onclick:hideWord},'Close')),el('div',{},body.flat()),
+    panel.replaceChildren(el('div',{className:'top'},el('h2',EN,text),el('div',{className:'top'},listen(text),el('button',{type:'button',className:'ghost',onclick:hideWord},'Close'))),el('div',{},body.flat()),
       el('p',{},el('b',{},'Cambridge Dictionary:'),' ',link('english','English'),' · ',link('english-vietnamese','English–Vietnamese')),
       el('p',{},el('small',{},el('a',{href:'dictionary/LICENSE.txt',target:'_blank',rel:'noopener'},'Sources: Wiktionary and WordNet'))));
     panel.className='';panel.hidden=false;panel.scrollTop=0;placePanel(range)};
@@ -817,7 +826,7 @@ function lookUpSelection(){
   const s=getSelection(),range=s.rangeCount?s.getRangeAt(0):null;
   if(inPanel&&s.isCollapsed||panel.contains(s.anchorNode))return; // a tap in the panel clears the highlight
   let at=range?.commonAncestorContainer;if(at?.nodeType===3)at=at.parentElement;
-  if(!range||s.isCollapsed||!at.closest('.passage [translate=no]'))return hideWord();
+  if(!range||s.isCollapsed||!at.closest('.passage [translate=no],#view-vocab [translate=no],#view-vocab legend'))return hideWord();
   // take in the whole word when only part of it is highlighted
   const isWord=c=>/[\p{L}'’-]/u.test(c||''),a=range.startContainer,b=range.endContainer;let i=range.startOffset,j=range.endOffset,text=s.toString();
   if(a===b&&a.nodeType===3){const t=a.data;if(isWord(t[i]))while(isWord(t[i-1]))i--;if(isWord(t[j-1]))while(isWord(t[j]))j++;text=t.slice(i,j)}
