@@ -246,7 +246,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 @media (min-width:700px){#dict{inset:auto;width:400px;border-radius:12px}}
 /* only the Translate button, before it is pressed */
 #dict.ask{inset:auto;width:auto;padding:0;border:0;border-radius:8px;overflow:visible}
-#dict .top,.card .top{display:flex;justify-content:space-between;align-items:center;gap:12px}#dict h2{margin:0;font-size:1.3rem;overflow-wrap:anywhere}#dict h3{margin:16px 0 4px;font-size:1.05rem}#dict p{margin:4px 0}#dict ul{margin:4px 0 12px;padding-left:1.2em}#dict li+li{margin-top:8px}#dict li p{color:var(--muted)}
+#dict .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.sounds{display:flex;flex-wrap:wrap;gap:0 14px;margin-left:-5px!important}.sounds span{display:inline-flex;align-items:center;gap:6px}.sounds button{padding:4px;border-color:transparent;font-size:.875rem}.card h3:has(+.sounds){margin-bottom:0}.card .sounds{margin:8px 0}#dict h2{margin:0;font-size:1.3rem;overflow-wrap:anywhere}#dict h3{margin:16px 0 4px;font-size:1.05rem}#dict p{margin:4px 0}#dict ul{margin:4px 0 12px;padding-left:1.2em}#dict li+li{margin-top:8px}#dict li p{color:var(--muted)}
 #view-class .options{padding-left:1.3em}#view-class summary{min-height:44px;padding:10px 0;font-weight:600;color:var(--accent);cursor:pointer}
 </style>
 <div id="view-tests" class="wrap" hidden>
@@ -651,19 +651,24 @@ function renderVocab(){
     }))))),
     el('p',{},el('small',{},'Words are placed in B1, B2 and C1 as a study guide. This is not an official VSTEP word list.')));
 }
-// the device's own voice reads the word; with no English voice, the device picks from the language
+// the device's own voice reads the word; with no British or American voice, any English one does
 const speech=window.speechSynthesis;
 speech?.getVoices(); // the first call only starts loading them
-function say(w){
+function say(w,lang){
   const u=new SpeechSynthesisUtterance(w),all=speech.getVoices(),by=re=>all.find(v=>re.test(v.lang));
-  u.lang='en-GB';u.voice=by(/^en[-_]GB/i)||by(/^en/i)||null;u.rate=.9;
+  u.lang=lang;u.voice=by(new RegExp('^'+lang.replace('-','[-_]'),'i'))||by(/^en/i)||null;u.rate=.9;
   speech.cancel();speech.speak(u);
 }
-const listen=w=>speech&&el('button',{type:'button',className:'ghost','aria-label':'Listen to '+w,onclick:()=>say(w)},'Listen');
+// UK and US: a button that says the word, then how it is written in phonetics, from dictionary/ipa/
+function sounds(w){
+  const line=el('p',{className:'sounds'},['UK','US'].map(c=>el('span',{},speech?el('button',{type:'button',className:'ghost','aria-label':'Listen to '+w+' ('+c+')',onclick:()=>say(w,c==='UK'?'en-GB':'en-US')},c+' 🔊'):el('small',{},c),el('small',EN)))),key=w.toLowerCase();
+  if(/^[a-z]/.test(key))letterFile('ipa/'+key[0]).then(d=>{if(Object.hasOwn(d,key))d[key].forEach((p,i)=>line.children[i].lastChild.textContent=p)}).catch(()=>{}); // the buttons still work without it
+  return line;
+}
 function vocabLearn(i){
   const l=LEVELS[i],go=()=>el('p',{className:'row'},el('a',{className:'btn',href:'#vocab-'+l.id+'-test'},'Take the test'),el('a',{href:'#vocab'},'All levels'));
   $('view-vocab').replaceChildren(el('h1',{},l.name+': '+l.title),el('p',{},'Study these '+l.words.length+' words, then take the test.'),el('p',{},'Highlight a word and press Translate to look it up.'),go(),
-    el('div',{className:'grid'},l.words.map(x=>el('article',{className:'card'},el('div',{className:'top'},el('h3',EN,x.w),listen(x.w)),el('small',{},x.pos),el('p',{style:'color:var(--ink)'},el('b',{lang:'vi'},x.vi),el('br'),el('span',EN,x.def)),el('p',EN,x.ex)))),go());
+    el('div',{className:'grid'},l.words.map(x=>el('article',{className:'card'},el('h3',EN,x.w),sounds(x.w),el('small',{},x.pos),el('p',{style:'color:var(--ink)'},el('b',{lang:'vi'},x.vi),el('br'),el('span',EN,x.def)),el('p',EN,x.ex)))),go());
 }
 function vocabTest(i){
   const l=LEVELS[i],back=reviewWords(i),qs=shuffle([...l.words,...back]).map(vocabQuestion),need=Math.ceil(qs.length*PASS),next=LEVELS[i+1];
@@ -808,9 +813,9 @@ async function showWord(text,range){
   looking=text;
   const draw=(w,...body)=>{
     const slug=encodeURIComponent(w.replaceAll(' ','-')),link=(kind,name)=>el('a',{href:'https://dictionary.cambridge.org/dictionary/'+kind+'/'+slug,target:'_blank',rel:'noopener'},name);
-    panel.replaceChildren(el('div',{className:'top'},el('h2',EN,text),el('div',{className:'top'},listen(text),el('button',{type:'button',className:'ghost',onclick:hideWord},'Close'))),el('div',{},body.flat()),
+    panel.replaceChildren(el('div',{className:'top'},el('h2',EN,text),el('button',{type:'button',className:'ghost',onclick:hideWord},'Close')),sounds(text),el('div',{},body.flat()),
       el('p',{},el('b',{},'Cambridge Dictionary:'),' ',link('english','English'),' · ',link('english-vietnamese','English–Vietnamese')),
-      el('p',{},el('small',{},el('a',{href:'dictionary/LICENSE.txt',target:'_blank',rel:'noopener'},'Sources: Wiktionary and WordNet'))));
+      el('p',{},el('small',{},el('a',{href:'dictionary/LICENSE.txt',target:'_blank',rel:'noopener'},'Sources: Wiktionary, WordNet, Britfone, misaki and ipa-dict'))));
     panel.className='';panel.hidden=false;panel.scrollTop=0;placePanel(range)};
   draw(text,el('p',{},'Looking it up…'));
   let found;

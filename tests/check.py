@@ -105,7 +105,7 @@ with sync_playwright() as p:
     pg.goto(url + '#run-reading-1')
     looked_up('volunteers', 'tình nguyện viên', 'without payment', 'Example:', 'Synonyms:', 'unpaid worker')
     assert '/english-vietnamese/volunteer' in pg.get_attribute('#dict a:has-text("Vietnamese")', 'href')
-    pg.click('#dict .ghost >> nth=-1')
+    pg.click('#dict .top button')
     looked_up('olunteer', 'tình nguyện viên') # part of a word
     looked_up('take part', 'tham gia')
     looked_up('broken', 'vỡ', '\nbreak\n') # its own meaning and the verb
@@ -115,7 +115,7 @@ with sync_playwright() as p:
     pg.click('#dict h3 >> nth=0') # reading the panel does not close it
     pg.wait_for_timeout(400)
     assert pg.is_visible('#dict')
-    pg.click('#dict .ghost >> nth=-1')
+    pg.click('#dict .top button')
     assert not pg.is_visible('#dict')
     looked_up('volunteers', 'tình nguyện viên')
     pg.click('h1:visible')
@@ -128,9 +128,12 @@ with sync_playwright() as p:
     pg.evaluate("window.said = []; speechSynthesis.speak = u => said.push([u.text, u.lang]); document.querySelector('#view-run').replaceChildren()")
     pg.goto(url + '#vocab-b1-1')
     looked_up('borrow', 'From the Vocabulary tab', 'mượn')
-    pg.click('#dict [aria-label="Listen to borrow"]')
-    pg.click('#view-vocab [aria-label="Listen to household"]')
-    assert pg.evaluate('said') == [['borrow', 'en-GB'], ['household', 'en-GB']], pg.evaluate('said')
+    pg.wait_for_selector('#dict .sounds >> text=/ˈbɒrəʊ/')
+    assert 'ˈbɑːroʊ' in pg.inner_text('#dict .sounds') and 'ˈhaʊshəʊld' in pg.inner_text('#view-vocab')
+    pg.click('#dict [aria-label="Listen to borrow (UK)"]')
+    pg.click('#dict .top button')
+    pg.click('#view-vocab [aria-label="Listen to household (US)"]')
+    assert pg.evaluate('said') == [['borrow', 'en-GB'], ['household', 'en-US']], pg.evaluate('said')
     pg.goto(url + '#vocab-b1-1-test')
     for where in '#view-vocab legend', '#view-vocab label span':
         pg.locator(where).first.scroll_into_view_if_needed()
@@ -139,7 +142,7 @@ with sync_playwright() as p:
         pg.click('#dict.ask button')
         pg.wait_for_selector('#dict .top h2')
         assert pg.inner_text('#dict h2') == word
-        pg.click('#dict .ghost >> nth=-1')
+        pg.click('#dict .top button')
 
     pg.evaluate("sessionStorage.who = 't'")
     pg.goto(url + '#teacher')
@@ -666,7 +669,7 @@ with sync_playwright() as p:
     pg.click('#dict >> text=Dịch')
     pg.wait_for_selector('#dict >> text=buổi sáng')
     all_vietnamese('dictionary')
-    pg.click('#dict .ghost >> nth=-1')
+    pg.click('#dict .top button')
     pg.click('#go')
     pg.check('#q1D')
     pg.click('#lang')
