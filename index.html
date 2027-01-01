@@ -241,7 +241,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 #view-writing form,#m-form{max-width:760px}#h-task,#m-note{min-height:110px}#h-task,#h-text,#m-note{font:1rem/1.6 var(--body)}
 .essay{white-space:pre-wrap;overflow-wrap:anywhere}.card .essay{color:var(--ink)}#h-list details+details{margin-top:12px}#h-list summary{cursor:pointer;font-weight:600;min-height:28px}
 #view-vocab .quiz{max-width:760px}.quiz fieldset p{margin:0 0 6px}.quiz-result{margin:24px 0;border-top:8px solid var(--s3);scroll-margin-top:calc(var(--navh,60px) + 16px)}
-.why{display:block;font-weight:400}#view-class li{max-width:65ch}#view-class .levels li{max-width:none}#view-class .grid{margin-top:24px}.card ol,.card ul{margin:0;padding-left:1.3em}.card li+li{margin-top:6px}
+#your-turn{margin-top:32px}#your-turn h2{margin-top:0}#your-turn>p{color:var(--ink)}.why{display:block;font-weight:400}#view-class li{max-width:65ch}#view-class .levels li{max-width:none}#view-class .grid{margin-top:24px}.card ol,.card ul{margin:0;padding-left:1.3em}.card li+li{margin-top:6px}
 #dict{position:fixed;z-index:20;inset:auto 0 0;max-height:45vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px 12px 0 0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:0 0 24px #0a3b4133}
 @media (min-width:700px){#dict{inset:auto;width:400px;border-radius:12px}}
 /* only the Translate button, before it is pressed */
@@ -717,10 +717,10 @@ function quiz(sets,body,answers,explain,done){
 // passed lessons are kept with the passed vocabulary levels, under the lesson's id
 const LESSONS=window.LESSONS||[];
 // a lesson's skill is the first letter of its id
-const skillOf=l=>({l:'Listening',r:'Reading',g:'Grammar'})[l.id[0]];
+const skillOf=l=>({l:'Listening',r:'Reading',w:'Writing',e:'Writing',g:'Grammar'})[l.id[0]];
 const paras=(s,make=x=>el('p',EN,rich(x)))=>s.split('\n\n').map(make);
-// [A] to [D] are places in the text, so they stay in order
-const answersOf=q=>{const o=q.slice(1).map(x=>{const[t,why]=x.split(' | ');return{t,why}});return o[0].t[0]==='['?o.sort((x,y)=>x.t<y.t?-1:1):shuffle(o)};
+// [A] to [D] are places in the text and a plain A, B or C is a text to choose, so they stay in order
+const answersOf=q=>{const o=q.slice(1).map(x=>{const[t,why]=x.split(' | ');return{t,why}});return/^(\[|[a-c]$)/i.test(o[0].t)?o.sort((x,y)=>x.t.localeCompare(y.t)):shuffle(o)};
 function renderClass(){
   const h=location.hash.slice(1),i=LESSONS.findIndex(l=>'class-'+l.id===h),box=$('view-class');
   if(loading())return box.replaceChildren(el('h1',{},'Classroom'),el('p',{role:'status'},'Loading your progress…'));
@@ -729,7 +729,7 @@ function renderClass(){
     vShown=h;
     return lesson(LESSONS[i]);
   }
-  const{passed}=vocab(),groups=['Listening','Reading','Grammar'].map(skill=>{
+  const{passed}=vocab(),groups=['Listening','Reading','Writing','Grammar'].map(skill=>{
     const list=LESSONS.filter(l=>skillOf(l)===skill),next=list.find(l=>passed[l.id]==null);
     return el('section',{},el('h2',{},skill),
       el('p',{},el('b',{},list.filter(l=>passed[l.id]!=null).length+' of '+list.length+' lessons passed.'),' Follow the order, or open any lesson you need.'),
@@ -737,24 +737,25 @@ function renderClass(){
       el('div',{className:'stages'},BANDS.filter(band=>list.some(l=>l.band===band)).map(band=>el('article',{},el('h3',{},band),el('ul',{className:'levels'},list.map((l,n)=>l.band===band&&
         el('li',{},el('a',{href:'#class-'+l.id},n+1+'. '+l.title,el('b',{},passed[l.id]!=null?'Passed '+passed[l.id]+'%':'Start')))))))))});
   box.replaceChildren(el('h1',{},'Classroom'),
-    el('p',{},'One short lesson for each Listening and Reading skill and question type, and for the grammar you need at B1. Read the method, study an example, then answer 6 practice questions. '+PASS*100+'% passes the lesson.'),
+    el('p',{},'One short lesson for each Listening and Reading skill and question type, for the letter and the essay, and for the grammar you need at B1. Read the method, study an example, then answer 6 practice questions. '+PASS*100+'% passes the lesson.'),
     uid?'':el('p',{},'Your progress is kept in this browser. Sign in to keep it in your account.'),
     el('p',{className:'row'},groups.map(g=>el('button',{type:'button',className:'ghost',textContent:g.firstChild.textContent,onclick:()=>g.scrollIntoView()}))),
     ...groups,
     el('p',{},el('small',{},'The levels and the order are a study guide, not official. The texts and recordings are written for practice, with computer voices, and many of the people and places are invented.')));
 }
 function lesson(l){
-  const list=LESSONS.filter(x=>skillOf(x)===skillOf(l)),i=list.indexOf(l),next=list[i+1],hear=skillOf(l)==='Listening',ex=l.example,sets=[],answers=[],whys=[];
+  const list=LESSONS.filter(x=>skillOf(x)===skillOf(l)),i=list.indexOf(l),next=list[i+1],hear=skillOf(l)==='Listening',write=skillOf(l)==='Writing',ex=l.example,sets=[],answers=[],whys=[];
   const body=l.practice.map((p,k)=>el('section',{className:'passage'},hear?el('article',{},el('h3',{},'Recording '+(k+1)),player('audio/'+l.id+'-'+(k+1)+'.mp3','Recording '+(k+1)),el('div',{className:'script',hidden:true},el('h3',{},'Script'),paras(p.text))):el('article',{tabIndex:0,'aria-label':'Text '+(k+1)},paras(p.text)),el('div',{},p.qs.map(q=>{
     const n=sets.length,o=answersOf(q),set=el('fieldset',{},el('legend',EN,el('b',{},n+1+'. '),rich(q[0])),o.map(({t})=>el('label',{},el('input',{type:'radio',name:'v'+n,value:t}),el('span',EN,t))),el('p',{className:'mark'}));
     sets.push(set);answers.push(q[1].split(' | ')[0]);whys.push(o.map(x=>x.why));
     return set}))));
-  const o=answersOf(ex.q),right=ex.q[1].split(' | ')[0];
+  const o=write?[]:answersOf(ex.q),right=write?'':ex.q[1].split(' | ')[0];
   $('view-class').replaceChildren(
     el('p',{},el('a',{href:'#class'},'All lessons'),' · '+skillOf(l)+' · Lesson '+(i+1)+' of '+list.length+' · '+l.band),
     el('h1',{},l.title),el('p',{},el('small',{},l.seen)),...paras(l.learn,x=>both('p',x)),
     el('div',{className:'grid'},el('section',{className:'card'},el('h3',{},'What to do'),el('ol',{},l.steps.map(x=>both('li',x)))),el('section',{className:'card'},el('h3',{},'Common traps'),el('ul',{},l.traps.map(x=>both('li',x))))),
-    el('h2',{},'Worked example'),el('p',{},hear?'Play the recording once and choose your answer. Then open the explanation to see the script.':'Choose your answer first, then open the explanation.'),
+    el('h2',{},'Worked example'),el('p',{},write?'Read the question and the model answer, then open the notes.':hear?'Play the recording once and choose your answer. Then open the explanation to see the script.':'Choose your answer first, then open the explanation.'),
+    write?el('section',{className:'passage'},el('article',{tabIndex:0,'aria-label':'Model answer'},el('h3',{},'Question'),el('p',EN,ex.prompt),el('h3',{},ex.label),paras(ex.text)),el('div',{},el('details',{},el('summary',{},'Why it works'),both('p',ex.think)))):
     el('section',{className:'passage'},hear?el('article',{},player('audio/'+l.id+'-0.mp3','Example recording')):el('article',{tabIndex:0,'aria-label':'Example text'},paras(ex.text)),el('div',{},el('p',EN,el('b',{},rich(ex.q[0]))),el('ul',{className:'options'},o.map(x=>el('li',EN,x.t))),
       el('details',{},el('summary',{},'Show the answer and the thinking'),el('p',{},el('b',{},'Answer: '+right)),...(hear?[el('h3',{},'Script'),...paras(ex.text)]:[]),both('p',ex.think),el('ul',{className:'options'},o.map(x=>el('li',{},el('b',EN,x.t+': '),x.why)))))),
     el('h2',{},'Practice'),hear?el('p',{},'Read the questions first, then play each recording once, as in the exam. The scripts open after you submit.'):el('p',{},'Highlight a word and press Translate to look it up.'),
@@ -762,7 +763,17 @@ function lesson(l){
       title:pass?'lesson passed':'not passed yet',
       text:pass?'Read the notes under the questions you missed, then go on.':'You need '+Math.ceil(sets.length*PASS)+' correct answers to pass. Read the notes under each answer, look at the method again, then try once more.',
       links:[pass?(next?el('a',{className:'btn',href:'#class-'+next.id},'Next: '+next.title):''):el('button',{type:'button',textContent:'Try again',onclick(){vShown=null;renderClass();scrollTo(0,0)}}),el('a',{href:'#class'},'All lessons')],
-      news:pass&&{passed:{[l.id]:Math.round(n/sets.length*100)}}})));
+      news:pass&&{passed:{[l.id]:Math.round(n/sets.length*100)}}})),write?yourTurn(l):'');
+}
+// the writing task that ends a Writing lesson; a whole letter or essay can be handed in, a short exercise (taskLabel) is for the learner's notebook
+function yourTurn(l){
+  const warn=el('p',{role:'alert'});
+  return el('section',{className:'card',id:'your-turn'},el('h2',{},'Your turn'),l.taskLabel&&el('p',{},el('b',{},l.taskLabel)),el('p',EN,l.task),
+    el('h3',{},'Check your work'),el('ul',{},l.check.map(x=>both('li',x))),
+    l.taskLabel?el('p',{},'Write it in your notebook, then check it with the list.'):el('p',{},el('button',{type:'button',textContent:'Write and hand in',onclick(){
+      if($('h-text').value.trim()&&$('h-task').value!==l.task)return warn.textContent='You have unfinished work on the Writing page. Hand it in or clear it first.';
+      $('h-kind').value=l.id[0]==='w'?'letter':'essay';$('h-task').value=l.task;$('h-form').oninput();location.hash='writing';
+    }})),warn);
 }
 
 /* ---------- dictionary ---------- */

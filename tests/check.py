@@ -334,7 +334,7 @@ with sync_playwright() as p:
         assert l['band'] in ('B1', 'B2', 'C1') and all(l[k] for k in ('title', 'seen', 'learn', 'steps', 'traps')), l['id']
         qs = [q for part in l['practice'] for q in part['qs']]
         assert len(qs) == 6, l['id']
-        for q in [l['example']['q'], *qs]:
+        for q in [*([l['example']['q']] if 'q' in l['example'] else []), *qs]:
             options = [o.split(' | ') for o in q[1:]]
             assert len(options) == 4 and all(len(o) == 2 and all(o) for o in options) and len({o[0] for o in options}) == 4, q
             longest += len(options[0][0]) > max(len(o[0]) for o in options[1:])
@@ -344,8 +344,15 @@ with sync_playwright() as p:
     # every Listening part has its recording, and no recording is left over
     hear = [l for l in lessons if l['id'].startswith('l-')]
     read = [l for l in lessons if l['id'].startswith('r-')]
+    write = [l for l in lessons if l['id'].startswith(('w-', 'e-'))]
     grammar = [l for l in lessons if l['id'].startswith('g-')]
-    assert hear and read and grammar and len(hear) + len(read) + len(grammar) == len(lessons)
+    groups = hear, read, write, grammar
+    assert all(groups) and sum(map(len, groups)) == len(lessons)
+    # a model letter or essay is as long as the exam asks
+    for l in write:
+        assert l['task'] and l['check'] and l['example']['label'] and l['example']['prompt'], l['id']
+        if 'taskLabel' not in l:
+            assert len(l['example']['text'].split()) >= (120 if l['id'].startswith('w-') else 250), l['id']
     clips = {f"{l['id']}-{n}.mp3" for l in hear for n in range(len(l['practice']) + 1)}
     assert clips == {f.name for f in (Path(__file__).parent.parent / 'audio').glob('l-*.mp3')}
     plain = lambda text: ' '.join(text.replace('**', '').split())
@@ -373,11 +380,11 @@ with sync_playwright() as p:
             shown = f.locator('label').evaluate_all("o => o.map(x => [x.querySelector('input').value, x.querySelector('.why').textContent])")
             assert sorted(shown) == sorted(o.split(' | ') for o in q[1:]), shown
         return pg.inner_text('#view-class .quiz-result')
-    all_passed = lambda: all(f'{len(x)} of {len(x)} lessons passed' in pg.inner_text('#view-class') for x in (hear, read, grammar))
+    all_passed = lambda: all(f'{len(x)} of {len(x)} lessons passed' in pg.inner_text('#view-class') for x in groups)
     take_lesson(lessons[0], 2)
     assert '4 of 6 correct: not passed yet' in pg.inner_text('#view-class .quiz-result')
     pg.goto(url + '#class')
-    assert all(f'0 of {len(x)} lessons passed' in pg.inner_text('#view-class') for x in (hear, read, grammar)) and pg.locator('#view-class .levels a').count() == len(lessons)
+    assert all(f'0 of {len(x)} lessons passed' in pg.inner_text('#view-class') for x in groups) and pg.locator('#view-class .levels a').count() == len(lessons)
     assert '5 of 6 correct: lesson passed' in take_lesson(lessons[0], 1)
     for l in lessons[1:]:
         assert '6 of 6 correct' in take_lesson(l), l['id']
@@ -399,6 +406,26 @@ with sync_playwright() as p:
     pg.wait_for_selector('text=Sign in with Google')
     pg.goto(url + '#class')
     pg.wait_for_selector(f'text=0 of {len(read)} lessons passed')
+    # a Writing lesson opens its task on the Writing page, but never over unfinished work
+    pg.goto(url + '#class-w-layout')
+    pg.click('text=Write and hand in')
+    pg.wait_for_selector('#h-task', state='visible')
+    first = next(l for l in write if l['id'] == 'w-layout')['task']
+    assert pg.input_value('#h-task') == first and pg.input_value('#h-kind') == 'letter'
+    pg.fill('#h-text', 'Dear Ben,')
+    pg.goto(url + '#class-e-effects')
+    pg.click('text=Write and hand in')
+    pg.wait_for_selector('text=You have unfinished work on the Writing page.')
+    assert pg.input_value('#h-task') == first and pg.input_value('#h-text') == 'Dear Ben,'
+    pg.evaluate("document.querySelector('#h-text').value = ''")
+    pg.click('text=Write and hand in')
+    pg.wait_for_selector('#h-task', state='visible')
+    assert pg.input_value('#h-kind') == 'essay' and pg.input_value('#h-task') != first
+    pg.fill('#h-task', '')
+    pg.select_option('#h-kind', 'letter')
+    pg.goto(url + '#class-e-plan')
+    pg.wait_for_selector('#your-turn')
+    assert pg.locator('text=Write and hand in').count() == 0
     # recordings load, and starting one stops the other
     pg.goto(url + '#class-l-format')
     pg.wait_for_selector('#view-class audio')
@@ -614,7 +641,8 @@ with sync_playwright() as p:
     # Vietnamese: the button translates every screen, leaves exam texts and saved data in English, keeps open work, and switches back exactly
     vi = pg.evaluate("VI")
     keys = [s for l in lessons for s in (l['title'], l['seen'], *l['learn'].split('\n\n'), *l['steps'], *l['traps'], l['example']['think'],
-            *(o.split(' | ')[1] for q in [l['example']['q'], *(q for part in l['practice'] for q in part['qs'])] for o in q[1:]))]
+            *([l['example']['label'], *l['check']] if l in write else []), *([l['taskLabel']] if 'taskLabel' in l else []),
+            *(o.split(' | ')[1] for q in [*([l['example']['q']] if 'q' in l['example'] else []), *(q for part in l['practice'] for q in part['qs'])] for o in q[1:]))]
     assert not (gone := [k for k in keys if k not in vi]), f'no Vietnamese in vi.js for: {gone[:3]}'
     for k, v in vi.items():
         assert v and v.count('**') % 2 == 0 and set(re.findall(r'{(\d)}', v)) <= {str(n + 1) for n in range(len(re.findall(r'{n?}', k)))}, k

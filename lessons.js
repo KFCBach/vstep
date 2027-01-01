@@ -2,7 +2,8 @@
 // A question is [question, right answer, wrong, wrong, wrong]; each answer is "text | why it is right or wrong".
 // The right answer always comes first here; the page shuffles the answers. [A] to [D] answers keep their order.
 // Lessons whose id starts with l- are Listening: each text is the script of audio/<id>-<n>.mp3, where 0 is the example. Change a text, and its recording must be made again.
-// Lessons whose id starts with r- are Reading, and g- are Grammar.
+// Lessons whose id starts with r- are Reading, w- (letters) and e- (essays) are Writing, and g- are Grammar.
+// A Writing lesson has a question and a model answer as its example, then a task and a checklist. With a taskLabel the task is a short exercise that is not handed in.
 // Learners' progress is stored by id: never change or reuse an id. **Two stars** make bold text.
 window.LESSONS = [
 {id: 'r-format', band: 'B1', title: 'How the Reading paper works',
@@ -2165,5 +2166,683 @@ I’m sorry I didn’t write last week. I was busy (1) ____ my exams. They were 
 Online lessons save time. (4) ____, they can be lonely. Some students lose interest quickly (5) ____ nobody checks their work. Schools can help in simple ways, (6) ____ weekly calls and small study groups.`, qs: [
 [`Which word fits gap 4?`, `However | It starts a new sentence and shows a contrast.`, `Although | “Although” cannot stand before a comma alone.`, `Therefore | Being lonely is not a result of saving time.`, `For example | It is not an example of saving time.`],
 [`Which word or words fit gap 5?`, `because | A reason with subject and verb: “nobody checks”.`, `because of | “Because of” takes only a noun.`, `so | The checks come first as the reason, not as the result.`, `however | It cannot join two parts of one sentence like this.`],
-[`Which words fit gap 6?`, `such as | It introduces nouns as examples inside the sentence.`, `so as | This is part of “so as to”, which shows purpose.`, `because of | Calls are an example, not a reason.`, `in addition | This adds a new idea; it does not give examples.`]]}]}
+[`Which words fit gap 6?`, `such as | It introduces nouns as examples inside the sentence.`, `so as | This is part of “so as to”, which shows purpose.`, `because of | Calls are an example, not a reason.`, `in addition | This adds a new idea; it does not give examples.`]]}]},
+
+{id: 'w-layout', band: 'B1', title: `The parts of a letter`,
+seen: `Letters and emails are Task 1 in the published exam specification. The layout is general English practice, not a VSTEP rule.`,
+learn: `Task 1 asks for a letter or email of **at least 120 words** in about **20 minutes**. It is worth one third of your Writing score.
+
+A clear letter has five parts: a **greeting**, an **opening** that says why you are writing, a **body** with one paragraph for each main point, a **closing line** and a **sign-off**.
+
+Follow the instructions about names. A sample paper tells candidates not to use their own name, so do not sign with your real one if the paper says this.`,
+steps: [`Write the greeting on its own line: “Dear Emma,”.`, `Say why you are writing in one or two sentences.`, `Start a new paragraph for each main point.`, `Close with one line about what happens next: “I hope to hear from you soon.”`, `Put the sign-off on its own line: “Best wishes,”.`],
+traps: [`Writing one long block with no paragraphs.`, `Starting the body without saying why you are writing.`, `Signing your real name when the paper tells you not to.`],
+example: {label: `Model letter`, prompt: `Your friend Emma has invited you to stay with her family next month. Write a letter to thank her, say when you will arrive, and ask what you should bring.`,
+text: `Dear Emma,
+
+Thank you so much for inviting me to stay with your family next month. I was very happy to read your letter.
+
+I have checked the trains, and the best day for me is Friday the 12th. I will arrive at the central station at about four in the afternoon. I can stay until Monday morning, because I have a class at two o’clock that day. Is that all right with your parents?
+
+I also have a question about packing. You said that we might go walking in the hills. Should I bring boots and a warm jacket, or are normal shoes enough? I would like to bring a small present for your parents too. Do they like green tea?
+
+I can’t wait to see you all. Please write back soon.
+
+Best wishes,`,
+think: `Paragraph 1 thanks her and shows the purpose. Paragraph 2 gives the arrival day and time. Paragraph 3 asks what to bring. Each point in the task has its own place, so nothing is missed.`},
+practice: [
+{text: `**A learner’s letter, with the parts mixed up**
+
+(1) Please write back and tell me what you think.
+
+(2) Dear Tom,
+
+(3) The market opens at six in the morning. You can buy fruit, clothes and hot food there.
+
+(4) Best wishes,
+
+(5) Thanks for your letter. I am writing to tell you about the market near my house.`, qs: [
+[`What is the right order?`, `2, 5, 3, 1, 4 | Greeting, purpose, body, closing line, sign-off.`, `2, 3, 5, 1, 4 | The details about the market come before the reader knows why you are writing.`, `5, 2, 3, 4, 1 | The greeting must come first.`, `2, 5, 1, 3, 4 | The closing line cannot come before the body.`],
+[`What does part 5 do?`, `It says why the writer is writing | “I am writing to tell you about…” gives the purpose.`, `It ends the letter in a friendly way | Part 1 does this.`, `It gives details about the topic | Part 3 does this.`, `It asks the reader for something | Part 1 asks for a reply.`],
+[`Which line would fit best after part 3?`, `There is also a small café where my family has breakfast. | It adds another detail about the market.`, `I am writing to ask about your holiday. | This is a new purpose in the wrong place.`, `Dear Tom, how are you? | The greeting is already there.`, `Yours faithfully, | This is a sign-off, and it is too formal for Tom.`]]},
+{text: `**The end of three letters**
+
+**A:** Hope to see you soon. Best wishes,
+
+**B:** That is all. Goodbye.
+
+**C:** I hope to hear from you soon. Yours sincerely,`, qs: [
+[`Which ending is best for a letter to a close friend?`, `A | It is warm and short.`, `B | It sounds cold, and it has no real sign-off.`, `C | “Yours sincerely” is for formal letters.`, `B and C | Neither of them sounds like a friend.`],
+[`What is wrong with ending B?`, `It sounds abrupt | “That is all” does not leave a friendly feeling.`, `It is too long | It is only four words.`, `It is too formal | It is not formal; it is just cold.`, `It asks for a reply | It does not ask for anything.`],
+[`The paper says “Do not write your name.” What should you do?`, `Stop after the sign-off | “Best wishes,” is enough, and you follow the instruction.`, `Sign your real name in small letters | This still breaks the instruction.`, `Leave out the sign-off too | The letter would then have no ending.`, `Write your student number after the sign-off instead | The task does not ask for this.`]]}],
+task: `Your friend Ben has invited you to his birthday party next Saturday. Write a letter to thank him, say what time you can come, and ask two questions about the party.`,
+check: [`Five parts: greeting, opening, body, closing line, sign-off`, `One paragraph for each main point`, `At least 120 words`]},
+
+{id: 'w-tone', band: 'B1', title: `Friendly or formal?`,
+seen: `The two sample papers we found both ask for a letter to a friend. We found no formal letter in them, but one could still appear.`,
+learn: `Before you write, ask: **who is reading this?** The reader decides your greeting, your words and your sign-off.
+
+To a **friend**, use short forms (I’m, can’t), everyday words and friendly questions. To a **manager, an office or a company**, use full forms (I am, cannot), polite requests and complete sentences.
+
+Match the ending to the greeting. After **“Dear Sir or Madam,”** write **“Yours faithfully,”**. After a name, such as **“Dear Ms Brown,”**, write **“Yours sincerely,”**. For a friend, **“Best wishes,”** works well.`,
+steps: [`Find the reader in the task and decide: friend or formal.`, `Choose the greeting and the sign-off together.`, `Use short forms for a friend and full forms for a formal reader.`, `Turn orders into polite requests: “Send me…” becomes “Could you please send me…?”`, `Read it once more and change any sentence that sounds like the other style.`],
+traps: [`Starting formally and ending with “See you!”.`, `Writing “I want you to…” to an office.`, `Making a letter to a friend sound like a business letter.`],
+example: {label: `Model letter`, prompt: `You left your jacket at a hotel last weekend. Write an email to the hotel manager. Say when you stayed, describe the jacket, and ask the manager to help you get it back.`,
+text: `Dear Sir or Madam,
+
+I am writing about a jacket that I left at your hotel last weekend. I stayed in room 214 from Friday the 3rd to Sunday the 5th of May.
+
+The jacket is dark blue and has a grey hood. It is a medium size, and there is a small white star on the left pocket. I believe I left it in the wardrobe, because I did not wear it on Sunday. There may also be a bus ticket in the pocket.
+
+Could you please ask your staff to look for it? If you find it, I would be grateful if you could post it to me. I am happy to pay for the delivery. I can also collect it on Saturday if that is easier for you.
+
+Thank you for your help. I look forward to hearing from you.
+
+Yours faithfully,`,
+think: `The reader is a manager with no name given, so the letter starts with “Dear Sir or Madam,” and ends with “Yours faithfully,”. There are no short forms, and the request starts with “Could you please”.`},
+practice: [
+{text: `**From an email to a language centre**
+
+Dear Sir or Madam,
+
+I’m writing about your evening course. I want the timetable. Send me the price too. Can’t wait!
+
+See you,`, qs: [
+[`Which sentence is the best way to ask for the timetable?`, `Could you please send me the timetable? | It is a polite request in a full sentence.`, `I want the timetable now, please. | “Want” and “now” sound like an order.`, `Give me the timetable. | This is an order.`, `Timetable, please! | This is too short for a formal email.`],
+[`Which sign-off fits this email?`, `Yours faithfully, | It goes with “Dear Sir or Madam,”.`, `Yours sincerely, | This goes with a named person.`, `Lots of love, | This is for family and close friends.`, `See you, | This is for friends.`],
+[`Which phrase should be removed completely?`, `Can’t wait! | It is a friendly phrase with no use in this email.`, `Dear Sir or Madam, | The greeting is right.`, `about your evening course | The reader needs to know the topic.`, `the price too | The information is needed; only the way of asking is wrong.`]]},
+{text: `**From a letter to a friend**
+
+Dear Linh,
+
+I am writing to inform you that I have received your letter. I would be grateful if you could provide information about your new school.
+
+Yours faithfully,`, qs: [
+[`What is the main problem?`, `It is too formal for a friend | “Inform you” and “provide information” belong in business letters.`, `It has no greeting | “Dear Linh,” is the greeting.`, `It is rude | It is polite, but cold.`, `It does not give a reason for writing to her | The reason is there; the style is wrong.`],
+[`Which sentence should replace the first one?`, `Thanks for your letter! | It is short and warm.`, `Your letter was received. | This is even colder.`, `I hereby thank you for your letter. | “Hereby” is legal language.`, `I acknowledge the letter that you sent to me. | This is office language.`],
+[`Which question sounds right for Linh?`, `What’s your new school like? | A natural question between friends.`, `Could you please provide details of the school? | This is for an office.`, `I request information about your school. | This is a formal request.`, `Would you be so kind as to describe the school? | This is much too polite for a friend.`]]}],
+task: `You bought a phone case online, but the wrong colour arrived. Write an email to the shop. Say what you ordered, explain the problem, and say what you would like them to do.`,
+check: [`The greeting and the sign-off match`, `No short forms`, `The request is polite and clear`, `At least 120 words`]},
+
+{id: 'w-reply', band: 'B1', title: `Reply to a friend and answer every question`,
+seen: `Both sample papers we found ask for a reply to a friend’s letter. The exam specification also names this kind of letter.`,
+learn: `In this task you read part of a letter from a friend and write back. The friend asks several questions, and **each one needs an answer**. Missing one is the easiest way to lose marks for the task.
+
+Count the questions first. Some are hidden: “I’d love to know about the food” is a question too, even without a question mark.
+
+Give each answer **one extra detail**. “Yes, it is hot” is an answer. “Yes, it is hot, so bring a hat and drink a lot of water” is a useful answer.`,
+steps: [`Underline every question and hidden question.`, `Number them and note one answer and one detail for each.`, `Thank your friend in the opening.`, `Answer the questions in order, and group the ones that belong together.`, `Ask your friend one question back before you close.`],
+traps: [`Answering two questions and forgetting the third.`, `Copying whole sentences from your friend’s letter.`, `Writing about something your friend did not ask.`],
+example: {label: `Model letter`, prompt: `Read part of a letter from your friend Oliver: “I’m coming to your country in July! What will the weather be like? How should I travel from the airport? I’d also love to know which local dish I should try first.” Write a reply to Oliver.`,
+text: `Dear Oliver,
+
+It was great to get your letter. I’m so happy that you are coming in July!
+
+You asked about the weather. July is hot and it often rains in the afternoon, so bring light clothes and a small umbrella. The mornings are usually sunny, and that’s the best time to walk around.
+
+As for the airport, I think you should take the bus. It’s cheap, it leaves every half an hour and it stops near my street. A taxi is faster, but it costs much more. If you arrive late at night, tell me and my brother can pick you up.
+
+The first dish you should try is beef noodle soup. People here eat it for breakfast, and there’s a very good place next to my house.
+
+How long are you going to stay? Write back soon!
+
+Best wishes,`,
+think: `Oliver asks two direct questions and one hidden one (“I’d also love to know”). Each gets its own paragraph with extra details. The letter ends with one question back.`},
+practice: [
+{text: `**From your friend Kate’s letter**
+
+“I’ve just heard that you moved house. What is your new home like? I wonder if you miss your old neighbours. By the way, I passed my driving test! When can I come and visit?”`, qs: [
+[`How many things does Kate want to know?`, `Three | The home, the old neighbours and the visit.`, `Two | There is a hidden question: “I wonder if you miss your old neighbours.”`, `Four | The driving test is news, not a question.`, `One | She asks about more than the home.`],
+[`Which is a hidden question?`, `I wonder if you miss your old neighbours. | It has no question mark, but she wants an answer.`, `When can I come and visit? | This is a direct question.`, `I passed my driving test! | This is her own news.`, `I’ve just heard that you moved house. | This is what she already knows.`],
+[`What is the best way to use her driving test news?`, `Congratulate her in one sentence | A friend would react, and it stays short.`, `Write a whole paragraph about driving | She did not ask about driving.`, `Say nothing about it | It is not a mistake in the task, but it sounds cold.`, `Ask her to explain the rules of the test to you | This takes the letter away from her questions.`]]},
+{text: `**Two answers to “What is your new home like?”**
+
+**A:** “My new home is nice. I like it. It is good.”
+
+**B:** “It’s a small flat on the fifth floor, with a balcony where I grow herbs.”`, qs: [
+[`Why is B better?`, `It gives details Kate can picture | Size, floor, balcony and herbs.`, `It is more formal | B is friendly, not formal.`, `It has no short forms | It uses “It’s”.`, `It answers all of Kate’s questions in one line | It answers only the one about the home.`],
+[`Which sentence would improve A most?`, `It has two bright rooms and it is near a park. | It adds real facts.`, `It is very, very nice. | This repeats the same idea.`, `I like it so much. | This is still a general feeling.`, `My home is new. | Kate knows this already.`],
+[`Which line best answers “When can I come and visit?”`, `Come any weekend in June, because I don’t work then. | It gives a time and a reason.`, `You can come and visit. | It does not say when.`, `Visiting is a good idea. | This does not answer the question.`, `When can you come and visit me in my new home? | This only repeats her question.`]]}],
+task: `Read part of a letter from your friend Mia: “I’d like to start learning a sport. Which sport do you do? How often do you practise? I’m also curious about how much it costs.” Write a reply to Mia.`,
+check: [`All three questions are answered`, `Each answer has at least one detail`, `One question back to Mia`, `At least 120 words`]},
+
+{id: 'w-experience', band: 'B1', title: `Share an experience`,
+seen: `The exam specification names a letter that describes an experience. This task wording is new practice.`,
+learn: `Here you tell the reader about something that happened to you: a trip, a visit, a first day. The reader wants to know **what happened** and **how you felt**.
+
+Use the **past simple** for the main events (“we arrived”, “it started”) and the **past continuous** for what was in progress (“we were eating when it started to rain”). Time words such as **first, then, after that, in the end** keep the story in order.
+
+Give the **reason** for each feeling. “I was nervous” is weak. “I was nervous because I did not know anyone” tells a story.`,
+steps: [`Choose one event, not a whole month.`, `Note four things: when and where, the best part, one problem, how it ended.`, `Write the events in the order they happened.`, `Add at least two feelings, each with a reason.`, `End with a plan or a question for the reader.`],
+traps: [`Changing from past to present in the middle of the story.`, `Listing places with no feelings or details.`, `Spending all your words on the start and forgetting a point in the task.`],
+example: {label: `Model letter`, prompt: `You recently went on a short trip. Write a letter to your friend Daniel. Tell him where you went, what you enjoyed most, and about a problem you had.`,
+text: `Dear Daniel,
+
+How are you? I want to tell you about my trip to the coast last weekend.
+
+I went with two cousins, and we stayed in a small guesthouse near the beach. On Saturday morning we got up at five to watch the fishing boats come in. That was the best part for me, because the sea was calm and the sky was pink. A fisherman even let us hold a huge crab!
+
+We had one problem. While we were cycling back on Sunday, my front tyre went flat, and there was no repair shop on the road. At first I was worried that we would miss our bus. Then a woman from a fruit stall stopped and lent us her pump. We were so grateful that we bought two bags of mangoes from her.
+
+Next time you must come with us. Are you free in August?
+
+Best wishes,`,
+think: `All the story verbs are in the past. Two feelings have reasons: worried (they could miss the bus) and grateful (the woman helped). Every point in the task has an answer.`},
+practice: [
+{text: `**From a learner’s letter**
+
+“Last month I visited my uncle’s farm. In the morning we **fed** the chickens. After lunch we **pick** oranges. While we **were working**, it suddenly **started** to rain, so we **ran** inside.”`, qs: [
+[`Which verb is wrong?`, `pick | The story is in the past, so it must be “picked”.`, `fed | This is the past of “feed”.`, `were working | This shows an action in progress.`, `started | This is a correct past form.`],
+[`Why does the writer use “were working”?`, `The work was in progress when the rain started | A long action is cut by a short one.`, `The work happened every day | This is about one day only.`, `The work was finished before the rain | They were still working.`, `The work will happen again in the future | The story is about the past.`],
+[`Which sentence adds a feeling with a reason?`, `I was proud because I filled three baskets. | It gives a feeling and why.`, `The farm was big and had many trees. | This is a fact.`, `I was very happy and very excited. | There are two feelings but no reason.`, `We went home at six o’clock. | This is only an event.`]]},
+{text: `**Notes for a letter about a first day at work**
+
+1. arrived early, nobody there
+
+2. manager showed me the kitchen
+
+3. dropped a tray of glasses
+
+4. everyone laughed and helped me clean`, qs: [
+[`Which feeling fits note 3 best?`, `embarrassed | People feel this when they make a mistake in front of others.`, `bored | Dropping glasses is not boring.`, `proud | This is for something you did well.`, `relaxed | An accident does not relax you.`],
+[`Which words best link notes 3 and 4?`, `I felt terrible, but then… | The mood changes from bad to good.`, `For example, | Note 4 is not an example of note 3.`, `Every day, | This happened once.`, `In the same way as before, | Note 4 is different, not the same.`],
+[`Which ending is best?`, `After that, I knew I would like working there. | It closes the story with a result.`, `The glasses cost five dollars each. | This is a small detail, not an ending.`, `I arrive early every day. | This changes to the present and starts a new topic.`, `My manager is from the north and has two children. | This has no link to the story.`]]}],
+task: `You recently tried something for the first time. Write a letter to your friend Sara. Tell her what you tried, how you felt before and after, and if you would do it again.`,
+check: [`Main events in the past`, `Two feelings with reasons`, `Every point in the task is covered`, `At least 120 words`]},
+
+{id: 'w-describe', band: 'B1', title: `Describe a person, a place or a custom`,
+seen: `One sample paper asks you to tell a friend about another friend. Letters about places and customs are practice types.`,
+learn: `A good description does not list adjectives. It gives **facts that show** what you mean. “Kind and funny” is a list. “She brings soup to our neighbour every Sunday” shows that she is kind.
+
+Order your details. For a **person**: who they are, what they are like, what they do, why they matter to you. For a **place**: where it is, what you see, what people do there. For a **custom**: when it happens, what people do, why.
+
+Use **relative clauses** to join facts: “My aunt, **who** lives next door, …”, “It is a day **when** families meet.” Describe things that are true now in the **present simple**.`,
+steps: [`Say who or what you are describing in the first line of the body.`, `Choose three details, not ten.`, `Prove each adjective with an example.`, `Join short facts with who, which, where or when.`, `Finish with why this person, place or custom is important to you.`],
+traps: [`A long list: “She is kind, nice, friendly, good and beautiful.”`, `Forgetting the -s: “She live near me.”`, `Describing only appearance when the task asks for more.`],
+example: {label: `Model letter`, prompt: `Your friend Lucy asks about someone who is important in your life. Write a letter to describe this person. Say how you know them, what they are like, and why they are important to you.`,
+text: `Dear Lucy,
+
+Thanks for your letter. You asked about someone important in my life, so I’d like to tell you about my neighbour, Mr Phong.
+
+I have known him since I was six, when my family moved to this street. He is a retired bus driver who repairs bicycles in front of his house. He is tall and thin, and he always wears the same old green cap.
+
+What I like most is his patience. When I was ten, he spent a whole week teaching me to ride a bike, and he never got angry. He is also very funny. He gives every bicycle a name, and he talks to them while he works!
+
+He is important to me because he listens. If I have a problem at school, I sit with him for ten minutes and I feel better.
+
+Is there someone like this in your life?
+
+Best wishes,`,
+think: `The letter uses two main qualities, patience and humour, and proves each one with an example. “He is important to me because…” answers the last point directly.`},
+practice: [
+{text: `**Two descriptions of a teacher**
+
+**A:** “My teacher is good, nice, kind, friendly and clever.”
+
+**B:** “My teacher stays after class every Friday to help anyone who is lost.”`, qs: [
+[`Why is B stronger?`, `It proves a quality with an action | We can see that the teacher is helpful.`, `It has more adjectives | It has almost none.`, `It is more polite | Politeness is not the difference.`, `It describes how the teacher looks | It describes what the teacher does.`],
+[`Which adjective does B show?`, `helpful | Staying late to help shows this.`, `strict | Nothing shows strict rules.`, `shy | Nothing suggests this.`, `lazy | Staying after class shows the opposite.`],
+[`Which sentence best proves that someone is generous?`, `He gives half his lunch to a classmate. | This action shows it.`, `He is a very generous person. | This says it but does not prove it.`, `He has a lot of money. | Rich people are not always generous.`, `Everybody in my class says that he is really nice. | This is an opinion with no example.`]]},
+{text: `**About a custom**
+
+“On the last evening of the year, my family cooks together. It is a time ___ everyone comes home. My grandmother, ___ is eighty, makes the sticky rice cakes. She ___ the leaves the day before.”`, qs: [
+[`Which word fits the first gap?`, `when | It joins a time to what happens then.`, `who | This is for people.`, `which | You would need “in which” here.`, `what | This does not join a noun to a clause.`],
+[`Which word fits the second gap?`, `who | It gives more information about a person.`, `which | This is for things.`, `when | This is for times.`, `she | Then the sentence would have two subjects and no link.`],
+[`Which form fits the last gap?`, `washes | It is a yearly custom and the subject is “she”.`, `wash | “She” needs -es.`, `washing | This is not a complete verb.`, `is wash | This form does not exist.`]]}],
+task: `Your friend Jack wants to know about your favourite place in your town. Write a letter to describe it. Say where it is, what people do there, and why you like it.`,
+check: [`Three details, each with an example`, `At least two sentences with who, which, where or when`, `You say why it matters to you`, `At least 120 words`]},
+
+{id: 'w-recommend', band: 'B1', title: `Recommend something`,
+seen: `One sample paper asks you to recommend a hotel to a friend and give facts about it.`,
+learn: `A friend asks you to suggest a hotel, a restaurant, a course or a book. They need two things: **your choice** and **the facts to decide**.
+
+Name one choice early. Then give the facts they asked for: price, place, time, food. Do not hide them inside general praise. “It’s amazing” does not help anyone plan.
+
+Always link your choice to **this reader**: “It’s perfect for your parents, because there are no stairs.” Useful phrases: **I’d recommend…, It’s worth visiting…, You should try…, If you like…, you’ll love…**
+
+If you do not know a fact, invent a sensible one. The examiner marks your English, not the real price of a hotel.`,
+steps: [`List the facts the reader asks for.`, `Choose one thing and name it in the first line of the body.`, `Give each fact with a number or a detail.`, `Say why it suits this reader.`, `Add one small tip or one honest warning.`],
+traps: [`Praise with no facts.`, `Recommending three things and choosing none.`, `Grammar slip: “I recommend you to go.” Say “I recommend going” or “I recommend that you go”.`],
+example: {label: `Model letter`, prompt: `Your friend Hannah is coming to your town with her two small children. She asks you to recommend a restaurant. Tell her where it is, what food it has, and how much it costs.`,
+text: `Dear Hannah,
+
+I’m so glad that you and the children are coming! You asked about a place to eat, and I know just the one.
+
+I’d recommend a family restaurant called The Garden Table. It’s on River Street, only five minutes on foot from your hotel, so the children won’t get tired.
+
+The menu is simple. There are grilled chicken, fried rice, fresh spring rolls and several dishes without meat. If the children don’t like spicy food, just tell the waiter and the cook will make something mild. A meal for the three of you costs about fifteen dollars, and drinks are cheap.
+
+It’s perfect for your family because there’s a small garden where children can play while they wait. It gets very busy at weekends, though, so it’s worth booking a table.
+
+Shall I book one for you?
+
+Best wishes,`,
+think: `Place, food and price each have a clear fact. The garden and the mild food are chosen for small children, so the advice fits Hannah. “It gets very busy” is an honest warning with a tip.`},
+practice: [
+{text: `**A friend asks**
+
+“Can you recommend a gym near you? I finish work at eight in the evening, and I don’t want to spend too much.”`, qs: [
+[`Which fact matters most to this friend?`, `It is open until eleven. | The friend finishes work at eight.`, `It has blue walls. | The colour does not help the friend decide.`, `It opens at five in the morning. | The friend needs the evening.`, `It was built ten years ago by a famous sports company. | This does not answer any need.`],
+[`Which sentence is the most useful?`, `It costs ten dollars a month, with no joining fee. | It gives a clear price.`, `It’s really cheap. | “Cheap” is different for everyone.`, `The price is OK. | This gives no fact.`, `You won’t believe how good the price is. | This is praise, not information.`],
+[`Which sentence is correct?`, `I recommend going on weekdays. | “Recommend” is followed by -ing.`, `I recommend you to go on weekdays. | “Recommend” does not take “you to go”.`, `I recommend to go on weekdays. | “Recommend” does not take “to go”.`, `I recommend for going on weekdays. | “For” is not needed.`]]},
+{text: `**From a learner’s reply about a book**
+
+“You should read *The Long River*. It is great. It is really great and everybody loves it. There is another good book too, and a film. You can choose.”`, qs: [
+[`What is the biggest problem?`, `It gives praise but no reasons | We learn nothing about the book.`, `It is too formal | The style is friendly.`, `It does not name a book | It names one in the first sentence.`, `It gives too many facts about the story | It gives none.`],
+[`Which sentence should be added?`, `It’s about two brothers who build a boat. | Now the reader knows something about it.`, `I really, really like it. | This is more praise.`, `Books are good for everyone. | This is too general.`, `There are many books in the shop near my house. | This is not about the book.`],
+[`Which line links the book to the reader?`, `You love adventure stories, so you’ll enjoy it. | It uses what you know about the reader.`, `My sister enjoyed it last year. | This is about another person.`, `It has 300 pages. | This is a fact, but not a link to the reader.`, `It is the best book in the world. | This is praise with no reason.`]]}],
+task: `Your friend Peter wants to learn your language and asks you to recommend a way to learn it. Name one course, app or book. Tell him how it works, how much it costs, and why it is good for him.`,
+check: [`One clear choice`, `A fact for every point Peter asks about`, `A reason that fits Peter`, `At least 120 words`]},
+
+{id: 'w-enquiry', band: 'B1', title: `Ask for information`,
+seen: `The exam specification names a letter that asks for information. We did not see one in the two sample papers we found.`,
+learn: `You write to a school, a club or a company because you need to know something. The reader is usually a stranger, so be **polite, clear and exact**.
+
+**Indirect questions** are the key tool. Start with “Could you tell me…” or “I would like to know…”, then use **normal word order**: “Could you tell me when the course **starts**?”, not “when does the course start”. Use **if** or **whether** for yes/no questions: “I would like to know whether there is a discount.”
+
+Give a little background first. A school can only help if it knows your level, your free time or your dates.`,
+steps: [`Say what you saw or heard, and why you are writing.`, `Give one or two facts about yourself that the reader needs.`, `Ask three or four clear questions.`, `Mix direct and indirect questions so that they do not all start the same way.`, `Thank the reader and ask for a reply.`],
+traps: [`Wrong word order: “Could you tell me what is the price?”`, `Asking “Please give me information” with no exact question.`, `Forgetting to say which course, room or date you mean.`],
+example: {label: `Model letter`, prompt: `You saw an advertisement for a weekend cooking course. Write an email to the organiser, Ms Carter. Say why you are interested, and ask about the timetable, the price and what you need to bring.`,
+text: `Dear Ms Carter,
+
+I am writing about the weekend cooking course that I saw on your website. I have just moved into my own flat and I would like to learn how to cook simple, healthy meals. I am a complete beginner.
+
+Before I join, I have a few questions. First, could you tell me what time the classes start and finish? I work on Saturday mornings, so I can only come in the afternoon. I would also like to know how much the course costs, and whether students pay less.
+
+Finally, do I need to bring my own knives and ingredients, or are they included in the price? I should also say that I cannot eat nuts. Is this a problem?
+
+Thank you for your help. I look forward to hearing from you.
+
+Yours sincerely,`,
+think: `The reader has a name, so the sign-off is “Yours sincerely,”. The background (beginner, works on Saturday mornings) helps Ms Carter to answer. Timetable, price and equipment are all covered.`},
+practice: [
+{text: `**From a learner’s email to a swimming club**
+
+“Could you tell me **what time does the pool open**? I would like to know **if there are lessons for adults**. Please give me information.”`, qs: [
+[`How should the first question end?`, `what time the pool opens | An indirect question has normal word order.`, `what time does open the pool | The order is still wrong.`, `what time is the pool open it | There are two subjects here.`, `the pool opens what time | The question words must come first.`],
+[`What is right about the second sentence?`, `It uses “if” with normal word order | This is the pattern for yes/no questions.`, `It needs a question mark | “I would like to know” is a statement.`, `It is too direct | “I would like to know” is polite.`, `It should say “are there lessons” | That is the order for a direct question.`],
+[`Why is the last sentence weak?`, `The club cannot tell what to answer | It does not say which information.`, `It is not polite | It has “please”.`, `It is too long | It is only four words.`, `It asks about three different things in one sentence | It asks about nothing exact.`]]},
+{text: `**An advertisement**
+
+“Rooms for students. Quiet street, near the university. Email Mr Hall for details.”`, qs: [
+[`Which question can the advertisement already answer?`, `Is it near the university? | It says so.`, `How much is the rent? | The price is not given.`, `Can I move in this month? | No date is given.`, `Is the internet included in the monthly price? | Nothing is said about this.`],
+[`Which background fact helps Mr Hall most?`, `I need a room from September to June. | He can check if a room is free.`, `I like quiet music. | This does not help him answer.`, `My brother is a student too. | He is not the one who needs the room.`, `I saw many other advertisements before I found yours. | This does not help him answer.`],
+[`Which question is correct?`, `Could you tell me whether pets are allowed? | “Whether” is followed by normal word order.`, `Could you tell me are pets allowed? | It needs “if” or “whether”.`, `Could you tell me whether are pets allowed? | After “whether”, the order must be “pets are”.`, `Could you tell me that pets are allowed? | This does not ask a question.`]]}],
+task: `You saw a poster for a volunteer project at an animal centre. Write an email to the manager, Mr Evans. Say why you want to help, and ask about the working hours, the kind of work and any training.`,
+check: [`Background: who you are and why you are writing`, `At least two indirect questions with the right word order`, `All three topics are asked about`, `Greeting and sign-off match`, `At least 120 words`]},
+
+{id: 'e-plan', band: 'B1', title: `Read the question and plan`,
+seen: `The task, time and length come from the published exam specification. The plan is study advice.`,
+learn: `Task 2 asks for an essay of **at least 250 words** in about **40 minutes**. It counts for **two thirds** of your Writing score, so protect this time.
+
+Every question has two parts: a **topic** and an **instruction**. The instruction tells you what to do: discuss advantages and disadvantages, discuss effects, give your opinion, discuss both views, or suggest solutions. An essay on the right topic that ignores the instruction loses marks.
+
+Do not learn a whole essay by heart. In the published marking guide, a memorised text scores **0**, and an answer that only rewrites the question or is off the topic scores **1**.`,
+steps: [`Underline the topic and circle the instruction.`, `Spend about 5 minutes on a plan: two main ideas, with one reason and one example for each.`, `Write for about 30 minutes: introduction, two body paragraphs, conclusion.`, `Keep about 5 minutes to check your work.`, `Cross out any idea that does not answer the instruction.`],
+traps: [`Writing everything you know about the topic.`, `Starting without a plan and changing your mind halfway.`, `Spending 35 minutes on the letter and 25 on the essay.`],
+example: {label: `Model plan`, prompt: `Many teenagers now have part-time jobs. Discuss the advantages and disadvantages of this.`,
+text: `**Topic:** teenagers with part-time jobs. **Instruction:** advantages and disadvantages.
+
+**Introduction:** more teenagers work; there are good and bad sides.
+
+**Body 1, advantages:** they learn to manage money. Example: saving for a phone.
+
+**Body 2, disadvantages:** they have less time to study and sleep. Example: working until ten on a school night.
+
+**Conclusion:** a few hours at weekends is fine; long hours are not.`,
+think: `The plan has only two main ideas, but each has an example. It answers both halves of the instruction, and it took about five minutes.`},
+practice: [
+{text: `**Three exam-style questions**
+
+**A:** “More people are moving to big cities. Discuss the effects of this on the people who live there.”
+
+**B:** “Some people think children should learn to cook at school. To what extent do you agree?”
+
+**C:** “Many students feel stressed before exams. What problems does this cause, and what can be done?”`, qs: [
+[`Which question asks for your opinion?`, `B | “To what extent do you agree?” asks for your position.`, `A | It asks for effects.`, `C | It asks for problems and solutions.`, `A and C | Neither of them asks what you think.`],
+[`Which idea does not belong in an answer to A?`, `Why village life is healthy | The question is about effects on people in the city.`, `Higher rents | This is an effect on city residents.`, `More traffic | This is an effect on city residents.`, `A wider choice of jobs and services | This is an effect too, and a positive one.`],
+[`What must an answer to C include?`, `Both problems and solutions | The question has two parts.`, `Problems only | The second part, “what can be done”, is missing.`, `Your own exam results | The question does not ask for them.`, `Advantages and disadvantages of exams | This is a different instruction.`]]},
+{text: `**Two students talk**
+
+**Hung:** I learned a very good essay about the environment. I’ll write it whatever the question is.
+
+**Thao:** I learn useful phrases and practise making plans for different questions.`, qs: [
+[`What is the danger in Hung’s method?`, `A memorised text can score 0 | The published marking guide says this.`, `His essay may be too short | We do not know its length.`, `The environment is never a topic | It is a possible topic.`, `He will finish too early and have to leave the room | Time is not the problem.`],
+[`Why is Thao’s method better?`, `She can answer any instruction | Plans and phrases can be used for many questions.`, `She will not need to practise | She practises a lot.`, `Phrases score extra marks by themselves | They help only when they fit.`, `She will not need to read the question | She must still read it with care.`],
+[`You have 40 minutes for Task 2. Which plan is best?`, `5 to plan, 30 to write, 5 to check | There is time for each stage.`, `40 to write | There is no plan and no check.`, `20 to plan, 20 to write | Too little time is left for 250 words.`, `2 to plan, 10 to write, 28 to check the grammar | The essay would be too short.`]]}],
+taskLabel: `Plan only`, task: `Write a plan, not an essay: “Many families now eat out instead of cooking at home. Discuss the advantages and disadvantages of this.”`,
+check: [`Topic and instruction are marked`, `Two main ideas that answer the instruction`, `One reason and one example for each idea`]},
+
+{id: 'e-intro', band: 'B1', title: `Write the introduction`,
+seen: `Essay teaching advice. The exam specification does not fix a structure.`,
+learn: `A good introduction is short: **two or three sentences**. It does two jobs.
+
+First, **say the topic again in your own words**. Change some words (“teenagers” to “young people”), change the form (“is popular” to “more and more people like”) or change the order. Keep key words that have no good synonym.
+
+Second, **tell the reader what comes next**. If the question asks for your opinion, give it now: “I agree because…”. If it does not, say what you will discuss: “This essay will look at the main effects.”`,
+steps: [`Find the key words in the question.`, `Change two or three of them, or change the sentence form.`, `Check that the meaning is still the same.`, `Add one sentence with your opinion or your plan.`, `Stop after three sentences and start the body.`],
+traps: [`Copying the question word for word.`, `Starting with a sentence about all of history: “Since the beginning of time…”.`, `Hiding your opinion until the last line when the question asks for it.`],
+example: {label: `Model introduction`, prompt: `Some people think that children should not have mobile phones. To what extent do you agree?`,
+text: `Nowadays, many children get their first phone when they are still at primary school. Some parents believe that this is a mistake. I partly agree, because young children do not need their own phone, but older ones can use it to stay safe.`,
+think: `The first sentence gives the topic in new words. The second shows the view in the question. The third gives a clear position and the two ideas for the body.`},
+practice: [
+{text: `**Question:** “Online shopping is becoming more popular. Discuss the advantages and disadvantages.”
+
+**Introduction 1:** “Online shopping is becoming more popular. I will discuss the advantages and disadvantages.”
+
+**Introduction 2:** “More and more people buy things on the internet instead of going to shops. This is convenient, but it also has some problems.”`, qs: [
+[`Why is introduction 2 better?`, `It uses the writer’s own words | The topic is the same, but the words are new.`, `It is longer than the question | Length is not the point.`, `It gives a strong opinion | The question does not ask for one.`, `It lists all the advantages and explains each of them | It only says there are some.`],
+[`Which words in introduction 2 replace “online shopping”?`, `buy things on the internet | This has the same meaning.`, `more and more people | This replaces “more popular”.`, `going to shops | This is the opposite.`, `some problems | This replaces “disadvantages”.`],
+[`Which sentence tells the reader the plan?`, `This is convenient, but it also has some problems. | It shows that both sides will follow.`, `Online shopping is becoming more popular. | This is only the topic.`, `More and more people buy things on the internet. | This is the topic again.`, `None of the sentences in introduction 2 does this | The second sentence does.`]]},
+{text: `**Question:** “Teenagers should do sport every day at school. To what extent do you agree?”`, qs: [
+[`Which sentence keeps the meaning of the topic?`, `Some people say students need daily exercise at school. | “Daily exercise” means sport every day.`, `Some people say students like sport. | “Like” is not “should do”.`, `Some people say schools need more teachers. | This is another topic.`, `Some people say sport should be stopped. | This is the opposite.`],
+[`Which sentence gives a clear position?`, `I agree, because exercise helps students to concentrate. | It gives a position and a reason.`, `There are many opinions about sport. | It does not give the writer’s own view.`, `Sport is an interesting topic for many people. | This says nothing useful.`, `I will write about sport in this essay. | This is a plan with no position.`],
+[`Which opening should you avoid?`, `Since the beginning of time, people have loved sport. | It is too general and does not help the answer.`, `Many schools have only one sports lesson a week. | This leads into the topic.`, `Students today spend many hours sitting down. | This leads into the topic.`, `Some people believe that students should be more active during the school day. | This is the topic in new words.`]]}],
+taskLabel: `Introduction only`, task: `Write only the introduction (two or three sentences): “Some people think that students should wear a school uniform. To what extent do you agree?”`,
+check: [`The topic is in your own words`, `Your position is clear`, `No more than three sentences`]},
+
+{id: 'e-body', band: 'B1', title: `Build a body paragraph`,
+seen: `Developing ideas is part of “task fulfilment” in the published marking guide. The pattern is study advice.`,
+learn: `Each body paragraph has **one main idea**. Build it in four moves: **point, reason, example, result**.
+
+The **point** is the topic sentence: it tells the reader what the paragraph is about. The **reason** explains why it is true. The **example** makes it real: a person, a place or a situation. The **result** links the idea back to the question.
+
+Two ideas that are explained are better than five ideas in a list. A list with no support tells the reader very little.`,
+steps: [`Write the point in one clear sentence.`, `Ask “Why?” and write the answer.`, `Ask “For example?” and write one real situation.`, `Ask “So what?” and link back to the question.`, `Start a new paragraph for a new idea.`],
+traps: [`Three new ideas in one paragraph.`, `An example that does not match the point.`, `Invented numbers such as “95% of people”. A simple example is enough.`],
+example: {label: `Model paragraph`, prompt: `One advantage of learning to cook at school`,
+text: `The main advantage of cooking lessons is that students learn to eat better. When young people can prepare simple meals, they do not depend on fast food, which often has too much salt and sugar. For example, a student who can make soup or fried vegetables in twenty minutes is less likely to buy a burger after school. As a result, cooking lessons can help young people to stay healthy for many years.`,
+think: `Point: students learn to eat better. Reason: they do not depend on fast food. Example: the student who makes soup. Result: they stay healthy. Every sentence supports the same idea.`},
+practice: [
+{text: `**A paragraph with its sentences mixed up**
+
+(1) For example, my cousin talks to her colleagues in Japan every morning without leaving her flat.
+
+(2) The biggest benefit of video calls is that they save time.
+
+(3) As a result, people can finish work earlier and be with their families.
+
+(4) This is because nobody has to travel to a meeting.`, qs: [
+[`What is the best order?`, `2, 4, 1, 3 | Point, reason, example, result.`, `2, 1, 3, 4 | “This is because” must follow the point that it explains.`, `1, 2, 4, 3 | An example cannot come before the point.`, `4, 2, 1, 3 | “This” has nothing to refer to at the start.`],
+[`Which sentence is the topic sentence?`, `2 | It gives the main idea of the paragraph.`, `1 | This is the example.`, `3 | This is the result.`, `4 | This is the reason.`],
+[`Which sentence does not belong in this paragraph?`, `Video calls can also be bad for your eyes. | It is a new idea, and a disadvantage.`, `A two-hour trip becomes a two-minute click. | It supports the idea of saving time.`, `Travelling across a city can take all morning. | It supports the reason.`, `Meetings can start as soon as everyone is at their desk. | It supports the idea of saving time.`]]},
+{text: `**From a learner’s essay**
+
+“Living in the city is good. There are many shops. There are many jobs. There are many schools. There are hospitals. It is fun.”`, qs: [
+[`What is the main weakness?`, `It lists points but explains none | There is no reason or example.`, `It has no topic sentence | The first sentence is a weak one.`, `It uses the wrong tense | The present simple is correct here.`, `It has too many difficult words | The words are simple.`],
+[`Which sentence best develops “There are many jobs”?`, `A nurse, for example, can choose between several hospitals. | It gives a real situation.`, `There are really a lot of jobs. | This repeats the point.`, `Jobs are important for everyone. | This is too general.`, `There are also many parks, and the parks are beautiful. | This is a new point.`],
+[`How should the learner improve the paragraph?`, `Keep one or two ideas and explain them | Support is worth more than a long list.`, `Add five more advantages | The list would only get longer.`, `Put every sentence in its own paragraph | The ideas would still have no support.`, `Change “many” to “a lot of” in each sentence | This changes one word, not the problem.`]]}],
+taskLabel: `One paragraph`, task: `Write one body paragraph (60 to 80 words) on this point: “One advantage of living with grandparents is that children learn a lot from them.”`,
+check: [`Point, reason, example, result`, `Only one main idea`, `60 to 80 words`]},
+
+{id: 'e-link', band: 'B1', title: `Link your ideas`,
+seen: `Organisation is one of the four criteria in the published marking guide, which mentions linking words used too little or too much.`,
+learn: `Linking words show how ideas connect. Learn a few well.
+
+**Add:** also, in addition. **Contrast:** but, however, although. **Cause:** because, since. **Result:** so, as a result, therefore. **Example:** for example, such as.
+
+Watch the grammar. **Although** and **because** join two parts of one sentence: “Although it is cheap, it is slow.” **However** and **therefore** start a new sentence and need a comma: “It is cheap. However, it is slow.”
+
+You can also link with **this, these, they** and **such**: “Many people drive to work. **This** makes the air dirty.” Do not put a linker at the start of every sentence.`,
+steps: [`Decide the relation: adding, contrast, cause, result or example.`, `Choose one linker for it.`, `Check the grammar: one sentence or two?`, `Use “this” or “these” for some links.`, `Read the paragraph aloud and remove any linker you do not need.`],
+traps: [`“Although it is cheap, but it is slow.” Use only one of them.`, `“Because it was raining.” This is not a complete sentence.`, `Starting each sentence with Firstly, Moreover, Furthermore, In addition.`],
+example: {label: `Model paragraph`, prompt: `One disadvantage of working from home`,
+text: `Working from home can also make people lonely. In an office, workers chat at lunch and help each other with small problems. At home, however, they may not speak to anyone all day. This can be especially hard for new staff, because they have not made friends in the company yet. Although video calls help, they are usually about work, so they do not replace a real conversation.`,
+think: `The linkers are also, however, because, although and so. “This” links a sentence to the whole idea before it. No sentence has two linkers for the same job.`},
+practice: [
+{text: `**Complete the sentences**
+
+(1) “___ buses are cheap, many people prefer to drive.”
+
+(2) “The course was expensive. ___, it helped me find a job.”
+
+(3) “The park was closed ___ the heavy rain.”`, qs: [
+[`Which word fits gap 1?`, `Although | It joins two contrasting parts in one sentence.`, `However | It cannot join two parts like this.`, `But | It goes between the two parts, not at the start.`, `Because | Cheap buses are not a reason to drive.`],
+[`Which word fits gap 2?`, `However | It starts a new sentence, takes a comma and shows contrast.`, `Although | It cannot stand alone before a comma here.`, `Because | The next part is not a cause.`, `Such as | This introduces examples.`],
+[`Which words fit gap 3?`, `because of | A noun phrase follows: “the heavy rain”.`, `because | This needs a subject and a verb after it.`, `so | This introduces a result.`, `although | This needs a subject and a verb, and the meaning is wrong.`]]},
+{text: `**From a learner’s essay**
+
+“Firstly, trains are fast. Moreover, trains are comfortable. Furthermore, trains are safe. In addition, trains are clean. Although trains are good, but tickets are expensive.”`, qs: [
+[`What is the problem with the first four sentences?`, `There are too many linkers and no support | Every sentence starts the same way and explains nothing.`, `The linkers have the wrong meaning | They add points, which is correct here.`, `There are no linkers | There are four.`, `The sentences are too long | They are very short.`],
+[`How do you correct the last sentence?`, `Take out “but” | “Although” already shows the contrast.`, `Take out “expensive” | The sentence would not be complete.`, `Change “Although” to “Because” | The meaning would be wrong.`, `Add “however” after “but” | There would be three contrast words.`],
+[`Which version links the ideas best?`, `Trains are fast, so passengers arrive less tired. | The second part follows from the first.`, `Trains are fast. Moreover, fast. | This repeats the idea.`, `Trains are fast because passengers arrive less tired. | The cause and the result are in the wrong places.`, `Trains are fast. For example, tickets are expensive. | The price is not an example of speed.`]]}],
+taskLabel: `One paragraph`, task: `Write one paragraph (60 to 80 words) about one disadvantage of living in a big city. Use three different linking words and “this” or “these” once.`,
+check: [`Three different linkers, each with the right meaning`, `No “although… but”`, `“This” or “these” refers to something clear`]},
+
+{id: 'e-end', band: 'B1', title: `Finish and check`,
+seen: `The published marking guide mentions missing, unclear and repeated conclusions. The checklist is study advice.`,
+learn: `A conclusion is **two or three sentences**. Give your main answer again in **new words**, then add one short final thought, such as advice or a look at the future. Do **not** add a new argument.
+
+Then check your essay. Do not look for everything at once. Read it **once for each kind of mistake**, starting with the ones you make most often.
+
+In one study of Vietnamese first-year students, the most common mistakes were **articles** (a, the), **sentence structure**, **plurals** (many problem**s**) and **agreement** (he work**s**). That makes a good first checklist.`,
+steps: [`Read your introduction again and answer the question in new words.`, `Add one final thought. Then stop.`, `Check 1: does every verb agree with its subject?`, `Check 2: plurals and articles.`, `Check 3: does every sentence have a subject and a verb, and end with a full stop?`],
+traps: [`Copying the introduction.`, `Adding a new reason in the last line.`, `Leaving no time to check.`],
+example: {label: `Model conclusion`, prompt: `Some people think that children should not have mobile phones. To what extent do you agree?`,
+text: `In conclusion, I think that phones are not necessary for young children, but they can be useful for teenagers who travel alone. Parents should decide when their child is ready, and they should agree on clear rules together.`,
+think: `The first sentence answers the question again in new words. The second gives advice, not a new argument.`},
+practice: [
+{text: `**Three conclusions to an essay about the advantages and disadvantages of online classes**
+
+**A:** “In conclusion, online classes save time, but they can be lonely. A mix of online and normal classes may be the best choice.”
+
+**B:** “In conclusion, online classes are also bad for your back because students sit all day.”
+
+**C:** “In conclusion, there are advantages and disadvantages.”`, qs: [
+[`Which conclusion is best?`, `A | It sums up both sides and adds a final thought.`, `B | It adds a new argument.`, `C | It says nothing about what the advantages and disadvantages are.`, `B and C | Both have a clear problem.`],
+[`What is wrong with B?`, `It gives a new idea | The point about sitting should be in the body.`, `It is too short | Length is not the main problem.`, `It has no linking phrase | It starts with “In conclusion”.`, `It is too friendly for an essay about education | The tone is fine.`],
+[`How can C be improved?`, `Name the main advantage and disadvantage | Then the reader gets a real answer.`, `Remove “In conclusion” | The sentence would still be empty.`, `Add three new advantages | New ideas do not belong here.`, `Copy the first sentence of the introduction | A conclusion should use new words.`]]},
+{text: `**Check this paragraph**
+
+“Many **student** live far from school. They spend two hours on the bus every day. My brother **get** up at five o’clock. **Because the bus leaves early.** He is always tired in **class**.”`, qs: [
+[`What is the correct form of “many student”?`, `many students | “Many” needs a plural noun.`, `many a students | “A” cannot go with a plural.`, `much students | “Much” is for things you cannot count.`, `many the student | The article is wrong, and the noun is still singular.`],
+[`What is the correct form of “My brother get up”?`, `My brother gets up | The subject is “he”, so the verb takes -s.`, `My brother getting up | This is not a complete verb.`, `My brother are getting up | “Are” does not agree with “brother”.`, `My brother is get up | This mixes two forms.`],
+[`How do you correct “Because the bus leaves early.”?`, `Join it to the sentence before | “My brother gets up at five o’clock because the bus leaves early.”`, `Add “so” at the end | It would still not be a sentence.`, `Change “leaves” to “leave” | This adds an agreement mistake.`, `Put a question mark at the end of it | It is not a question.`]]}],
+taskLabel: `Conclusion and check`, task: `Write a conclusion (two or three sentences) for this essay question: “Many families now eat out instead of cooking at home. Discuss the advantages and disadvantages of this.” Then check it three times, once for each item in the list.`,
+check: [`Main answer in new words, with no new argument`, `Verbs agree with their subjects`, `Plurals and articles are right`, `Every sentence is complete`]},
+
+{id: 'e-advantages', band: 'B1', title: `Essay: advantages and disadvantages`,
+seen: `One sample paper we found asks for this, with the words “strengths and weaknesses”.`,
+learn: `You discuss **both sides**: one body paragraph for advantages and one for disadvantages. Keep them about the same length.
+
+Read the instruction closely. “**Discuss** the advantages and disadvantages” does not ask which side wins, so a short, balanced conclusion is enough. “Do the advantages **outweigh** the disadvantages?” asks for a judgement, so you must say which side is stronger.
+
+Useful phrases: **One clear advantage is that…, Another benefit is…, On the other hand, the main drawback is…, This can be a problem for…**`,
+steps: [`Write one or two advantages and one or two disadvantages.`, `Keep those you can support with an example.`, `Body 1: advantages. Body 2: disadvantages, starting with “On the other hand,”.`, `Explain each one with a reason and an example.`, `Sum up both sides. Give your opinion if the question asks for it.`],
+traps: [`Three long advantages and one short disadvantage.`, `A disadvantage that is only the opposite of your advantage.`, `Giving no judgement when the question says “outweigh”.`],
+example: {label: `Model essay`, prompt: `Many young people leave their home town to study in a big city. Discuss the advantages and disadvantages of this.`,
+text: `Every year, thousands of students move from small towns to large cities to go to university. This choice can open many doors, but it is not always easy.
+
+One clear advantage is that big cities offer more opportunities. They usually have more universities, so students can choose a course that really suits them. It is also easier to find part-time work or training with a company. For example, a student of tourism in a large city can work in a hotel at weekends and learn skills that are difficult to practise in a small town. Another benefit is that young people become independent. They have to cook, clean and manage their own money, and these habits will help them for the rest of their lives.
+
+On the other hand, the main drawback is the cost. Rent and food are much more expensive in a city, and many families have to work very hard to pay for them. Some students take so many jobs that they have little time to study. Living far from home can also be lonely. In the first months, new students often miss their parents and friends, and they may have nobody to talk to when they are ill or worried. This can affect both their health and their results.
+
+In conclusion, moving to a big city gives students better choices and teaches them to look after themselves, but it can be expensive and lonely. Students who plan their budget and keep in touch with their families will find the change much easier.`,
+think: `The two body paragraphs have two points each and are about the same length. “On the other hand” shows the turn. The question only says “discuss”, so the conclusion sums up both sides and adds advice.`},
+practice: [
+{text: `**Notes for an essay: the advantages and disadvantages of cycling to work**
+
+(1) It is free after you buy the bike.
+
+(2) It keeps you fit.
+
+(3) It is dangerous on busy roads.
+
+(4) You get wet when it rains.
+
+(5) My bike is red.`, qs: [
+[`Which notes belong in the second body paragraph?`, `3 and 4 | These are the disadvantages.`, `1 and 2 | These are the advantages.`, `2 and 3 | One is an advantage and one is a disadvantage.`, `4 and 5 | Note 5 is not a disadvantage.`],
+[`Which note should be removed?`, `5 | The colour is not an advantage or a disadvantage.`, `1 | The cost is a useful point.`, `3 | Safety is a useful point.`, `4 | The weather is a useful point.`],
+[`Which sentence develops note 1 best?`, `A rider spends nothing on petrol or parking. | It explains why cycling is cheap.`, `It is very, very cheap. | This repeats the point.`, `Bikes were invented a long time ago. | This does not support the point.`, `It is free, but it can also be quite dangerous. | This changes to another point.`]]},
+{text: `**Two questions**
+
+**A:** “Discuss the advantages and disadvantages of cashless payment.”
+
+**B:** “Do the advantages of cashless payment outweigh the disadvantages?”`, qs: [
+[`What does B need that A does not?`, `A judgement about which side is stronger | “Outweigh” asks you to compare them.`, `Both sides of the topic | Both questions need this.`, `An introduction | Every essay needs one.`, `Examples from your own life | They can help in both, but B does not ask for them.`],
+[`Which conclusion fits B?`, `Overall, the benefits are greater, because paying is faster and safer. | It gives a judgement and a reason.`, `There are advantages and disadvantages. | There is no judgement.`, `Cashless payment is popular in many countries. | This does not answer the question.`, `Everybody has a different opinion about this topic, and that is normal. | This avoids the question.`],
+[`Which phrase best starts the disadvantages paragraph?`, `On the other hand, | It tells the reader that the other side is coming.`, `For example, | This introduces an example.`, `As a result, | This introduces a result.`, `In the same way, | This says that the next idea is similar.`]]}],
+task: `More and more people work from home. Discuss the advantages and disadvantages of this.`,
+check: [`Both sides have about the same length`, `Each point has a reason or an example`, `The conclusion sums up both sides`, `At least 250 words`]},
+
+{id: 'e-effects', band: 'B1', title: `Essay: effects`,
+seen: `One sample paper we found asks for the effects of something on a community.`,
+learn: `You explain **what happens because of** something. Do not explain why it started: that is causes, a different question.
+
+Put the effects into **two groups**, one for each body paragraph. You can group them as **good and bad**, or by area: **people and money**, **health and study**, **the environment and daily life**.
+
+Show the link between cause and effect: **As a result, … / This leads to… / This means that… / …, which makes it harder to…** Use **can** or **may** when something does not always happen: “This **can** cause stress.”
+
+**Affect** is usually a verb (“Noise affects sleep”). **Effect** is usually a noun (“Noise has an effect on sleep”).`,
+steps: [`Write down four or five effects quickly.`, `Put them into two groups and give each group a name.`, `Start each paragraph with the name of the group.`, `Explain the chain: what happens first, and what happens next.`, `End with the overall effect.`],
+traps: [`Writing about causes.`, `A list of effects with no explanation.`, `Mixing up “affect” and “effect”.`],
+example: {label: `Model essay`, prompt: `Social media is now part of daily life for most teenagers. Discuss the effects of social media on young people.`,
+text: `Most teenagers today check social media many times a day. These websites and apps have changed how young people communicate, and they affect both their relationships and their health.
+
+The first group of effects is on friendships. Social media makes it easy to stay in contact with people who live far away. For example, when my best friend moved to another province, we continued to share photos and messages every evening. Teenagers can also find groups that share their hobbies, such as drawing or chess, which is helpful for those who are shy at school. However, some young people spend so much time online that they talk less to the people around them. It is common to see a family at dinner where nobody is speaking because everyone is looking at a screen.
+
+Social media also has an effect on health and study. Many teenagers use their phones late at night, so they do not sleep enough. This means that they feel tired in class and find it harder to concentrate. In addition, they often compare themselves with the perfect pictures that other people post. This can make them feel sad or worried about how they look, although those pictures do not show real life.
+
+In conclusion, social media helps young people to make and keep friends, but it can harm their sleep, their studies and the way they see themselves. If teenagers set a time limit and put their phones away at night, they can enjoy the good effects and avoid many of the bad ones.`,
+think: `The effects are in two groups: friendships, then health and study. “So”, “This means that” and “This can make them” show the chain from cause to effect. There is nothing about why social media became popular.`},
+practice: [
+{text: `**Ideas for the question “Discuss the effects of tourism on a small beach town”**
+
+(1) Local people find jobs in hotels.
+
+(2) Cheap flights bring more visitors.
+
+(3) The beach gets dirty.
+
+(4) Shops earn more money.
+
+(5) There is more noise at night.`, qs: [
+[`Which idea is a cause, not an effect?`, `2 | Cheap flights are a reason why tourists come.`, `1 | The jobs come because of tourism.`, `3 | The dirt comes because of tourism.`, `5 | The noise comes because of tourism.`],
+[`Which two ideas make a good paragraph about money?`, `1 and 4 | Jobs and shop income are both about money.`, `3 and 5 | These are about the environment and daily life.`, `1 and 3 | One is about money and the other is about dirt.`, `4 and 5 | Noise is not about money.`],
+[`Which sentence shows a chain of effects?`, `Shops earn more, so owners can hire more staff. | One effect leads to the next.`, `Shops earn more money and the beach is dirty. | These are two separate effects.`, `There are many shops in the town. | This is a fact with no effect.`, `Shops are good, and hotels are good, and tourists are good. | This is a list with no links.`]]},
+{text: `**Complete the sentences**
+
+(1) “Air pollution ___ children more than adults.”
+
+(2) “Lack of sleep has a bad ___ on memory.”
+
+(3) “Long working hours ___ lead to health problems.” (This is not true for everyone.)`, qs: [
+[`Which word fits gap 1?`, `affects | You need a verb that agrees with “pollution”.`, `effects | This is a noun here.`, `affect | The subject is singular, so the verb needs -s.`, `effective | This is an adjective.`],
+[`Which word fits gap 2?`, `effect | You need a noun after “a bad”.`, `affect | This is usually a verb.`, `affects | This is a verb.`, `effects | “A” cannot go with a plural noun.`],
+[`Which word fits gap 3?`, `can | It shows that this is possible, not certain.`, `must | This is too strong.`, `never | This is the opposite.`, `are | This does not fit before “lead”.`]]}],
+task: `In many towns, traditional markets are closing and supermarkets are opening. Discuss the effects of this on local people.`,
+check: [`Effects, not causes`, `Two clear groups of effects`, `Each effect is explained`, `At least 250 words`]},
+
+{id: 'e-opinion', band: 'B1', title: `Essay: your opinion`,
+seen: `A university guide to the exam names the opinion essay. We did not see one in the two sample papers we found.`,
+learn: `The question gives a statement and asks: “**To what extent do you agree or disagree?**” or “**What is your opinion?**”
+
+Choose **one position** and keep it from the first paragraph to the last. You can agree, disagree or partly agree, but you must be clear. There is no right answer: the examiner marks your English and your reasons, not your opinion.
+
+Give **two strong reasons**, one in each body paragraph. To sound fair, you can mention the other side in one sentence and answer it: “**Some people say that… However, …**”
+
+Useful phrases: **I strongly agree that…, I partly agree because…, The main reason is…, For these reasons, I believe…**`,
+steps: [`Write two reasons for each side, then choose the side with the better examples.`, `Give your position in the introduction.`, `Body 1: first reason and example. Body 2: second reason and example.`, `Mention the other side in one sentence, if it helps.`, `Repeat your position in new words at the end.`],
+traps: [`Agreeing in the introduction and disagreeing in the conclusion.`, `“I agree and I disagree” with no explanation.`, `Writing “I think” in every sentence.`],
+example: {label: `Model essay`, prompt: `Some people think that all students should do some volunteer work in their community. To what extent do you agree?`,
+text: `In some schools, students must spend part of the year helping other people without being paid. I strongly agree with this idea, because volunteer work teaches useful skills and brings the community closer together.
+
+The main reason is that volunteering teaches things that are hard to learn from books. When students help in a library or plant trees in a park, they have to work in a team, follow a plan and solve small problems. For example, a group from my school collected old clothes for families in the mountains last winter. We had to make posters, speak to shop owners and count hundreds of boxes. At first I was too shy to talk to strangers, but after two weeks I could do it easily. Skills like these are important in any job, and employers often ask about them in interviews.
+
+Another reason is that volunteer work connects people of different ages. Many old people live alone, and a short visit from a student can change their day. The student also benefits, because older people have interesting stories and good advice. Some people say that students are too busy with exams to do this. However, two or three hours a month is a small amount of time, and a break from studying can help them to relax before they open their books again.
+
+For these reasons, I believe that every student should do some volunteer work. Schools can make it easier by offering several choices, so that each student finds an activity that he or she enjoys.`,
+think: `The position is in the introduction and again in the conclusion, in different words. Each body paragraph has one reason. The other side gets one sentence and is answered at once with “However”.`},
+practice: [
+{text: `**Question:** “Homework should be stopped in primary schools. To what extent do you agree?”
+
+**A learner’s introduction:** “I agree that young children should not have homework, because they need time to play and rest.”`, qs: [
+[`Which reason fits this position?`, `Children are tired after a full day at school. | It supports stopping homework.`, `Homework helps children to remember lessons. | This supports the other side.`, `Parents can see what children learn. | This supports the other side.`, `Secondary school students have a lot of exams each year. | The question is about primary schools.`],
+[`Which conclusion fits this introduction?`, `For these reasons, I believe homework can wait until children are older. | It keeps the same position.`, `In conclusion, homework is necessary for everyone. | This changes the position.`, `In conclusion, I do not know. | There is no position.`, `In conclusion, schools are very important for children. | This does not answer the question.`],
+[`Which sentence deals with the other side well?`, `Some parents worry about results. However, rested children learn faster. | It names the other view and answers it.`, `Some people disagree. They are wrong. | There is no reason.`, `Homework is good and it is also bad. | This is not clear.`, `Some parents say that homework is useful, and I think they are right. | This supports the other side.`]]},
+{text: `**Three positions on the statement “Cars should not be allowed in city centres”**
+
+**A:** “I partly agree: private cars should be stopped, but buses and ambulances must be allowed.”
+
+**B:** “I agree and disagree.”
+
+**C:** “Cars were invented more than a hundred years ago.”`, qs: [
+[`Which position is clear?`, `A | It says what the writer accepts and what the writer does not.`, `B | It gives no explanation.`, `C | This is a fact, not a position.`, `B and C | Neither of them tells us what the writer thinks.`],
+[`How can B be improved?`, `Say which part you agree with and why | “Partly agree” needs an explanation.`, `Write it twice | This does not make it clearer.`, `Add “strongly” | “I strongly agree and disagree” is still unclear.`, `Move it to the conclusion and leave the introduction empty | The reader needs the position early.`],
+[`Which is the best second sentence after A?`, `This would make the air cleaner and still keep people safe. | It gives the reasons for the position.`, `I like cars very much. | This does not support the position.`, `Many cities are big. | This is a general fact.`, `However, I think that all vehicles should be allowed in the centre. | This changes the position.`]]}],
+task: `Some people think that students should not use mobile phones at school. To what extent do you agree?`,
+check: [`One position from start to finish`, `Two reasons, each with an example`, `The conclusion uses new words`, `At least 250 words`]},
+
+{id: 'e-both', band: 'B1', title: `Essay: both views and your opinion`,
+seen: `A university guide to the exam names the discussion essay. It was the most common type in the practice questions we counted.`,
+learn: `The question gives **two views** and asks: “**Discuss both views and give your own opinion.**” That is **three jobs**: view A, view B and your opinion. Many learners forget the third.
+
+Report the views as other people’s ideas: **Some people believe that…, They argue that…, Others think that…, In their view, …** Explain **why** each group thinks so, even if you do not agree.
+
+Then make your own view stand out: **In my opinion, … / Personally, I agree with the second view because…** Say it in the introduction and again in the conclusion.`,
+steps: [`Write the two views, with one reason and one example for each.`, `Choose the view you support.`, `Introduction: the topic, both views, your opinion.`, `Body 1: the view you do not support. Body 2: the view you support, and why.`, `Conclusion: both views in one sentence, then your opinion.`],
+traps: [`Giving no opinion of your own.`, `Discussing only the view you like.`, `Writing “I think” for a view that is not yours.`],
+example: {label: `Model essay`, prompt: `Some people prefer to read printed books. Others think that reading on a screen is better. Discuss both views and give your own opinion.`,
+text: `People today can read the same story on paper or on a phone. Some readers love printed books, while others find screens more practical. In my opinion, both are useful, but printed books are better for reading with real attention.
+
+Those who prefer screens often talk about convenience. They argue that one small device can hold hundreds of books, so it is perfect for people who travel or live in a small room. Electronic books are also often cheaper, and readers can make the letters bigger or look up a new word quickly. For example, my grandfather has weak eyes, and he started to read novels again only when my sister gave him a tablet.
+
+On the other hand, many people still choose printed books. In their view, a book has no messages or games to interrupt the reader, which makes it easier to follow a long story. I agree with this view. When I read on my phone, I usually stop after a few minutes to answer a message, but I can read a paper book for an hour. Printed books are also easier to share. I often lend mine to friends, and we talk about them later over a cup of coffee. Finally, paper does not need electricity and does not tire the eyes as much before bedtime.
+
+In conclusion, screens are light and convenient, and printed books help readers to concentrate. Personally, I use my phone for short articles, but for a good novel that I want to remember, I will always choose paper.`,
+think: `Each view has its own paragraph with reasons and an example. “They argue that” and “In their view” show that these are other people’s ideas. The writer’s own opinion is in the introduction, in the second body paragraph and in the conclusion.`},
+practice: [
+{text: `**Question:** “Some parents give their children money for doing housework. Others think children should help for free. Discuss both views and give your own opinion.”
+
+**A learner’s plan:** introduction; reasons for paying; reasons for helping for free; conclusion: “Both views have good points.”`, qs: [
+[`What is missing from this plan?`, `The writer’s own opinion | The question asks for it.`, `The first view | “Reasons for paying” covers it.`, `The second view | “Reasons for helping for free” covers it.`, `A paragraph on the history of housework | The question does not ask for this.`],
+[`Which sentence reports a view without agreeing with it?`, `Some parents believe that money teaches responsibility. | “Some parents believe” shows whose idea it is.`, `I think that money teaches responsibility. | This is the writer’s own view.`, `Money always teaches responsibility. | This sounds like a fact that the writer accepts.`, `It is clear to me that money teaches responsibility. | This is the writer’s own view.`],
+[`Which sentence gives a clear opinion?`, `Personally, I think children should help for free because they live there too. | It gives a position and a reason.`, `Every family is different. | This avoids the question.`, `Some people pay and some people do not. | This only repeats the topic.`, `There are two views on this topic and both are very interesting to discuss. | There is no opinion here.`]]},
+{text: `**From a learner’s essay**
+
+“I think children should be paid. They learn to save. I think children should not be paid. Housework is a duty for everyone.”`, qs: [
+[`What is confusing?`, `The writer seems to hold two opposite views | “I think” is used for both.`, `There are no reasons | Saving and duty are reasons.`, `The topic is not clear | The topic is clear.`, `The sentences are too long for the reader to follow | They are short.`],
+[`How should the first sentence start?`, `Some people say that | Now it is another person’s view.`, `I am sure that | This is even more personal.`, `For example, | This sentence is not an example.`, `In conclusion, | This is not the end.`],
+[`Which words best start the second view?`, `Others, however, believe that | It shows a new group and a contrast.`, `In addition, I think that | This adds an idea; it does not show contrast.`, `As a result, children | This shows a result.`, `In the same way, other people also believe that | This says that the views are similar.`]]}],
+task: `Some people like to spend their holidays at home. Others think it is better to travel. Discuss both views and give your own opinion.`,
+check: [`View A, view B and your own opinion`, `Each view has a reason`, `It is clear whose idea each one is`, `At least 250 words`]},
+
+{id: 'e-solutions', band: 'B1', title: `Essay: problems, causes and solutions`,
+seen: `A university guide to the exam names the problem-solution essay. We did not see one in the two sample papers we found.`,
+learn: `Check which words the question uses. It may ask for **causes and solutions**, or for **problems and solutions**. A cause is why something happens. A problem is the harm that it does.
+
+Body 1 explains two causes (or problems). Body 2 gives **one solution for each**, in the same order. A solution that matches nothing in body 1 looks like a new topic.
+
+Make solutions practical: say **who** should do **what**, and **what will change**. “People should be better” is not a solution. “Schools could open their sports grounds in the evening” is.
+
+Useful phrases: **One cause of this is…, To solve this, schools could…, If the city built…, more people would…**`,
+steps: [`Circle “causes” or “problems” in the question.`, `Draw two columns and match each cause or problem with one solution.`, `Body 1: both causes or problems, explained.`, `Body 2: the solutions in the same order, with who, what and result.`, `End with the solution that you think matters most.`],
+traps: [`Solutions that do not match the causes.`, `“The government should solve this problem”, with no action.`, `Spending the whole essay on causes and one line on solutions.`],
+example: {label: `Model essay`, prompt: `Many children today do not get enough exercise. What are the causes of this, and what can be done?`,
+text: `In many cities, children spend most of their day sitting down, first at school and then at home. This essay will look at two causes of this problem and suggest what schools, cities and parents can do.
+
+One cause is that children have little free time and few safe places to play. After a full day of lessons, many of them go to extra classes in the evening. Even when they are free, the streets are full of traffic, and there may be no park near their home. Another cause is technology. Video games and short films are always available, and they feel easier than going outside. In my neighbourhood, for example, the small football field is often empty, because most of the boys are playing football on a screen instead.
+
+There are practical ways to change this. To give children more space and time, schools could open their sports grounds after class, and cities could close a few quiet streets to cars on Sunday mornings. If children had a safe place close to home, many of them would use it. To reduce screen time, parents need to set clear limits, such as one hour of games a day. They should also join in. A child who cycles or swims with the family every weekend is more likely to enjoy sport than a child who is simply told to go outside.
+
+In conclusion, children are less active because they lack time and space and because screens are so attractive. Everyone can help, but I believe that parents matter most, since children copy what they see at home.`,
+think: `Cause 1 (time and space) matches solution 1 (sports grounds and closed streets). Cause 2 (technology) matches solution 2 (limits and family sport). Each solution says who should act and what will change.`},
+practice: [
+{text: `**Notes for the question “Many people throw away a lot of food. What are the causes, and what can be done?”**
+
+**Causes:** (1) people buy too much at once; (2) they do not know how to keep food fresh.
+
+**Solutions:** (a) write a shopping list; (b) build more roads; (c) print storage advice on packets.`, qs: [
+[`Which solution matches cause 1?`, `a | With a list, people buy only what they need.`, `b | Roads have no link to buying too much.`, `c | This matches cause 2.`, `b and c | One does not fit at all, and the other matches cause 2.`],
+[`Which solution should be removed?`, `b | It matches neither cause.`, `a | It matches cause 1.`, `c | It matches cause 2.`, `None of them | One solution does not fit the topic.`],
+[`Which sentence makes solution c practical?`, `Food companies could print “keep in the fridge” in large letters. | It says who does what.`, `People should know more. | It does not say how.`, `Something must be done quickly. | There is no action here.`, `The government should solve this problem as soon as it can. | It does not say what the government should do.`]]},
+{text: `**From a learner’s essay**
+
+“One cause of traffic jams is that there are not enough buses. If the city ___ more buses, fewer people ___ by car.”`, qs: [
+[`Which pair completes the sentence?`, `bought / would travel | The second conditional suggests an idea that is not real yet.`, `buys / would travelled | “Would travelled” is not a correct form.`, `would buy / travelled | “Would” goes in the other part of the sentence.`, `buying / travel | “Buying” is not a complete verb.`],
+[`Which sentence best shows what would change?`, `The roads would be quieter at eight in the morning. | It gives a clear result of the solution.`, `Buses are large and often green. | This does not show a change.`, `The city has many problems. | This is too general.`, `There are not enough buses in the city at the moment. | This repeats the cause.`],
+[`The question asks for problems, not causes. Which idea fits?`, `People arrive late for work. | This is harm that traffic jams do.`, `There are too many cars. | This is a cause.`, `The roads are narrow. | This is a cause.`, `Many families can now afford to buy a second car. | This is a cause.`]]}],
+task: `Many rivers and beaches are full of rubbish. What are the causes of this, and what can be done?`,
+check: [`Causes or problems, as the question asks`, `One solution for each cause`, `Each solution says who should do what`, `At least 250 words`]}
 ];
