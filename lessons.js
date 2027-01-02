@@ -2168,6 +2168,712 @@ Online lessons save time. (4) ____, they can be lonely. Some students lose inter
 [`Which word or words fit gap 5?`, `because | A reason with subject and verb: “nobody checks”.`, `because of | “Because of” takes only a noun.`, `so | The checks come first as the reason, not as the result.`, `however | It cannot join two parts of one sentence like this.`],
 [`Which words fit gap 6?`, `such as | It introduces nouns as examples inside the sentence.`, `so as | This is part of “so as to”, which shows purpose.`, `because of | Calls are an example, not a reason.`, `in addition | This adds a new idea; it does not give examples.`]]}]},
 
+{id: 'g-perfect', band: 'B2', title: `Present perfect continuous and past perfect`,
+seen: `These tenses help you tell a story in the right order and follow the order of events in a Reading passage.`,
+learn: `**Present perfect simple** looks at the **result**: “I **have written** three emails.” **Present perfect continuous** looks at the **activity** and how long it lasts: “I **have been writing** all morning.”
+
+A number of finished things needs the simple form: “She **has read** four books”, not “has been reading four books”. State verbs (know, own, believe) also stay simple: “I **have known** him for years.”
+
+**Past perfect** (had + past participle) is the past **before another past**: “When we arrived, the film **had started**.” If you tell events in order, you do not need it: “The film started, and then we arrived.”`,
+steps: [`Ask: is it connected to now, or to a moment in the past?`, `Now and a result or a number: have done.`, `Now and an activity that lasts: have been doing.`, `Earlier than another past event: had done.`],
+traps: [`“I am learning English for six years.” “For” up to now needs the present perfect.`, `Using “had” for every verb in a story.`, `“I have been knowing her since 2015.”`],
+example: {text: `**From an email**
+
+Sorry about my hands. They are covered in paint because I ____ the kitchen since eight o’clock.`,
+q: [`Which words are right?`, `have been painting | The activity began at eight and explains the paint now.`, `am painting | “Since eight o’clock” needs a perfect form.`, `had painted | There is no other past event to come before.`, `painted | “Since” connects the past to now, so the past simple does not fit.`],
+think: `“Since eight o’clock” goes up to now, and the paint shows that the activity matters, not a finished number. So: have been + -ing.`},
+practice: [
+{text: `**A message from a writer**
+
+I (1) ____ on this book for two years. So far I (2) ____ nine chapters, and only one is left. I (3) ____ my editor since university, so she is very patient with me.`, qs: [
+[`Which words fit gap 1?`, `have been working | It is a long activity that is still going on.`, `am working | “For two years” up to now needs a perfect form.`, `had been working | The book is not finished now, so the time reaches the present.`, `was working | This puts the whole activity in the past.`],
+[`Which words fit gap 2?`, `have finished | “Nine chapters” is a number of finished things.`, `have been finishing | A finished number does not take the continuous form.`, `had finished | “So far” means up to now.`, `am finishing | “So far” needs the present perfect.`],
+[`Which words fit gap 3?`, `have known | “Know” is a state, so it stays simple.`, `have been knowing | “Know” is not used in the continuous form.`, `know | “Since” needs the present perfect.`, `knew | “Since university” continues to now.`]]},
+{text: `**A bad morning**
+
+When Lan got to the station, she found that the train (4) ____. She opened her bag and realised that she (5) ____ her phone at home. She sat down, bought a coffee and (6) ____ for the next train.`, qs: [
+[`Which words fit gap 4?`, `had left | The train left before she got there.`, `has left | The story is in the past.`, `was leaving | Then she could still see it and perhaps catch it.`, `leaves | The story is in the past.`],
+[`Which words fit gap 5?`, `had left | She left it before she opened the bag.`, `has left | “Realised” is past, so go one step further back.`, `was leaving | Leaving the phone is not in progress at the station.`, `had been leaving | It happened once; it was not a long activity.`],
+[`Which word fits gap 6?`, `waited | The events come in order: sat, bought, waited.`, `had waited | This is not earlier than the coffee.`, `has waited | The story is in the past.`, `waits | The other verbs are in the past.`]]}]},
+
+{id: 'g-future2', band: 'B2', title: `Will be doing, will have done`,
+seen: `Useful in essays about the future and in Speaking Part 3, where you talk about what may change.`,
+learn: `**Will be + -ing** is an action in progress at a future moment: “This time tomorrow, I **will be flying** to Da Nang.”
+
+**Will have + past participle** is finished **before** a future moment, often with “by”: “**By 2040**, many shops **will have closed**.”
+
+Show how sure you are. Very sure: **is bound to, will certainly**. Fairly sure: **is likely to, will probably**. Not sure: **may, might**. Doubtful: **is unlikely to, probably won’t**.`,
+steps: [`Find the future moment in the sentence.`, `In the middle of the action at that moment: will be doing.`, `Finished before it: will have done.`, `For an opinion, choose the word that shows how sure you are.`],
+traps: [`“By 2030, they will finish”: “by” usually needs “will have finished”.`, `“It is likely rain”: say “it is likely to rain”.`, `Putting “probably” after “won’t”: say “probably won’t”.`],
+example: {text: `**From an essay**
+
+By the time today’s children are forty, scientists ____ cures for many diseases.`,
+q: [`Which words are right?`, `will have found | The cures come before the children are forty.`, `will be finding | This is an action in progress, but “by the time” asks for a finished one.`, `have found | This speaks about now, not the future.`, `are finding | The moment is in the future.`],
+think: `“By the time … are forty” is a future point, and the cures are ready before it. So: will have + past participle.`},
+practice: [
+{text: `**Plans for a new bridge**
+
+Work starts in March. This time next year, two hundred people (1) ____ on the site. By the end of 2030, the company (2) ____ the whole bridge, and the first cars will cross it in January 2031. Ferry owners are worried: most of them (3) ____ lose their customers.`, qs: [
+[`Which words fit gap 1?`, `will be working | At that moment the work is in progress.`, `will have worked | The work is not finished then.`, `are working | The work has not started yet.`, `have been working | The moment is in the future.`],
+[`Which words fit gap 2?`, `will have completed | It is finished before the end of 2030.`, `will be completing | “By” and the January opening show that it is finished.`, `has completed | This speaks about now.`, `completes | “By the end of 2030” needs a future perfect here.`],
+[`Which words fit gap 3?`, `are likely to | “Likely” takes “be” and “to”.`, `likely will to | “Will” is followed by the base verb, with no “to”.`, `are likely | “To” is missing before “lose”.`, `will be likely | “To” is missing before “lose”.`]]},
+{text: `**Two students talk about the future**
+
+**An:** Don’t call me at eight tonight. I (4) ____ my exam online then.
+
+**Binh:** All right. Do you think teachers will disappear one day?
+
+**An:** No. Children need people, so schools (5) ____ replace them completely. But in twenty years, the job (6) ____ a great deal.`, qs: [
+[`Which words fit gap 4?`, `will be taking | At eight the exam is in progress.`, `will have taken | The exam is not finished at eight.`, `take | A present simple does not show an action in progress at eight.`, `have been taking | The time is in the future.`],
+[`Which words fit gap 5?`, `are unlikely to | An has doubts, as “No” shows.`, `are bound to | This means that it is certain to happen.`, `will certainly | This is the opposite of An’s view.`, `won’t probably to | The order is “probably won’t”, with no “to”.`],
+[`Which words fit gap 6?`, `will have changed | The change is complete before that point.`, `will have change | Use the past participle “changed”.`, `will been changed | “Will” cannot be followed by “been”.`, `has changed | “In twenty years” is in the future here.`]]}]},
+
+{id: 'g-deduction', band: 'B2', title: `Must be, can’t have been: making a guess`,
+seen: `The same kind of thinking is needed for inference questions in Reading and Listening.`,
+learn: `Modal verbs show how sure you are. **Must**: almost certain that it is true. **Might, may, could**: possible. **Can’t**: almost certain that it is not true.
+
+**About now:** modal + base verb, or modal + be + -ing. “The lights are on. They **must be** at home.” “She **might be working**.”
+
+**About the past:** modal + **have** + past participle. “The ground is wet. It **must have rained**.” “He **can’t have finished** already.” The opposite of “must have” here is “can’t have”, not “mustn’t have”.`,
+steps: [`Look at the evidence.`, `Decide how sure you are: must, might or can’t.`, `Now: add the base verb. Past: add have + past participle.`],
+traps: [`“It must rained”: “have” is missing.`, `“Must of been”: you hear “must’ve”, but you write “must have”.`, `Using “must” when there is no evidence.`],
+example: {text: `**At the office**
+
+Tuan’s computer is on and his coffee is still hot. He ____ far away.`,
+q: [`Which words are right?`, `can’t be | Hot coffee shows that he is almost certainly near.`, `must be | This means that he is far away, against the evidence.`, `mustn’t be | “Mustn’t” is for rules, not for guesses like this.`, `can’t have | The verb “be” is missing.`],
+think: `The evidence says that “far away” is almost impossible. For something you are sure is not true, use can’t + base verb.`},
+practice: [
+{text: `**A photo from 1950**
+
+Look at this old photo of our street. Everyone is wearing a thick coat, so it (1) ____ winter. The man on the left looks like my father, but it (2) ____ him, because he was born in 1962. It (3) ____ my grandfather. I’m not sure; I’ll ask my aunt.`, qs: [
+[`Which words fit gap 1?`, `must have been | The coats are strong evidence about the past.`, `must be | The photo shows the past.`, `can’t have been | The coats suggest the opposite.`, `must been | “Have” is missing.`],
+[`Which words fit gap 2?`, `can’t be | It is impossible, because he was born later.`, `must be | His year of birth makes it impossible.`, `mustn’t be | Use “can’t” for an impossible guess.`, `might be | It is impossible, not uncertain.`],
+[`Which words fit gap 3?`, `might be | “I’m not sure” shows that it is only possible.`, `must be | The writer is not that sure.`, `can’t be | The writer thinks that it is possible.`, `might to be | “Might” is not followed by “to”.`]]},
+{text: `**Who ate the cake?**
+
+**Mai:** The cake is gone! Someone (4) ____ it while we were out.
+
+**Khanh:** It can’t have been Nam. He’s at work.
+
+**Mai:** What about the dog? He (5) ____ the plate. It’s on a very high shelf.
+
+**Khanh:** Listen! There’s music upstairs. Your sister (6) ____ her friends about our cake right now.`, qs: [
+[`Which words fit gap 4?`, `must have eaten | The empty plate is clear evidence.`, `must eat | This is about now or a rule, not the past.`, `must have ate | The past participle of “eat” is “eaten”.`, `can’t have eaten | The cake is gone, so somebody did.`],
+[`Which words fit gap 5?`, `can’t have reached | The high shelf makes it almost impossible.`, `must have reached | The shelf is too high for a dog.`, `can’t reached | “Have” is missing.`, `mustn’t have reached | Use “can’t have” for an impossible guess about the past.`],
+[`Which words fit gap 6?`, `could be telling | It is a possible action in progress now.`, `could have told | “Right now” is not in the past.`, `could telling | “Be” is missing.`, `can’t be telling | Khanh thinks that she is, as the music suggests.`]]}]},
+
+{id: 'g-extra', band: 'B2', title: `Extra information with which and who`,
+seen: `Common in Reading passages, and a safe way to write longer sentences in an essay.`,
+learn: `Some clauses tell us **which one**: “The woman **who lives next door** is a nurse.” No commas. Others only **add** something: “Mrs Ha, **who lives next door**, is a nurse.” Put commas on both sides.
+
+In an extra clause you **cannot use “that”**, and you **cannot leave out** the relative word.
+
+**, which** can also comment on the **whole sentence**: “He passed, **which surprised everyone**.” For part of a group, use **some of whom, most of which**: “I have two brothers, **both of whom** live abroad.”`,
+steps: [`Take the clause out. Do we still know who or what it is?`, `Yes: use commas with who, which, whose or where.`, `No: no commas, and “that” is possible.`, `After a preposition or “some of”, use whom for people and which for things.`],
+traps: [`“Hanoi, that is the capital, …”: use “which”.`, `One comma only: “My father, who is 60 still works.”`, `“…, most of them are students” after a comma joins two sentences wrongly.`],
+example: {text: `**From a travel article**
+
+The old post office, ____ was built in 1891, still sells stamps.`,
+q: [`Which word is right?`, `which | It adds a detail about a thing, between commas.`, `that | “That” is not used after a comma here.`, `it | Two sentences would be joined with only commas.`, `who | The post office is not a person.`],
+think: `We already know which building it is. The date is extra, so there are two commas and the word is “which”.`},
+practice: [
+{text: `**A local hero**
+
+Dr Minh, (1) ____ parents were farmers, was the first person in his village to study medicine. He now runs a free clinic, (2) ____ has made him famous in the region. He has trained twelve young doctors, (3) ____ have stayed to work in the countryside.`, qs: [
+[`Which word fits gap 1?`, `whose | The parents belong to Dr Minh.`, `who | “Who parents” does not show possession.`, `his | This would join two sentences with a comma.`, `which | It cannot show that the parents are his.`],
+[`Which word fits gap 2?`, `which | It comments on the clinic, after a comma.`, `that | “That” does not follow a comma here.`, `what | “What” means “the thing that” and cannot point back.`, `it | Two sentences would be joined by a comma.`],
+[`Which words fit gap 3?`, `most of whom | It means most of the doctors, and it joins the clauses.`, `most of them | It cannot join the clauses after a comma.`, `most of which | “Which” is for things.`, `most of who | After “of”, use “whom”.`]]},
+{text: `**Two sentences about brothers**
+
+**A:** My brother who lives in Hue is a chef.
+
+**B:** My brother, who lives in Hue, is a chef.
+
+**From a learner’s essay**
+
+“Many students work at night, (5) ____ makes them tired. The jobs (6) ____ they do are often badly paid.”`, qs: [
+[`What does sentence A suggest?`, `The writer has more than one brother | The clause tells us which one.`, `The writer has only one brother | Sentence B suggests this.`, `The brother used to live in Hue | “Lives” is present.`, `Every chef lives in Hue | The sentence is about one person.`],
+[`Which word fits gap 5?`, `which | It comments on the whole idea before the comma.`, `this | It would join two sentences with a comma.`, `who | The clause is about the situation, not the students.`, `that | “That” is not used after a comma here.`],
+[`Which word fits gap 6?`, `that | The clause tells us which jobs, with no comma.`, `who | Jobs are not people.`, `where | “Do” needs an object, and “where” cannot be one.`, `whose | Nothing belongs to the jobs here.`]]}]},
+
+{id: 'g-passive2', band: 'B2', title: `The passive in every tense, and “it is believed that”`,
+seen: `Reading passages on science and history use these forms often. In an essay they help you report what people think.`,
+learn: `The passive is always **be + past participle**; only “be” changes. In progress: “The road **is being repaired**.” Perfect: “Two schools **have been built**.” Past perfect: “The letter **had been opened**.”
+
+To report an opinion without saying whose it is: “**It is believed that** the temple is 900 years old”, or “The temple **is believed to be** 900 years old”. For the past: “He **is said to have lived** here.”
+
+**Have something done** means that someone else does it for you: “I **had my hair cut**.”`,
+steps: [`Decide the time and whether the action is in progress or finished.`, `Put “be” in that form: is being, has been, had been.`, `Add the past participle.`, `For a general opinion, use “It is … that” or “… is … to”.`],
+traps: [`“The road is repairing”: a road cannot repair anything.`, `“It is believed the temple to be old”: mixing the two patterns.`, `“I cut my hair” when the hairdresser did it.`],
+example: {text: `**Sign at a hotel**
+
+Please use the stairs. The lift ____ at the moment.`,
+q: [`Which words are right?`, `is being repaired | Someone is repairing it now.`, `is repairing | The lift cannot repair anything.`, `is been repaired | “Been” follows “has” or “had”, not “is”.`, `has repaired | This is active and finished.`],
+think: `“At the moment” shows an action in progress, and the lift receives it: is + being + repaired.`},
+practice: [
+{text: `**An old city under the sea**
+
+Since 2015, more than three hundred objects (1) ____ from the sea near the island. It (2) ____ that a storm destroyed the city in the eighth century. The people are thought (3) ____ silk with merchants from distant countries.`, qs: [
+[`Which words fit gap 1?`, `have been taken | “Since 2015” needs the perfect, and the objects receive the action.`, `have taken | The objects did not take anything.`, `were taken | “Since 2015” connects to now.`, `are being taken | “Since 2015” and a total number need the perfect.`],
+[`Which words fit gap 2?`, `is believed | “It is believed that” reports a general opinion.`, `believes | “It” cannot believe anything.`, `is believing | This is active, and “believe” is a state verb.`, `has believed | This is active.`],
+[`Which words fit gap 3?`, `to have traded | The trade was long ago, so use “to have” + past participle.`, `to trade | This means that they trade now.`, `that they traded | “That” goes with “It is thought”, not with “The people are thought”.`, `having traded | “Are thought” is followed by “to”.`]]},
+{text: `**An email to a neighbour**
+
+Sorry about the noise. We (4) ____ our roof repaired this week. The work should (5) ____ last month, but it rained every day. When we came home yesterday, half of the old tiles (6) ____ already.`, qs: [
+[`Which words fit gap 4?`, `are having | Workers do it for us: have + object + past participle.`, `are | “We are our roof” has no meaning.`, `have been | The pattern needs “have our roof repaired”.`, `are being | We do not receive the repair; the roof does.`],
+[`Which words fit gap 5?`, `have been done | After “should”, for the past: have been + past participle.`, `be done | “Last month” is in the past.`, `have done | The work does not do anything.`, `been done | “Have” is missing.`],
+[`Which words fit gap 6?`, `had been removed | It happened before we came home.`, `had removed | The tiles did not remove anything.`, `have been removed | “Came … yesterday” is past, so go one step back.`, `were removing | This is active.`]]}]},
+
+{id: 'g-reported', band: 'B2', title: `Reporting what people say`,
+seen: `You need this in letters, when you tell someone’s news, and in Reading, to see who said what.`,
+learn: `When the reporting verb is past, move the tense **one step back**: “I **am** tired” becomes “She said she **was** tired”. “I **will** call” becomes “He said he **would** call”. Change I, here and tomorrow too.
+
+Reported questions use **normal word order**, with no “do”: “Where **do you live**?” becomes “She asked where I **lived**”. For yes/no questions, use **if** or **whether**.
+
+One exact verb says more than “said”. **Verb + to do:** offer, refuse, promise. **Verb + person + to do:** warn, remind, encourage. **Verb + -ing:** suggest, admit, deny. **Preposition:** apologise **for**, insist **on**, accuse someone **of**.`,
+steps: [`Choose the reporting verb that fits the speaker’s purpose.`, `Check what follows it: to do, doing, or a person first.`, `Move the tense back after a past verb.`, `Change the person, place and time words.`],
+traps: [`“She asked me where did I live.”`, `“He said me that …”: say “told me” or “said that”.`, `“She suggested me to go”: say “suggested going” or “suggested that I go”.`],
+example: {text: `**What was said:** “Did you lock the door?” my mother asked me.
+
+**In a letter:** My mother asked me ____ the door.`,
+q: [`Which words are right?`, `if I had locked | A yes/no question takes “if”, and “did lock” moves back to “had locked”.`, `did I lock | A reported question has normal word order and no “did”.`, `if had I locked | The subject comes before the verb.`, `that I had locked | “Asked” with a yes/no question needs “if”.`],
+think: `It is a yes/no question, so start with “if”. Put the subject first and move the past one step back.`},
+practice: [
+{text: `**From a letter to a friend**
+
+I met Khoa yesterday. He (1) ____ me that he was moving to Singapore. I asked him when (2) ____, and he said next month. He promised (3) ____ us before then.`, qs: [
+[`Which word fits gap 1?`, `told | “Tell” is followed by the person.`, `said | “Say” needs “to” before a person.`, `explained | “Explain” also needs “to me”.`, `suggested | “Suggest” does not take a person as its object.`],
+[`Which words fit gap 2?`, `he was leaving | Normal word order, one step back.`, `was he leaving | This is the order of a direct question.`, `did he leave | A reported question has no “did”.`, `is he leaving | The order and the tense are wrong.`],
+[`Which words fit gap 3?`, `to visit | “Promise” is followed by “to do”.`, `visiting | “Promise” does not take -ing.`, `us to visit | The one who promises makes the visit, so no person is needed.`, `for visiting | “Promise” is not followed by “for”.`]]},
+{text: `**News report**
+
+The manager (4) ____ breaking any rules. “We followed the law,” she said. However, a former worker accused the company (5) ____ dirty water into the river. The mayor has (6) ____ residents not to swim there.`, qs: [
+[`Which word fits gap 4?`, `denied | She says that she did not do it, and -ing follows.`, `admitted | Her words say the opposite.`, `refused | “Refuse” is followed by “to do”.`, `told | “Tell” needs a person.`],
+[`Which words fit gap 5?`, `of pumping | The pattern is “accuse someone of doing”.`, `to pump | “Accuse” does not take “to do”.`, `for pumping | “Blame” takes “for”; “accuse” takes “of”.`, `that it pumped | “Accuse” is not followed by “that”.`],
+[`Which word fits gap 6?`, `warned | “Warn someone not to do” gives a danger.`, `suggested | “Suggest” cannot be followed by a person and “to”.`, `said | “Said” cannot take a person directly.`, `insisted | The pattern is “insist on” or “insist that”.`]]}]},
+
+{id: 'g-conditionals2', band: 'B2', title: `If I had known: imagining a different past`,
+seen: `Useful for regrets in a letter, and for imagined situations in Speaking.`,
+learn: `**Third conditional:** the past did not happen like this. **If + had done, would have done.** “If I **had left** earlier, I **would have caught** the bus.” (I left late and missed it.)
+
+**Mixed conditional:** a past cause with a **result now**. “If I **had studied** medicine, I **would be** a doctor today.”
+
+**Wish** and **if only** also step back. About now: “I wish I **had** more time.” About the past: “I wish I **had listened**.” To complain about another person’s habit: “I wish he **would stop** shouting.”`,
+steps: [`Say what really happened.`, `Is the cause in the past? Use “if + had done”.`, `Is the result in the past or now? Use “would have done” or “would do”.`],
+traps: [`“If I would have known”: no “would” in the if-part here.`, `“I wish I know”: step back to “knew”.`, `Using the second conditional for a finished event.`],
+example: {text: `**What happened:** We didn’t book a table, so we waited for an hour.
+
+**In an email:** If we ____ a table, we wouldn’t have waited for an hour.`,
+q: [`Which words are right?`, `had booked | The cause is in the past and did not happen.`, `booked | This form is about now or the future.`, `would have booked | “Would” does not go in the if-part.`, `have booked | An unreal past needs “had”.`],
+think: `Both the cause and the result are finished. So: if + had booked, wouldn’t have waited.`},
+practice: [
+{text: `**From a diary**
+
+I forgot to charge my phone, so nobody could reach me. If it (1) ____ charged, my sister (2) ____ me about the change of time. I missed the whole wedding. I wish I (3) ____ the time again that morning.`, qs: [
+[`Which words fit gap 1?`, `had been | The phone was not charged in the past.`, `was | This is not far enough back for an unreal past.`, `would have been | “Would” does not go in the if-part.`, `has been | An unreal past needs “had”.`],
+[`Which words fit gap 2?`, `could have told | The result is also in the past.`, `could tell | This would be about now.`, `had told | The result part needs “would”, “could” or “might”.`, `can have told | An imagined past needs “could have”.`],
+[`Which words fit gap 3?`, `had checked | It is a regret about the past.`, `checked | After “wish”, this is about now.`, `would check | You cannot use “I wish I would”.`, `have checked | A regret about the past needs “had”.`]]},
+{text: `**An interview with a singer**
+
+“My teacher heard me sing at a school party. If she (4) ____ that night, I (5) ____ in a bank today! I love my job, but the photographers are difficult. I wish they (6) ____ outside my house all the time.”`, qs: [
+[`Which words fit gap 4?`, `hadn’t come | She did come, so this imagines a different past.`, `didn’t come | The party is finished, so step back to “hadn’t”.`, `wouldn’t have come | “Would” does not go in the if-part.`, `had come | She really came, so there is nothing to imagine.`],
+[`Which words fit gap 5?`, `would be working | “Today” shows a result now.`, `would have worked | “Today” is not in the past here.`, `will be working | The situation is imagined, so use “would”.`, `had been working | The result part needs “would”.`],
+[`Which words fit gap 6?`, `wouldn’t wait | It complains about other people’s habit.`, `don’t wait | “Wish” needs a step back.`, `won’t wait | After “wish”, use “would”, not “will”.`, `hadn’t waited | The habit continues now.`]]}]},
+
+{id: 'g-contrast', band: 'B2', title: `Although, despite, whereas`,
+seen: `Essays about two views need clear contrast, and so does comparing options in Speaking Part 2.`,
+learn: `**Although, even though** + subject + verb: “Although it **was raining**, we went out.” **Despite, in spite of** + noun or -ing: “Despite **the rain**, we went out.”
+
+**Whereas** and **while** put two different facts side by side, with no surprise: “Lan likes tea, **whereas** her brother drinks coffee.”
+
+**However** and **nevertheless** start a new sentence: “It was raining. **However,** we went out.” A comma before “however” cannot join two sentences.
+
+In Vietnamese we say “tuy … nhưng …”. In English, one word is enough: **although** or **but**, never both.`,
+steps: [`Look at what follows the gap: a full clause, a noun, or a new sentence.`, `Clause: although or whereas. Noun or -ing: despite. New sentence: however.`, `Ask whether the second fact is a surprise. If not, whereas is better.`],
+traps: [`“Despite of the rain.”`, `“Although he was ill, but he worked.”`, `“Despite he was ill”: add “the fact that”, or write “despite being ill”.`],
+example: {text: `**From an essay**
+
+____ having little money, many students travel every summer.`,
+q: [`Which word is right?`, `Despite | It is followed by the -ing form “having”.`, `Although | It needs a subject and a full verb: “Although they have”.`, `However | It needs a full sentence and a comma.`, `Whereas | It needs a subject and a full verb.`],
+think: `After the gap there is no subject, only “having”. Only “despite” can stand before -ing here.`},
+practice: [
+{text: `**Two cities**
+
+Da Lat is cool all year, (1) ____ Phan Thiet is hot and dry. (2) ____ its cold nights, Da Lat attracts more campers. The roads to the town are narrow. (3) ____, buses arrive there every hour.`, qs: [
+[`Which word fits gap 1?`, `whereas | It puts two different facts side by side.`, `despite | It cannot be followed by a full clause.`, `however | It cannot join two clauses after a comma.`, `because | The heat there is not a reason for the cool weather here.`],
+[`Which words fit gap 2?`, `In spite of | It is followed by the noun phrase “its cold nights”.`, `Even though | It needs a subject and a verb.`, `Despite of | “Despite” takes no “of”.`, `Because of | Cold nights are not a reason to camp there.`],
+[`Which word fits gap 3?`, `Nevertheless | It starts a new sentence with a surprise.`, `Although | It cannot stand alone before a comma.`, `Despite | It needs a noun after it.`, `Therefore | Narrow roads are not a reason for more buses.`]]},
+{text: `**From learners’ essays**
+
+(4) Although the exam was hard, ____ everyone passed.
+
+(5) Despite ____ tired, she finished the race.
+
+(6) The school is small. ____ fact that it has no garden, children love it.`, qs: [
+[`What goes in gap 4?`, `nothing | “Although” already shows the contrast.`, `but | “Although” and “but” do the same job.`, `however | “Although” already shows the contrast.`, `so | Passing is a surprise here, not a result.`],
+[`Which word fits gap 5?`, `being | After “despite”, use -ing.`, `she was | “Despite” cannot take a full clause.`, `be | After “despite”, the verb needs -ing.`, `of being | “Despite” takes no “of”.`],
+[`Which words fit gap 6?`, `Despite the | “Despite the fact that” can be followed by a clause.`, `Although the | “Although” is followed straight away by the clause.`, `Whereas the | “Whereas the fact that” is not used like this.`, `Because of the | No garden is not a reason to love the school.`]]}]},
+
+{id: 'g-cause', band: 'B2', title: `Cause, result and purpose`,
+seen: `Essays on causes, effects and solutions depend on these links.`,
+learn: `**Cause:** because, since, as + clause; **because of, due to, owing to** + noun. “The match was cancelled **due to** heavy rain.”
+
+**Result:** **so** joins two clauses; **therefore, as a result, consequently** start a new sentence. Verbs: A **leads to / results in** B, but B **results from** A. Also: “**so** hot **that** we stopped”, “**such** a hot day **that** we stopped”.
+
+**Purpose:** **to, in order to, so as not to** + verb; **so that** + subject + can, could, will or would. “Speak slowly **so that** everyone **can** follow.”`,
+steps: [`Name the relation: cause, result or purpose.`, `Check what follows: a clause, a noun or a verb.`, `With a verb such as “lead to”, check which side is the cause.`],
+traps: [`“Due to it rained”: use “because it rained”.`, `“Pollution results from illness”: cause and result are the wrong way round.`, `“For to learn” or “for learn” to show purpose: use “to learn”.`],
+example: {text: `**Airport notice**
+
+Flight 27 is delayed ____ thick fog.`,
+q: [`Which words are right?`, `owing to | It is followed by a noun and gives the cause.`, `because | It needs a clause: “because there is thick fog”.`, `as a result | It introduces a result, not a cause.`, `so that | It shows a purpose and needs a clause.`],
+think: `The fog is the cause, and “thick fog” is only a noun phrase. So: owing to, due to or because of.`},
+practice: [
+{text: `**Why the river changed**
+
+Ten years ago, factories used the river as a drain. This (1) ____ the death of thousands of fish. The water had (2) ____ a bad smell that families moved away. In 2019 the city built a cleaning station. (3) ____, the fish are slowly coming back.`, qs: [
+[`Which words fit gap 1?`, `resulted in | The cause comes first and the result after.`, `resulted from | This would make the dead fish the cause.`, `was due to | This also turns the relation round.`, `resulted | “Result” needs “in” before its object.`],
+[`Which word fits gap 2?`, `such | It goes before “a” + adjective + noun.`, `so | It goes before an adjective alone.`, `too | It does not go with “that”.`, `very | It does not introduce a result.`],
+[`Which words fit gap 3?`, `As a result | It starts a new sentence with a result.`, `In order to | It is followed by a verb and shows purpose.`, `Because | It cannot stand alone before a comma.`, `Due to | It needs a noun after it.`]]},
+{text: `**Advice for new students**
+
+Arrive early (4) ____ you can choose a good seat. Write your notes by hand, (5) ____ this helps you to remember. Turn off your phone (6) ____ disturb other people.`, qs: [
+[`Which words fit gap 4?`, `so that | It gives a purpose and is followed by “you can”.`, `in order to | It is followed by a verb, not by “you can”.`, `due to | It needs a noun.`, `therefore | It does not join two clauses.`],
+[`Which word fits gap 5?`, `as | Here it means “because” and takes a clause.`, `because of | It needs a noun, but “this helps” is a clause.`, `so that | Helping is a reason here, not a purpose with “can”.`, `consequently | It cannot join the clauses with a comma.`],
+[`Which words fit gap 6?`, `so as not to | It shows a negative purpose.`, `to not that | This word order does not exist.`, `so that not | After “so that” you need a subject and a verb.`, `for not | “For not” cannot be followed by the base verb “disturb”.`]]}]},
+
+{id: 'g-degrees', band: 'B2', title: `Far more, slightly less: comparing with detail`,
+seen: `In Speaking Part 2 you compare three options. Exact comparisons also make an essay stronger.`,
+learn: `Say **how big** the difference is. Big: **much, far, a lot, considerably** + comparative. Small: **a bit, a little, slightly** + comparative. “The train is **far cheaper** but **slightly slower**.” Never “very cheaper”.
+
+With **as … as**: **just as** good as (the same), **almost as** good as, **not nearly as** good as (a big difference), **twice as** expensive as.
+
+With the top of a group: **by far** the best, **one of the** best ideas (plural noun), the **second** largest city.
+
+Count or not? “**Many more** cars”, “**much more** traffic”, “**fewer** cars”, “**less** traffic”.`,
+steps: [`Decide the size of the difference: none, small or big.`, `Choose the word that shows it.`, `Check the form: comparative, as … as, or the + superlative.`, `For nouns, ask whether you can count them.`],
+traps: [`“Very better”, “more cheaper”.`, `“One of the best idea”: the noun must be plural.`, `“Twice more expensive than”: the usual form is “twice as expensive as”.`],
+example: {text: `**Two phones**
+
+Phone A costs 5 million dong. Phone B costs 4.9 million dong. Phone B is ____ cheaper.`,
+q: [`Which word is right?`, `slightly | The difference is small.`, `far | This is for a big difference.`, `very | “Very” does not go with a comparative.`, `more | “Cheaper” is already a comparative.`],
+think: `The prices are almost the same, and “cheaper” is a comparative. “Slightly” fits both the meaning and the grammar.`},
+practice: [
+{text: `**How should the class travel?**
+
+The bus costs 50,000 dong each, and the plane costs 1,000,000, so the bus is (1) ____ cheaper. The train costs 100,000: it is (2) ____ expensive as the bus, but students can sleep on it. For a tired class, the train is (3) ____ the best choice; nothing else comes close.`, qs: [
+[`Which word fits gap 1?`, `considerably | The difference is very big.`, `slightly | This is for a small difference.`, `very | “Very” does not go with “cheaper”.`, `as | “As” does not go with a comparative.`],
+[`Which words fit gap 2?`, `twice as | 100,000 is two times 50,000.`, `two times more | This needs “than”, but the text has “as”.`, `just as | The prices are not the same.`, `twice more | This does not go with “as the bus”.`],
+[`Which words fit gap 3?`, `by far | It makes “the best” stronger.`, `much more | “The best” is already the top form.`, `one of | The noun would have to be plural: “choices”.`, `slightly | It goes with a comparative, and nothing else comes close.`]]},
+{text: `**From a survey of 1,000 people**
+
+In 2010, 700 people read a newspaper every day. Today, only 90 do. Newspapers are (4) ____ popular as they were. People now spend (5) ____ time on short videos. It is one of the biggest (6) ____ in daily life in our time.`, qs: [
+[`Which words fit gap 4?`, `not nearly as | 90 is very far from 700.`, `just as | The numbers are very different.`, `almost as | The difference is big.`, `not much less | This needs “than”, and the meaning is wrong.`],
+[`Which words fit gap 5?`, `much more | “Time” is uncountable here.`, `many more | This goes with plural nouns.`, `very more | “Very” does not go with “more”.`, `far fewer | It goes with plural nouns, and the meaning is the opposite.`],
+[`Which word fits gap 6?`, `changes | “One of the” needs a plural noun.`, `change | The noun must be plural.`, `changing | A noun is needed here.`, `changed | This is a verb form, not a noun.`]]}]},
+
+{id: 'g-reference', band: 'B2', title: `This trend, such habits, the former`,
+seen: `Reference questions appear in Reading, and these words help you avoid repeating yourself in an essay.`,
+learn: `**This / these + noun** names the idea you have just given: “Prices rose by 20%. **This increase** hurt poor families.” The noun makes it clear what “this” means.
+
+**Such** means “of this kind”: **such a** decision, **such** habits, **such** behaviour.
+
+**One / ones** replace a countable noun: “a red pen and two blue **ones**”. **That of / those of** replace a noun in a comparison: “Our climate is hotter than **that of** France.”
+
+With two things: **the former** is the first and **the latter** is the second.`,
+steps: [`Ask what the word points back to.`, `If “this” could mean two things, add a noun.`, `Check singular or plural: this, these; that of, those of.`, `Read the sentence with the full noun to check.`],
+traps: [`“Our roads are wider than Hanoi”: compare roads with roads, “than those of Hanoi”.`, `“Such problem”: say “such a problem” or “such problems”.`, `“The latter” with three things.`],
+example: {text: `**From an essay**
+
+More and more families have only one child. ____ has changed the way parents think about school.`,
+q: [`Which words are right?`, `This trend | It names the whole idea of the first sentence.`, `These trend | “Trend” is singular.`, `The latter | There are no two things to choose from.`, `Such trend | A singular countable noun needs “such a”.`],
+think: `“More and more” describes a change over time, so the best name for it is “trend”. One trend: this.`},
+practice: [
+{text: `**City and country**
+
+The air in a village is usually cleaner than (1) ____ a city. However, village hospitals are often smaller than (2) ____ big towns. People have to choose between clean air and good doctors, and for older people, (3) ____ may matter more, because they need treatment often.`, qs: [
+[`Which words fit gap 1?`, `that of | It replaces “the air of”.`, `those of | “Air” is not plural.`, `it of | “It” cannot be followed by “of” here.`, `the one of | “Air” is uncountable, so “one” cannot replace it.`],
+[`Which words fit gap 2?`, `those of | It replaces “the hospitals of”.`, `that of | “Hospitals” is plural.`, `them of | “Them” cannot be followed by “of” here.`, `these | “Of” is missing, and “these” does not fit a comparison.`],
+[`Which words fit gap 3?`, `the latter | The second thing is “good doctors”.`, `the former | The first thing is clean air, but the reason is about treatment.`, `the last | For two things, use “the latter”.`, `such | It needs a noun after it here.`]]},
+{text: `**From learners’ essays**
+
+(4) “Some drivers use their phones at the wheel. ____ behaviour costs lives.”
+
+(5) “I lost my old umbrella, so I need a new ____.”
+
+(6) “The company cut wages and closed the canteen. ____ made workers angry.”`, qs: [
+[`Which word fits gap 4?`, `Such | “Behaviour” is uncountable, so there is no “a”.`, `Such a | “Behaviour” cannot take “a” here.`, `These | “Behaviour” is not plural.`, `So | “So” goes before an adjective.`],
+[`Which word fits gap 5?`, `one | It replaces “umbrella”.`, `it | “A new it” is not possible.`, `ones | Only one umbrella is needed.`, `that | It cannot follow “a new”.`],
+[`Which words are clearest in gap 6?`, `These decisions | They name both actions.`, `It | The reader cannot tell which action is meant.`, `This canteen | The closing made them angry, not the canteen.`, `The latter company | There is only one company.`]]}]},
+
+{id: 'g-phrasal', band: 'B2', title: `Phrasal verbs, and remember doing or to do`,
+seen: `Phrasal verbs are common in Listening conversations and in letters to friends.`,
+learn: `A phrasal verb is a verb + a small word with a **new meaning**: **put off** (delay), **turn down** (refuse), **carry on** (continue), **run out of** (have no more), **look into** (examine). Learn each one in a sentence.
+
+Some can be separated: “turn down the offer” or “turn the offer down”. A **pronoun must go in the middle**: “turn **it** down”, never “turn down it”. Others stay together: “look **after them**”.
+
+Some verbs change meaning. **Remember / forget to do:** a duty. **Remember / forget doing:** a memory. **Stop to do:** in order to do. **Stop doing:** end it. **Try to do:** make an effort. **Try doing:** test it.`,
+steps: [`Guess the phrasal verb from the whole sentence, not from the small word.`, `With “it” or “them”, check where the pronoun goes.`, `With remember, forget, stop or try, ask which action comes first.`],
+traps: [`“I turned down it.”`, `“I stopped to smoke” when you mean that you no longer smoke.`, `Very informal phrasal verbs in an essay: “examine” may fit better than “look into”.`],
+example: {text: `**On the phone**
+
+I don’t remember ____ this form, but that is my signature, so I suppose I did.`,
+q: [`Which word or words are right?`, `signing | It is a memory of a past action.`, `to sign | This would be a duty to do, not a memory.`, `sign | “Remember” is followed by -ing or “to”.`, `signed | “Remember” is not followed by a past form.`],
+think: `The signature is already there, so the action came first and the memory second: remember + -ing.`},
+practice: [
+{text: `**A message to a friend**
+
+Good news! The company offered me a job in Hanoi, but I (1) ____ because the pay was low. They called again today with a better offer, so I’m starting in June. I have to (2) ____ our trip until July, I’m afraid. Please remember (3) ____ the hotel tomorrow to change the dates.`, qs: [
+[`Which words fit gap 1?`, `turned it down | The pronoun goes in the middle.`, `turned down it | A pronoun cannot go after “down”.`, `turned it off | “Turn off” is for a machine or a light.`, `turned it up | “Turn up” makes sound louder.`],
+[`Which words fit gap 2?`, `put off | It means delay to a later time.`, `put on | This is for clothes.`, `put up with | It means accept something unpleasant.`, `put out | This is for a fire.`],
+[`Which words fit gap 3?`, `to call | It is a duty for tomorrow.`, `calling | This would be a memory of a past call.`, `call | “To” is missing.`, `have called | “To” is missing, and the action is in the future.`]]},
+{text: `**In the car**
+
+**A:** We’ve (4) ____ petrol! The car won’t move.
+
+**B:** I told you that we should have stopped (5) ____ some at the last town.
+
+**A:** Let’s (6) ____ walking. There’s a village over there.
+
+**B:** Good idea. I was afraid you would want to wait here all night.`, qs: [
+[`Which words fit gap 4?`, `run out of | It means that there is no more.`, `run into | It means meet by chance or hit.`, `run away from | It means escape.`, `run over | It means hit with a car.`],
+[`Which words fit gap 5?`, `to buy | They needed to stop in order to buy it.`, `buying | This means that they should end an activity.`, `buy | “To” is missing.`, `for buy | Purpose takes “to”, not “for”.`],
+[`Which word fits gap 6?`, `try | “Try walking” means do it and see whether it helps.`, `remember | They have not walked yet, so it is not a memory.`, `stop | They want to begin, not to end.`, `avoid | B agrees with the idea of leaving the car.`]]}]},
+
+{id: 'g-tensechoice', band: 'C1', title: `The same event, a different tense`,
+seen: `At this level both forms may be correct, but they say different things. Close reading depends on seeing the difference.`,
+learn: `A tense shows time, but also how the speaker **sees** the event. “I **lived** in Hue for ten years” is over. “I **have lived** in Hue for ten years” is still true.
+
+The **continuous** can make something temporary or show annoyance: “He **is being** difficult” (today), “He **is** difficult” (always), “She **is always losing** her keys” (it annoys me).
+
+The **past** can create distance, not time: “I **was wondering** if you could help” is softer than “I wonder”. Also “It’s time we **left**” means now.
+
+The future seen from the past: “She **was going to** call, but she forgot.” “Nobody knew that he **would become** famous.”`,
+steps: [`Ask whether the situation is over, still true or temporary.`, `Ask why the writer did not use the simpler tense.`, `Look for feeling: politeness, annoyance or distance.`, `Keep one main tense in a paragraph, and change it only for a reason.`],
+traps: [`Reading “It’s time we left” as a past event.`, `Changing tense in an essay with no reason.`, `“I am thinking that you are right” for an opinion: say “I think”.`],
+example: {text: `**Two colleagues**
+
+“Mark is usually so helpful. I don’t know why he ____ so rude this morning.”`,
+q: [`Which words are right?`, `is being | It is behaviour for a short time, not his character.`, `is | This describes his character, but he is usually helpful.`, `has | “Has so rude” is not possible.`, `be | The sentence needs a verb form with a time.`],
+think: `“Usually so helpful” tells us that rudeness is not normal for him. The continuous shows something temporary.`},
+practice: [
+{text: `**Three pairs**
+
+**1a** My uncle worked for the railway for thirty years. **1b** My uncle has worked for the railway for thirty years.
+
+**2a** He always forgets my name. **2b** He’s always forgetting my name!
+
+**3a** I want to ask you a favour. **3b** I was wanting to ask you a favour.`, qs: [
+[`What do we learn from 1b but not from 1a?`, `The uncle still works there | The present perfect continues to now.`, `The uncle liked his work | Neither sentence says this.`, `The uncle is retired | 1a suggests this.`, `The uncle worked for thirty years | Both sentences say this.`],
+[`What does 2b add to 2a?`, `The speaker is annoyed | “Always” with the continuous often complains.`, `It is happening for the first time | “Always” shows that it happens often.`, `The speaker is not sure of the facts | Nothing shows doubt.`, `It happened in the past only | The form is present.`],
+[`Why might someone choose 3b?`, `To sound less direct | The past creates polite distance.`, `To say that the favour is no longer needed | The speaker still wants it.`, `To say when the idea began | The time is not the point here.`, `To give an order | It is softer than an order.`]]},
+{text: `**From a life story**
+
+In 1987 she took a job in a small laboratory. She (4) ____ there for only a few months, but one result changed her plans. Nobody imagined that this quiet young woman (5) ____ a national prize twenty years later. Today she is eighty, and her students say that it’s time someone (6) ____ a book about her.`, qs: [
+[`Which words fit gap 4?`, `was going to stay | It was the plan at that time, and the plan changed.`, `has stayed | The story is finished and in the past.`, `will stay | The future is seen from 1987, so use a past form.`, `is staying | The story is in the past.`],
+[`Which words fit gap 5?`, `would win | This is the future seen from the past.`, `will win | “Imagined” is past, so “will” steps back.`, `has won | The prize came after the imagining.`, `had won | This would put the prize before that time.`],
+[`Which word fits gap 6?`, `wrote | “It’s time” + past form means that it should happen now.`, `writes | After “it’s time someone”, use the past form.`, `will write | “Will” does not follow “it’s time”.`, `has written | Nobody has done it yet.`]]}]},
+
+{id: 'g-nominal', band: 'C1', title: `Long noun phrases`,
+seen: `The hardest Reading passages pack much of their information into noun phrases. Used with care, they also make essays concise.`,
+learn: `Formal English often turns a verb or an adjective into a **noun**: “The city **expanded** quickly, and this …” becomes “The **rapid expansion** of the city …”. The adverb becomes an adjective.
+
+To read a long phrase, find the **head noun** first, then see what comes before and after: “the gradual **decline** in the number of small farms”. What declined? The number.
+
+Each noun has its own preposition: an increase **in**, the cause **of**, a solution **to**, an effect **on**, a demand **for**.
+
+Do not overdo it. “People complained” is often better than “There was the making of complaints by people”.`,
+steps: [`Find the verb or adjective that carries the idea.`, `Change it into a noun: decide, decision; able, ability.`, `Change the adverb into an adjective.`, `Add the right preposition, then finish with a strong verb.`],
+traps: [`“The rapidly growth”: a noun takes an adjective.`, `Matching the verb to the nearest noun instead of the head noun.`, `Four nouns in a row: “city traffic noise reduction plan”.`],
+example: {text: `**Simple version:** Scientists discovered the cave unexpectedly, and it attracted many visitors.
+
+**Formal version:** ____ of the cave attracted many visitors.`,
+q: [`Which words are right?`, `The unexpected discovery | The verb becomes a noun and the adverb an adjective.`, `The unexpectedly discovery | A noun needs the adjective “unexpected”.`, `The unexpected discover | “Discover” is a verb.`, `Unexpectedly discovered | There is no noun for the sentence to stand on.`],
+think: `Discover becomes discovery, and unexpectedly becomes unexpected. “Of the cave” follows the noun.`},
+practice: [
+{text: `**From a report**
+
+The steady (1) ____ in the number of night buses has changed the city. It has had a positive effect (2) ____ restaurants and theatres. The willingness of drivers to work late (3) ____ been essential to this success.`, qs: [
+[`Which word fits gap 1?`, `growth | It is the noun from “grow”, after “steady”.`, `grow | This is a verb.`, `growingly | This is an adverb, and a noun is needed.`, `grown | This is a past participle.`],
+[`Which word fits gap 2?`, `on | We say “an effect on something”.`, `to | “Effect” does not take “to”.`, `of | “The effect of” introduces the cause, but restaurants feel the effect.`, `for | “Effect” does not take “for” in this meaning.`],
+[`Which word fits gap 3?`, `has | The head noun is “willingness”, which is singular.`, `have | “Drivers” is near the verb, but it is not the subject.`, `having | The sentence needs a full verb.`, `are | “Are been” is not possible.`]]},
+{text: `**From a difficult passage**
+
+“The widespread assumption among parents that early reading guarantees later success has little support in recent studies.”`, qs: [
+[`What is the head noun of the subject?`, `assumption | Everything before “has” describes it.`, `parents | They are the people who hold the assumption.`, `reading | It is part of what parents assume.`, `success | It is part of what parents assume.`],
+[`Which sentence has the same meaning?`, `Many parents assume that early reading leads to success, but studies hardly support this. | It unpacks the noun phrase correctly.`, `Studies show that early reading makes children successful, as many parents have always believed. | The studies give little support.`, `Few parents believe that early reading helps. | “Widespread” means that many believe it.`, `Parents who read to their children early give them little support later. | The words are mixed in a wrong order.`],
+[`Which version is the best style for an essay?`, `The closure of the school angered residents. | It is short, with a strong verb.`, `The occurrence of the closure of the school caused the existence of anger. | There are too many empty nouns.`, `They closed the school and it was like, people were angry. | It is too informal.`, `The school closed angered residents. | The grammar is not complete.`]]}]},
+
+{id: 'g-participle', band: 'C1', title: `Having considered both sides: participle clauses`,
+seen: `Frequent in stories and formal texts in Reading. One or two in an essay add variety.`,
+learn: `A participle clause replaces a full clause when **the subject is the same**. “Because she **felt** tired, she went home” becomes “**Feeling** tired, she went home”.
+
+**-ing** is active: “**Walking** home, I met Tom.” **Past participle** is passive: “**Built** in 1900, the house is still strong.” **Having + past participle** shows that one action came first: “**Having finished** the report, he left.”
+
+Negative: **not** comes first. “**Not knowing** the answer, I said nothing.”
+
+At the end of a sentence, **-ing** can show a result: “The bridge fell, **leaving** the village without a road.”`,
+steps: [`Check that both parts have the same subject.`, `Ask whether the subject does the action or receives it.`, `If one action is clearly earlier, use “having …”.`, `Read the main clause: its subject must be the person or thing you mean.`],
+traps: [`“Walking home, the rain started”: the rain was not walking.`, `“Having finish”: use the past participle, “finished”.`, `Using this form in every sentence.`],
+example: {text: `**From a story**
+
+____ by the noise, the birds rose from the trees all at once.`,
+q: [`Which word or words are right?`, `Frightened | The birds receive the action, so use the past participle.`, `Frightening | This would mean that the birds frighten something.`, `Having frightened | This is active.`, `They were frightened | Two sentences would be joined by a comma.`],
+think: `The subject is “the birds”. Did they frighten or were they frightened? They were frightened, and “by the noise” confirms the passive.`},
+practice: [
+{text: `**An explorer’s last journey**
+
+(1) ____ all his money on the boat, Hall could not pay a full crew. He sailed with only four men. (2) ____ how to read the local maps, they lost their way twice. In May a storm broke the mast, (3) ____ them to land on an unknown island.`, qs: [
+[`Which words fit gap 1?`, `Having spent | The spending came first and explains the small crew.`, `Spent | This is passive, but Hall did the spending.`, `Having spend | The past participle is “spent”.`, `He had spent | Two sentences would be joined by a comma.`],
+[`Which words fit gap 2?`, `Not knowing | “Not” goes before the -ing form.`, `Knowing not | The word order is wrong.`, `Not known | This is passive, but the men are the ones who do not know.`, `Don’t knowing | “Don’t” does not go with -ing.`],
+[`Which word fits gap 3?`, `forcing | It shows the result of the broken mast.`, `forced | After the comma, this verb would need “and”.`, `to force | The storm had no purpose.`, `force | The sentence already has a main verb, “broke”.`]]},
+{text: `**From learners’ essays**
+
+(4) Having read the letter, ____.
+
+(5) ____ from space, the city looks like a net of light.
+
+(6) “While waiting for the bus, my phone rang.”`, qs: [
+[`Which ending is right for sentence 4?`, `Anna began to cry | Anna is the one who read it.`, `tears came to Anna’s eyes | Tears did not read the letter.`, `it made Anna cry | “It” did not read the letter.`, `Anna’s eyes filled with tears | The subject is “eyes”, not Anna.`],
+[`Which word fits sentence 5?`, `Seen | The city is seen, so the meaning is passive.`, `Seeing | The city does not see anything.`, `Having seen | This is active.`, `To see | Nothing here shows a purpose.`],
+[`What is the best correction of sentence 6?`, `While I was waiting for the bus, my phone rang. | Now the person waiting is named.`, `Waiting for the bus, my phone rang. | The phone is still waiting.`, `While waited for the bus, my phone rang. | “While waited” is not possible.`, `My phone, waiting for the bus, rang. | This makes the mistake even clearer.`]]}]},
+
+{id: 'g-hedging', band: 'C1', title: `Careful claims: tend to, arguably, may well`,
+seen: `Attitude and “how sure is the writer?” questions in Reading turn on these words. Essays need them too.`,
+learn: `Academic writers rarely say that something is always true. **Verbs:** tend to, appear to, seem to. **Adverbs:** arguably, presumably, largely. **Phrases:** in most cases, to some extent, there is some evidence that.
+
+Modal verbs have fine shades. “It **may well** rain” means that it is quite likely. “You **might as well** go” means that there is no reason not to. “He **needn’t have** come” means that he came, but it was not necessary.
+
+“She **should have** called” criticises. “That **would be** my brother” is a guess from habit or logic.
+
+One careful word for each claim is enough.`,
+steps: [`Find the word that limits the claim.`, `Ask: how many, how often, how sure?`, `In your own essay, match the strength to your evidence.`],
+traps: [`“Arguably” does not mean that the idea is wrong. The writer leans towards it.`, `“He tends to be always late”: “tends to” and “always” pull against each other.`, `“Didn’t need to” and “needn’t have” are not the same.`],
+example: {text: `**From a history book**
+
+“The discovery of the canal is **arguably** the most important event in the town’s history.”`,
+q: [`What does the writer mean?`, `There are good reasons to call it the most important | The writer supports the view but knows that others may not.`, `It is certainly the most important event, and nobody could ever disagree | “Arguably” leaves room for other views.`, `It is not really an important event | The writer thinks that it is.`, `People in the town had an argument about the canal | “Arguably” is not about a quarrel.`],
+think: `“Arguably” means “you can argue that it is true”. It is weaker than “clearly” but stronger than “perhaps”.`},
+practice: [
+{text: `**From an article on sleep**
+
+“People who sleep badly (1) ____ to eat more the next day. The reason is not fully understood, but tiredness (2) ____ well affect the part of the brain that controls hunger. Claims that one bad night ruins your health are, (3) ____, exaggerated.”`, qs: [
+[`Which word fits gap 1?`, `tend | It means “often, but not always”.`, `must | “Must” is not followed by “to”.`, `may | “May” is not followed by “to”.`, `probably | This is an adverb, and a verb is needed.`],
+[`Which word fits gap 2?`, `may | “May well” means that it is quite likely.`, `must | “Must well” is not used.`, `does | “Does well affect” does not show how likely it is.`, `need | “Need well” is not used.`],
+[`Which words fit gap 3?`, `to a large extent | It limits the claim and stands between commas.`, `tend to | It needs a verb after it.`, `might | It cannot stand alone here.`, `there is evidence | It would break the sentence into two.`]]},
+{text: `**Three short conversations**
+
+(4) “You needn’t have brought food. There’s plenty here.”
+
+(5) “The next bus is in an hour.” “Then we might as well walk.”
+
+(6) “They should have told us that the road was closed.”`, qs: [
+[`What happened in 4?`, `The guest brought food | It was done, but it was not necessary.`, `The guest brought no food | “Needn’t have” is about something that was done.`, `The guest was told to bring food | Nobody says this.`, `The guest ate too much | Nothing suggests this.`],
+[`What does the second speaker in 5 mean?`, `There is no better choice than walking | Waiting brings nothing, so walking is fine.`, `Walking is the most exciting thing that they could possibly do | The phrase shows little enthusiasm.`, `They are not allowed to walk | “Might as well” is not about rules.`, `They walked yesterday too | The phrase is about what to do now.`],
+[`What is the speaker doing in 6?`, `Criticising | It was right to tell us, but they did not.`, `Making a guess about the past | “They must have told” would be a guess.`, `Giving permission | The sentence is about a past failure.`, `Thanking | The information was never given.`]]}]},
+
+{id: 'g-inversion', band: 'C1', title: `Not only does it … : inversion`,
+seen: `You meet inversion in formal Reading passages. Once in an essay is enough to give weight to a point.`,
+learn: `When a **negative or limiting** phrase starts the sentence, the order changes to that of a question: “**Never have I seen** such a crowd.” “**Not only does it** save time, **but it also** saves money.”
+
+Common openers: **never, rarely, seldom, hardly … when, no sooner … than, only then, only when, under no circumstances, not until**.
+
+With **only when** and **not until**, the change comes in the **main clause**: “Only when he **left** **did I understand**.”
+
+Formal conditionals drop “if”: “**Had I known**, …” (If I had known), “**Were it** possible, …”, “**Should you** need help, …”.`,
+steps: [`Check that the opener is negative or limiting.`, `Make a question: “does it save”, “have I seen”.`, `Put it after the opener, with no question mark.`, `With “only when” or “not until”, invert the second part.`],
+traps: [`“Never I have seen”: the helping verb comes first.`, `“No sooner … when”: say “no sooner … than”, but “hardly … when”.`, `Using inversion in a friendly letter.`],
+example: {text: `**From a speech**
+
+Rarely ____ so much support from ordinary people.`,
+q: [`Which words are right?`, `have we received | “Rarely” starts the sentence, so the helping verb comes first.`, `we have received | This is the normal order, without inversion.`, `received we | The past simple needs “did”: “did we receive”.`, `have received we | Only the helping verb moves before the subject.`],
+think: `The normal sentence is “We have rarely received …”. Move “rarely” to the front, then change “we have” to “have we”.`},
+practice: [
+{text: `**From a magazine article**
+
+Not only (1) ____ cheaper than a hotel, but it also lets guests meet local families. Only when I arrived (2) ____ how small the house was. No sooner had I put down my bag (3) ____ three children ran in to ask me questions.`, qs: [
+[`Which words fit gap 1?`, `is a homestay | “Be” moves before the subject.`, `a homestay is | There is no inversion.`, `does a homestay be | “Be” does not take “does” here.`, `is it a homestay | There are two subjects.`],
+[`Which words fit gap 2?`, `did I realise | The main clause has the inversion.`, `I realised | “Only when …” at the front needs inversion.`, `did I realised | After “did”, use the base verb.`, `realised I | The past simple needs “did”.`],
+[`Which word fits gap 3?`, `than | “No sooner” goes with “than”.`, `when | This goes with “hardly”.`, `then | This means “after that” and does not join the parts.`, `as | “No sooner … as” is not used.`]]},
+{text: `**Formal letters and notices**
+
+(4) ____ any questions, please contact our office.
+
+(5) ____ about the strike, we would have changed our flight.
+
+(6) Under no circumstances ____ this door open.`, qs: [
+[`Which words fit gap 4?`, `Should you have | This is a formal “If you have”.`, `You should have | This gives advice, not a condition.`, `Should have you | The subject comes straight after “should”.`, `If should you have | “If” disappears when the order changes.`],
+[`Which words fit gap 5?`, `Had we known | It means “If we had known”.`, `Have we known | An unreal past needs “had”.`, `Had we knew | “Had” takes the past participle “known”.`, `If had we known | Do not use “if” with the changed order.`],
+[`Which words fit gap 6?`, `should you leave | The phrase is negative, so the order changes.`, `you should leave | The helping verb must come first.`, `shouldn’t you leave | The phrase is already negative.`, `leave you | “Leave” needs a helping verb before the subject.`]]}]},
+
+{id: 'g-emphasis', band: 'C1', title: `What matters most is … : adding focus`,
+seen: `Speakers use these patterns to show their main point, so they also help you in Listening Part 3.`,
+learn: `**What-clauses** keep the listener waiting for the key word: “I need time” becomes “**What I need is** time”.
+
+**It is … that** picks out one part and often corrects someone: “**It was Lan that** found the key, not me.” “**It was not until** May **that** they paid.”
+
+**Do, does, did** stress a fact in reply to a doubt: “I **did** lock the door!” **The reason (why) … is that …** and **All … is …** also add focus: “**All I want is** some sleep.”`,
+steps: [`Choose the one word or phrase that matters most.`, `To build up to it: What … is + key idea.`, `To correct or contrast: It is + key idea + that.`, `In Listening, expect the main point after “is”.`],
+traps: [`“What I need it is time”: no “it” is needed.`, `“The reason is because”: say “the reason is that”.`, `“It was in May when they paid”: use “that”.`],
+example: {text: `**From a talk**
+
+“People think that success comes from talent. In my experience, ____ makes the difference is patience.”`,
+q: [`Which word is right?`, `what | It means “the thing that” and begins the clause.`, `that | “That” cannot mean “the thing that”.`, `it | The sentence would have two main verbs.`, `which | “Which” needs a noun before it.`],
+think: `The speaker holds back the key word, “patience”, to the very end. “What makes the difference” is the subject of “is”.`},
+practice: [
+{text: `**From a radio interview**
+
+**Host:** So you left the company because of the money?
+
+**Guest:** Not at all. (1) ____ the travelling that I couldn’t stand. What I missed most (2) ____ dinner with my children. The reason I stayed so long is (3) ____ I was afraid of change.`, qs: [
+[`Which words fit gap 1?`, `It was | “It was … that” corrects the host.`, `What was | The sentence would not be complete.`, `There was | “There was” does not pick out and correct one idea.`, `That was | The pattern needs “it”.`],
+[`Which word fits gap 2?`, `was | “What I missed most” is the subject.`, `it was | “It” repeats the subject.`, `that was | “That” is not needed.`, `were | The idea is one thing, “dinner”.`],
+[`Which word fits gap 3?`, `that | Formal English says “the reason is that”.`, `because of | It needs a noun, and “reason” already says “because”.`, `what | “What” would need to replace a thing here.`, `why | “Why” goes after “the reason”, not after “is” here.`]]},
+{text: `**Which version fits?**
+
+(4) A friend says: “You never check your work!” You do not agree.
+
+(5) A teacher wants to stress the date: the school opened in 1975, not earlier.
+
+(6) A speaker says: “All that this plan does is move the problem somewhere else.”`, qs: [
+[`What is the strongest natural answer in 4?`, `I do check it! | “Do” stresses the fact against the friend’s words.`, `I am check it! | “Am” does not go with the base verb.`, `I check do it! | “Do” goes before the verb.`, `What I check is it! | It does not answer the criticism.`],
+[`Which sentence fits 5?`, `It was not until 1975 that the school opened. | It puts the focus on the date.`, `It was not until 1975 when did the school open. | Use “that” and the normal order.`, `What the school opened was 1975. | A school does not open a year.`, `The school did open. | This stresses the opening, not the date.`],
+[`What does the speaker in 6 think of the plan?`, `It does not solve anything | “All it does is” shows that the effect is small.`, `It does everything that is needed | “All” here means “the only thing”.`, `It should be used in more places | The speaker is not praising it.`, `It is too expensive | Cost is not mentioned.`]]}]},
+
+{id: 'g-subjunctive', band: 'C1', title: `Recommend that he be: the subjunctive`,
+seen: `A small point for formal letters and reports. You will mostly need to recognise it.`,
+learn: `After verbs of **advice, demand and request** (recommend, suggest, insist, demand, request), formal English uses **that + subject + base verb**, for every person and time: “I recommend that she **see** a doctor.” “They insisted that he **be** present.”
+
+The same form follows **it is essential / vital / important that**: “It is essential that every form **be signed**.” Negative: “that he **not be** told”.
+
+**Should** is a common and safe choice in British English: “I recommend that she **should see** a doctor.”
+
+**Were** is used for all persons in formal unreal situations: “If I **were** you”, “as if he **were** the owner”.`,
+steps: [`Find a verb or adjective of advice, demand or importance + that.`, `Use the base verb with no -s and no past form.`, `For “be”, write “be”, not “is” or “was”.`, `If it feels strange, add “should”.`],
+traps: [`“I recommend you to go”: say “recommend that you go”.`, `Using the base verb when “suggest” means “show”: “The results suggest that he **is** right.”`, `“Insist” for a fact keeps the normal tense: “He insists that he **saw** her.”`],
+example: {text: `**From a formal letter**
+
+We request that the meeting ____ until all members can attend.`,
+q: [`Which words are right?`, `be postponed | After “request that”, use the base form “be”.`, `is postponed | A request takes “be”, not “is”, in formal English.`, `to be postponed | “That” is followed by a subject and a verb without “to”.`, `being postponed | The clause needs a full verb.`],
+think: `“Request that” asks for an action. The meeting receives it, so the passive base form is “be postponed”.`},
+practice: [
+{text: `**From a safety report**
+
+The committee recommends that each driver (1) ____ an eye test every two years. It is vital that tired drivers (2) ____ allowed on the road. The figures also suggest that most accidents (3) ____ before sunrise.`, qs: [
+[`Which word fits gap 1?`, `have | Formal advice uses the base verb, even after “each driver”.`, `having | The clause needs a full verb.`, `to have | “That each driver” cannot be followed by “to”.`, `had | Formal advice does not use the past form.`],
+[`Which words fit gap 2?`, `not be | The negative is “not” + base verb.`, `don’t be | “Don’t” is not used in this pattern.`, `be not to | The word order is wrong.`, `to not be | “That” is not followed by “to”.`],
+[`Which word fits gap 3?`, `happen | Here “suggest” means “show”, so the normal present is used.`, `be happened | “Happen” has no passive.`, `to happen | “That most accidents” needs a full verb.`, `happens | “Accidents” is plural.`]]},
+{text: `**Three sentences**
+
+(4) The guard insisted that I ____ my bag, so I opened it.
+
+(5) He spoke to us as if he ____ the king of the island.
+
+(6) My doctor suggested that my father ____ less salt.`, qs: [
+[`Which words fit gap 4?`, `open | He demanded an action: base verb.`, `to open | “That I” cannot be followed by “to”.`, `had opened | This would be a claim about a past fact.`, `opening | The clause needs a full verb.`],
+[`Which word fits gap 5?`, `were | He is not the king, so the situation is unreal.`, `be | “As if” does not take the base verb.`, `been | “Been” needs “had” before it.`, `being | The clause needs a full verb.`],
+[`Which words fit gap 6?`, `should eat | “Suggest that” with “should” is a safe choice.`, `to eat | “That my father” cannot be followed by “to”.`, `eating | “Suggest” takes -ing only when there is no “that” clause.`, `would rather to eat | “Would rather” is not followed by “to”.`]]}]},
+
+{id: 'g-themore', band: 'C1', title: `The more …, the more … : advanced comparing`,
+seen: `Useful when you explain how one change brings another in Speaking Part 3 or an essay.`,
+learn: `**The + comparative …, the + comparative …** links two changes: “**The more** you read, **the faster** you become.” Keep the normal word order after each part.
+
+Put the adjective or noun next to “the more”: “the more **expensive** the phone is”, not “the more the phone is expensive”.
+
+Other patterns. **Not so much A as B:** “It was **not so much** a talk **as** a show.” **No more than / no less than**, **if anything**: “Prices have not fallen; **if anything**, they have risen.”
+
+**As + adjective + a + noun:** “It is **as good a** reason **as** any.”`,
+steps: [`Find the two things that change together.`, `Start each part with “the” + comparative.`, `Move the adjective or noun to the front with it.`, `Put a comma between the two parts.`],
+traps: [`“More you practise, better you get”: both parts need “the”.`, `“The more cheaper”: only one comparative form.`, `“Not so much a talk than a show”: use “as”.`],
+example: {text: `**From an essay on cities**
+
+The wider the roads become, ____ people use them.`,
+q: [`Which words are right?`, `the more | It links the two changes, and “people” can be counted.`, `more | “The” is missing.`, `the most | This pattern uses the comparative.`, `so many | It does not match “the wider”.`],
+think: `The first part is “the wider”, so the second also needs “the” + comparative: the more people.`},
+practice: [
+{text: `**From a talk about choice**
+
+“We think that the more options we have, (1) ____ we will be. In fact, the longer people spend choosing, (2) ____ satisfied they feel. Too much choice is not so much a freedom (3) ____ a burden.”`, qs: [
+[`Which words fit gap 1?`, `the happier | “The” + comparative matches the first part.`, `happier | “The” is missing.`, `the more happy than | There is nothing to compare with after “than”.`, `the happiest | The pattern needs the comparative.`],
+[`Which words fit gap 2?`, `the less | “In fact” shows that the result is the opposite.`, `the more | This would agree with the first idea, but “in fact” turns against it.`, `less | “The” is missing.`, `the fewer | “Fewer” goes with plural nouns, not adjectives.`],
+[`Which word fits gap 3?`, `as | The pattern is “not so much A as B”.`, `than | “So much” does not go with “than”.`, `but | The pattern uses “as”.`, `that | It would need a full clause.`]]},
+{text: `**From learners’ essays**
+
+(4) “____ a job is, the more people apply for it.”
+
+(5) “The new road did not reduce traffic. ____, it made things worse.”
+
+(6) “This is ____ place to start as any.”`, qs: [
+[`Which words fit gap 4?`, `The better paid | The adjective phrase moves to the front with “the”.`, `The more well paid than | “Than” has no place in this pattern.`, `Better paid | “The” is missing.`, `The best paid | The pattern needs the comparative.`],
+[`Which words fit gap 5?`, `If anything | It says that the opposite may be true.`, `As a result | Worse traffic is not a result of no reduction.`, `For instance | It is not an example.`, `In the same way | The second idea goes further; it is not a similar case.`],
+[`Which words fit gap 6?`, `as good a | The order is as + adjective + a + noun.`, `a so good | The word order is wrong.`, `as a good | “A” goes after the adjective here.`, `such good a | “Such” does not go with “as any” like this.`]]}]},
+
+{id: 'g-agreement', band: 'C1', title: `Long subjects, and the right preposition`,
+seen: `At the top of the published marking guide, most sentences have no errors. These two points cause many of the small slips that remain.`,
+learn: `Match the verb to the **head** of the subject, not to the nearest noun: “The **quality** of the photographs **is** poor.”
+
+Learn the special cases. **Each, every, everyone, one of** + singular verb. **A number of** + plural, but **the number of** + singular. **Either A or B**: match B. **As well as, together with** do not make the subject plural. An **-ing** subject is singular.
+
+Prepositions belong to the word before them: **responsible for, capable of, consist of, aware of, in favour of, an alternative to, lack of** (noun), but “**lack** something” (verb, no preposition).`,
+steps: [`Put brackets around everything after the head noun.`, `Read the head noun and the verb together.`, `Underline each preposition in your essay and check the word before it.`, `Keep a list of the ones you get wrong.`],
+traps: [`“One of my friends live here.”`, `“Discuss about”, “emphasise on”, “lack of” as a verb: no preposition.`, `“The number of students are rising.”`],
+example: {text: `**From a report**
+
+The cost of the repairs, as well as the long delays, ____ angered passengers.`,
+q: [`Which word is right?`, `has | The head noun is “cost”, and “as well as” adds nothing to the number.`, `have | “Repairs” and “delays” are not the head of the subject.`, `are | “Are angered passengers” is not possible.`, `having | The sentence needs a full verb.`],
+think: `Put brackets round “of the repairs” and “as well as the long delays”. What is left? “The cost has angered passengers.”`},
+practice: [
+{text: `**From an essay on cycling**
+
+The number of cyclists in our cities (1) ____ rising every year. A number of streets (2) ____ now closed to cars on Sundays. Building separate paths, which many residents want, (3) ____ money and patience.`, qs: [
+[`Which word fits gap 1?`, `is | “The number” is singular.`, `are | “Cyclists” and “cities” are not the head noun.`, `have | “Have rising” is not possible.`, `being | The sentence needs a full verb.`],
+[`Which word fits gap 2?`, `are | “A number of” means “several”.`, `is | This would be right after “The number of”.`, `has | “Has closed to cars” would need a different meaning and number.`, `be | The sentence needs a verb form with a time.`],
+[`Which word fits gap 3?`, `requires | The subject is “Building”, one activity.`, `require | “Paths” and “residents” are not the subject.`, `requiring | The sentence would have no main verb.`, `are requiring | The subject is singular, and a fact takes the simple form.`]]},
+{text: `**From learners’ essays**
+
+(4) “Many villages still ____ clean water.”
+
+(5) “The state should be responsible ____ rural schools.”
+
+(6) “Online lessons are a useful alternative ____ evening classes.”`, qs: [
+[`Which word or words fit gap 4?`, `lack | As a verb, “lack” takes no preposition.`, `lack of | “Of” goes with the noun: “a lack of water”.`, `are lack of | “Lack” is not an adjective.`, `lack in the | “Lack” takes its object directly.`],
+[`Which word fits gap 5?`, `for | We say “responsible for something”.`, `of | “Capable” takes “of”, but “responsible” does not.`, `about | “Responsible” does not take “about”.`, `with | “Responsible” does not take “with”.`],
+[`Which word fits gap 6?`, `to | We say “an alternative to something”.`, `of | The usual preposition is “to”.`, `from | This goes with “different”, not with “alternative”.`, `than | “Alternative” is not a comparative.`]]}]},
+
+{id: 'g-ellipsis', band: 'C1', title: `Leave out or replace repeated words`,
+seen: `In Listening and Reading you have to fill in what was left out. In writing, it makes sentences shorter and smoother.`,
+learn: `After a helping verb, you can stop: “I thought I **could finish** today, but I **can’t**.” “She hasn’t paid, but she **will**.”
+
+After “to”, leave out the verb: “I wanted to go, but I wasn’t allowed **to**.”
+
+**So** and **not** replace a clause: “I think **so**”, “I hope **not**”, “If **so**, call me”. **Do so** replaces an action in formal English: “Anyone who wishes to speak may **do so** now.”
+
+Formal linking words often carry the rest: **nevertheless, consequently, given that, by the same token**.`,
+steps: [`Find the words that you would say twice.`, `Stop after the helping verb or after “to”.`, `Use so, not, one or do so for the rest.`, `When you read, say the missing words in your head.`],
+traps: [`“I think yes”, “I hope no”: say “I think so”, “I hope not”.`, `“I like it, and my sister is too”: the helping verb must match, “does too”.`, `Leaving out so much that the meaning is lost.`],
+example: {text: `**Two friends**
+
+**A:** Will the shop still be open?
+
+**B:** I ____. We need bread for breakfast.`,
+q: [`Which words are right?`, `hope so | “So” replaces “the shop will still be open”.`, `hope yes | “Hope” is followed by “so” here.`, `hope it | “Hope” does not take “it” as an object.`, `hope not | B needs bread, so B wants it to be open.`],
+think: `The full answer is “I hope the shop will still be open”. “So” replaces everything after “hope”.`},
+practice: [
+{text: `**From a news interview**
+
+**Reporter:** Did the minister visit the flooded villages?
+
+**Mayor:** She promised (1) ____, but she hasn’t yet. My own team went on Monday, and (2) ____ the army. We asked people to leave their homes, and most (3) ____ at once.`, qs: [
+[`Which word or words fit gap 1?`, `to | It is short for “to visit the villages”.`, `it | “Promised it” does not replace “to visit”.`, `so | “Promise so” is not used here.`, `visiting | “Promise” takes “to”, not -ing.`],
+[`Which words fit gap 2?`, `so did | “Went” is past simple, so the helping verb is “did”.`, `so was | “Was” does not match “went”.`, `so has | “On Monday” is past simple, not perfect.`, `neither did | The first part is positive.`],
+[`Which words fit gap 3?`, `did so | It replaces “left their homes”.`, `were so | “Were” does not replace an action.`, `so left it | “So” cannot stand here, and “it” does not fit “homes”.`, `asked so | They did not ask; they left.`]]},
+{text: `**From an article**
+
+“Some critics say that the film is too long. It may (4) ____, but no scene is wasted. (5) ____ its small budget, the result is remarkable. Will it win a prize? Its director thinks (6) ____: ‘We made it for our town, not for judges.’”`, qs: [
+[`Which word fits gap 4?`, `be | It is short for “be too long”.`, `do | The first verb is “is”, so “be” must match it.`, `have | “Have” does not match “is”.`, `so | After “may” a verb is needed.`],
+[`Which word fits gap 5?`, `Given | It means “when we consider” and takes a noun.`, `Nevertheless | It stands alone before a comma.`, `Consequently | It is not followed by a noun.`, `Although | It needs a full clause.`],
+[`Which word fits gap 6?`, `not | The quotation shows that he expects no prize.`, `so | This would mean that he expects a prize.`, `no | After “think”, use “not”.`, `it | “Thinks it” does not replace the clause.`]]}]},
+
 {id: 'w-layout', band: 'B1', title: `The parts of a letter`,
 seen: `Letters and emails are Task 1 in the published exam specification. The layout is general English practice, not a VSTEP rule.`,
 learn: `Task 1 asks for a letter or email of **at least 120 words** in about **20 minutes**. It is worth one third of your Writing score.

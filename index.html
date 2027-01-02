@@ -741,7 +741,7 @@ function renderClass(){
       el('div',{className:'stages'},BANDS.filter(band=>list.some(l=>l.band===band)).map(band=>el('article',{},el('h3',{},band),el('ul',{className:'levels'},list.map((l,n)=>l.band===band&&
         el('li',{},el('a',{href:'#class-'+l.id},n+1+'. '+l.title,el('b',{},passed[l.id]!=null?'Passed '+passed[l.id]+'%':'Start')))))))))});
   box.replaceChildren(el('h1',{},'Classroom'),
-    el('p',{},'One short lesson for each Listening and Reading skill and question type, for the letter and the essay, and for the grammar you need at B1. Read the method, study an example, then answer 6 practice questions. '+PASS*100+'% passes the lesson.'),
+    el('p',{},'One short lesson for each Listening and Reading skill and question type, for the letter and the essay, and for the grammar you need from B1 to C1. Read the method, study an example, then answer 6 practice questions. '+PASS*100+'% passes the lesson.'),
     uid?'':el('p',{},'Your progress is kept in this browser. Sign in to keep it in your account.'),
     el('p',{className:'row'},groups.map(g=>el('button',{type:'button',className:'ghost',textContent:g.firstChild.textContent,onclick:()=>g.scrollIntoView()}))),
     ...groups,
