@@ -279,12 +279,12 @@ with sync_playwright() as p:
     pg.wait_for_selector('text=0 of 1 correct: 0.0')
     pg.wait_for_selector('text=Saved to your progress.')
 
-    # vocabulary: later levels stay locked until the one before is passed, missed words come back, and guest progress moves to the account
+    # vocabulary: every level is open from the start, missed words come back, and guest progress moves to the account
     pg.click('text=Sign out')
     pg.wait_for_selector('text=Sign in with Google')
     pg.goto(url + '#vocab')
     pg.wait_for_selector('.levels')
-    assert pg.locator('.levels a').count() == 1 and pg.locator('.levels li').count() == 15
+    assert pg.locator('.levels a').count() == pg.locator('.levels li').count() == 15, 'every level is open'
     bank = pg.evaluate("""() => Object.values(VOCAB).flat().map(l => l.words.trim().split('\\n').map(x => x.split('|').map(y => y.trim())))""")
     words = [w for level in bank for w in level]
     assert len({w[0] for w in words}) == len(words) == 225, 'a word is used twice'
@@ -293,10 +293,8 @@ with sync_playwright() as p:
         assert len(re.findall(rf'\b{re.escape(w[0])}\b', w[4])) == 1, f'example must contain the word once: {w}'
     defs = {w[3]: w[0] for w in words}
     assert len(defs) == len(words), 'two words share a meaning'
-    pg.goto(url + '#vocab-b1-2-test')
-    pg.wait_for_selector('text=This level is locked')
     def vocab_test(level, wrong=()):
-        """answers the open level's test, missing the given words or the given number of questions; returns the words asked"""
+        """answers a level's test, missing the given words or the given number of questions; returns the words asked"""
         pg.goto(url + f'#vocab-{level}-test')
         pg.wait_for_selector('#view-vocab .quiz')
         asked = []
@@ -316,14 +314,15 @@ with sync_playwright() as p:
     assert len(vocab_test('b1-1', 4)) == 15
     assert 'not passed yet' in pg.inner_text('#view-vocab .quiz-result')
     pg.goto(url + '#vocab')
-    assert pg.locator('.levels a').count() == 1, '11 of 15 must not open the next level'
+    assert 'Passed' not in pg.inner_text('.levels >> nth=0'), '11 of 15 is not a pass'
+    assert len(vocab_test('c1-5')) == 20, 'the last level works before any other is passed'
     vocab_test('b1-1', ['chore', 'queue'])
     assert '13 of 15 correct: you passed' in pg.inner_text('#view-vocab .quiz-result')
     pg.reload()
     asked = vocab_test('b1-2')
     assert len(asked) == 20 and {'chore', 'queue'} <= set(asked), asked
     pg.goto(url + '#vocab')
-    assert pg.locator('.levels a').count() == 3
+    assert pg.locator('.levels a', has_text='Passed').count() == 3
     pg.click('text=Sign in with Google')
     pg.wait_for_selector('text=Sign out')
     pg.wait_for_function("JSON.parse(sessionStorage.fs)['attempts/u2'].vocab?.passed['b1-2'] === 100 && !localStorage['vstep-vocab']")
@@ -341,7 +340,7 @@ with sync_playwright() as p:
     pg.wait_for_selector('text=Sign in with Google')
     pg.goto(url + '#vocab')
     pg.wait_for_selector('.levels')
-    assert pg.locator('.levels a').count() == 1, 'progress left behind after sign-out'
+    assert pg.locator('.levels a', has_text='Passed').count() == 0, 'progress left behind after sign-out'
 
     # classroom: complete lessons, feedback on every answer, 5 of 6 passes, and guest progress moves to the account
     lessons = pg.evaluate("LESSONS")
@@ -513,7 +512,8 @@ with sync_playwright() as p:
     pg.reload()
     pg.wait_for_selector('.levels')
     assert pg.locator('.levels li').count() == 14 and 'Kitchen' not in pg.inner_text('.stages')
-    assert pg.inner_text('.levels a').startswith('Level 1: Study and work') and pg.locator('.levels a').count() == 4
+    assert pg.inner_text('.levels a').startswith('Level 1: Study and work') and pg.locator('.levels a').count() == 14
+    assert pg.locator('.levels li', has_text='Passed').count() == 4, 'passed levels must survive the new order'
     defs['a pot for boiling water'] = 'kettle'
     asked = vocab_test('b1-1')
     assert 'kettle' in asked and 'chore' not in asked, asked

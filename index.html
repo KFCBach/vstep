@@ -229,8 +229,8 @@ textarea{width:100%;min-height:320px;font-family:ui-monospace,monospace;font-siz
 pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
 .passage audio{width:100%}
 .levels{list-style:none;margin:0;padding:0}.levels li+li{border-top:1px solid var(--line)}
-.levels a,.levels span{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 20px;color:var(--muted)}
-.levels a{color:var(--ink);text-decoration:none}.levels a:hover{background:var(--tint)}.levels b{flex:none;font-weight:600}.levels a b{color:var(--accent)}
+.levels a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 20px;color:var(--ink);text-decoration:none}
+.levels a:hover{background:var(--tint)}.levels b{flex:none;font-weight:600}.levels a b{color:var(--accent)}
 #view-vocab .row,#view-class .row{align-items:center;gap:16px}
 @media (max-width:600px){#tabs a:not(.btn){padding:0 6px;font-size:.875rem}#tabs a:first-child{margin-left:-6px}#tabs button,#tabs .btn{padding:0 10px;font-size:.875rem}}
 #w-form .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}#w-form .wide{grid-column:1/-1}
@@ -615,7 +615,6 @@ const mergeVocab=(a,b)=>{
   return{passed,words};
 };
 const vocab=()=>mergeVocab(vSaved,vPending);
-const unlocked=(i,v)=>!i||v.passed[LEVELS[i].id]!=null||v.passed[LEVELS[i-1].id]!=null;
 async function saveVocab(news){
   const sent=vPending=mergeVocab(mergeVocab(store.get('vstep-vocab'),vPending),news);
   store.set('vstep-vocab',sent);
@@ -642,18 +641,17 @@ function renderVocab(){
   if(i>=0){
     if(vShown===h)return; // an open level is never redrawn under the learner
     vShown=h;
-    if(!unlocked(i,vocab()))return box.replaceChildren(el('h1',{},LEVELS[i].name),el('p',{},'This level is locked. Pass the '+LEVELS[i-1].name+' test to open it.'),el('a',{className:'btn',href:'#vocab'},'See all levels'));
     return m[2]?vocabTest(i):vocabLearn(i);
   }
   const v=vocab();
   box.replaceChildren(el('h1',{},'Vocabulary'),
-    el('p',{},'Learn the words in a level, then pass the test with '+PASS*100+'% to open the next level. Each test also brings back up to '+REVIEW+' words from earlier levels, starting with the ones you missed.'),
+    el('p',{},'Every level is open. Learn the words in a level, then take its test: '+PASS*100+'% is a pass. Each test also brings back up to '+REVIEW+' words from earlier levels, starting with the ones you missed.'),
     uid?'':el('p',{},'Your progress is kept in this browser. Sign in to keep it in your account and to get your teacher’s latest words.'),
     uid&&vPending?el('p',{},'Some progress is saved only in this browser. It moves to your account the next time you open the site online.'):'',
-    el('div',{className:'stages'},BANDS.map(band=>el('article',{},el('h3',{},band),el('ul',{className:'levels'},LEVELS.map((l,i)=>{
+    el('div',{className:'stages'},BANDS.map(band=>el('article',{},el('h3',{},band),el('ul',{className:'levels'},LEVELS.map(l=>{
       if(l.band!==band)return null;
-      const best=v.passed[l.id],open=unlocked(i,v),text=l.name.slice(band.length+1).replace('l','L')+': '+l.title;
-      return el('li',{},open?el('a',{href:'#vocab-'+l.id},text,el('b',{},best!=null?'Passed '+best+'%':'Start')):el('span',{},text,el('b',{},'Locked')));
+      const best=v.passed[l.id],text=l.name.slice(band.length+1).replace('l','L')+': '+l.title;
+      return el('li',{},el('a',{href:'#vocab-'+l.id},text,el('b',{},best!=null?'Passed '+best+'%':'Start')));
     }))))),
     el('p',{},el('small',{},'Words are placed in B1, B2 and C1 as a study guide. This is not an official VSTEP word list.')));
 }
@@ -685,7 +683,7 @@ function vocabTest(i){
   $('view-vocab').replaceChildren(el('h1',{},l.name+' test'),el('p',{},el('b',{},qs.length+' questions. You need '+need+' correct to pass.'),back.length?' '+back.length+' of them are words from earlier levels.':''),el('p',{},'Highlight a word and press Translate to look it up.'),
     ...quiz(sets,sets,qs.map(({x,key})=>x[key]),(n,ok)=>{const{x}=qs[n];words[x.w]=[ok?(vocab().words[x.w]?.[0]||0)+1:0,Date.now()];return[x.w+': ',el('span',{lang:'vi'},x.vi)]},(right,pass)=>({
       title:pass?'you passed '+l.name:'not passed yet',
-      text:pass?(next?next.name+' is open.':'You have finished every level.')+(right<qs.length?' The words you missed will come back in later tests.':''):'You need '+need+' correct answers to open the next level. Check the answers below, study the words again, then try a new test.',
+      text:pass?(right<qs.length?'The words you missed will come back in later tests.':'You know every word in this test.'):'You need '+need+' correct answers to pass. Check the answers below, study the words again, then try a new test.',
       links:[pass?(next?el('a',{className:'btn',href:'#vocab-'+next.id},'Go to '+next.name):''):el('button',{type:'button',textContent:'Try again',onclick(){vShown=null;renderVocab();scrollTo(0,0)}}),el('a',{href:pass?'#vocab':'#vocab-'+l.id},pass?'All levels':'Study the words')],
       news:{words,passed:pass?{[l.id]:Math.round(right/qs.length*100)}:{}}})));
 }

@@ -32,7 +32,7 @@ Edit `firestore.rules`, then publish it in the Firebase console (Firestore > Rul
 - `teacher/me`: need not exist. Being allowed to read it is how the page recognises the teacher.
 
 ## Vocabulary
-Levels run B1 1-5, B2 1-5, C1 1-5 in one chain. Passing a test (80%) opens the next level. A test has the level's words plus up to 5 from earlier levels: words missed last time first, then the longest overdue. Signed-out progress stays in the browser (`vstep-vocab`) and moves to the account at sign-in. The lock is in the page only, like the test answers.
+Levels run B1 1-5, B2 1-5, C1 1-5, all open from the start: the teacher decides what each learner studies, so never lock content behind a pass. 80% passes a test. A test has the level's words plus up to 5 from earlier levels: words missed last time first, then the longest overdue. Signed-out progress stays in the browser (`vstep-vocab`) and moves to the account at sign-in.
 
 The teacher edits words and levels in the Manage words tab. The first change saves the whole list to `tests/vocab` (`{levels: [{id, band, title, words: [{w, pos, vi, def, ex}]}], ...}`), which then replaces `vocab.js` for everyone signed in. It sits in `tests` because the published rules already let only the teacher write there; the page keeps it out of the test list. Signed-out visitors still get `vocab.js`. Level ids never change, so moving or renaming a level keeps learners' progress.
 
