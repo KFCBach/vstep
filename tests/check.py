@@ -672,6 +672,7 @@ with sync_playwright() as p:
     pg.goto(url + '#progress')
     pg.wait_for_selector('#history >> text=Teacher’s mark: Letter or email')
     assert 'Letter 6.5 · Essay 8.0 (counts double)' in pg.inner_text('#cards'), pg.inner_text('#cards')
+    assert 'Best 8.5 · 3 results' in pg.inner_text('#cards'), 'a letter on its own was counted as a full Writing score: ' + pg.inner_text('#cards')
 
     # Vietnamese: the button translates every screen, leaves exam texts and saved data in English, keeps open work, and switches back exactly
     vi = pg.evaluate("VI")

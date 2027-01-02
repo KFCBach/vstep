@@ -208,7 +208,7 @@ fieldset input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
 fieldset.right{border-left:6px solid var(--accent)}fieldset.wrong{border-left:6px solid var(--bad)}
 button,.btn{display:inline-flex;align-items:center;justify-content:center;font:600 1rem var(--body);min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer;text-decoration:none;transition:filter .15s,background .15s}
 button:hover,.btn:hover{filter:brightness(1.1)}
-button.ghost{background:transparent;color:var(--accent)}button.ghost:hover{background:var(--tint);filter:none}td button.ghost{border-color:transparent;margin-block:-8px}.wrap td{vertical-align:middle}#history summary{cursor:pointer;min-height:28px;font-weight:600}#history li+li{margin-top:10px}#history td:first-child{white-space:nowrap}button:disabled{opacity:.6;cursor:wait}
+button.ghost{background:transparent;color:var(--accent)}button.ghost:hover{background:var(--tint);filter:none}td button.ghost{border-color:transparent;margin-block:-8px}.wrap td{vertical-align:middle}#history summary{cursor:pointer;min-height:28px;font-weight:600}#history li+li{margin-top:10px}#history details{min-width:230px}#history td:first-child{white-space:nowrap}button:disabled{opacity:.6;cursor:wait}
 button:focus-visible,select:focus-visible,textarea:focus-visible,article:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 input:not([type=radio]):not([type=checkbox]),select,textarea{font:1rem var(--body);min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
 textarea{width:100%;min-height:320px;font-family:ui-monospace,monospace;font-size:.9rem}
@@ -1126,7 +1126,7 @@ function renderProgress(){
   }
   const list=[...(people[who]||[])].sort((a,b)=>a.at-b.at);
   $('cards').replaceChildren(...SKILLS.map(k=>{
-    const all=results(list,k),now=all[all.length-1],s=all.map(a=>a.score),last=s[s.length-1],d=last-s[0];
+    const all=results(list,k),now=all[all.length-1],s=all.filter(a=>!a.only===!now.only).map(a=>a.score),last=s[s.length-1],d=last-s[0];
     return el('article',{className:'card'},el('h3',{},k),
       s.length?[el('p',{className:'big'},last.toFixed(1),el('small',{},' '+level(last))),
         el('div',{className:'scale','aria-hidden':'true'},el('i',{style:'width:'+last*10+'%'})),
