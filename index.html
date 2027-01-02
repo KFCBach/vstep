@@ -208,7 +208,7 @@ fieldset input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
 fieldset.right{border-left:6px solid var(--accent)}fieldset.wrong{border-left:6px solid var(--bad)}
 button,.btn{display:inline-flex;align-items:center;justify-content:center;font:600 1rem var(--body);min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer;text-decoration:none;transition:filter .15s,background .15s}
 button:hover,.btn:hover{filter:brightness(1.1)}
-button.ghost{background:transparent;color:var(--accent)}button.ghost:hover{background:var(--tint);filter:none}td button.ghost{border-color:transparent;margin-block:-8px}.wrap td{vertical-align:middle}#history td:first-child{white-space:nowrap}button:disabled{opacity:.6;cursor:wait}
+button.ghost{background:transparent;color:var(--accent)}button.ghost:hover{background:var(--tint);filter:none}td button.ghost{border-color:transparent;margin-block:-8px}.wrap td{vertical-align:middle}#history summary{cursor:pointer;min-height:28px;font-weight:600}#history li+li{margin-top:10px}#history td:first-child{white-space:nowrap}button:disabled{opacity:.6;cursor:wait}
 button:focus-visible,select:focus-visible,textarea:focus-visible,article:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 input:not([type=radio]):not([type=checkbox]),select,textarea{font:1rem var(--body);min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
 textarea{width:100%;min-height:320px;font-family:ui-monospace,monospace;font-size:.9rem}
@@ -219,7 +219,7 @@ textarea{width:100%;min-height:320px;font-family:ui-monospace,monospace;font-siz
 .card h3{margin-bottom:8px}.card p{color:var(--muted)}.card p:last-child{margin-bottom:0}
 #who-row label{max-width:320px}
 #log{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow)}#log h2{margin-top:0}
-#log-score{width:130px}
+#log-score,#m-parts input{width:130px}
 .big{font:700 3rem/1.1 var(--display);margin:0 0 12px}.card .big{color:var(--ink)}.big small{font-size:1.1rem;color:var(--accent)}
 .scale{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
 .scale i{display:block;height:100%;background:var(--accent)}
@@ -259,7 +259,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 <div id="view-vocab" class="wrap" hidden></div>
 <div id="view-writing" class="wrap" hidden>
 <h1>Writing</h1>
-<p>Write your letter or essay here and hand it in. Your teacher reads it, gives a mark out of 10 and can leave a comment. Other learners cannot see it.</p>
+<p>Write your letter or essay here and hand it in. Your teacher reads it, marks it in four parts like VSTEP, and can leave a comment. Other learners cannot see it.</p>
 <p id="h-sign" role="status"></p>
 <form id="h-form" class="card" autocomplete="off" novalidate>
 <label class="field">Task<select id="h-kind"><option value="letter">Task 1: letter or email (at least 120 words, about 20 minutes)</option><option value="essay">Task 2: essay (at least 250 words, about 40 minutes)</option></select></label>
@@ -280,7 +280,9 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 <div id="m-main" hidden>
 <div id="m-work"></div>
 <form id="m-form" class="card" style="margin-top:20px" autocomplete="off" novalidate>
-<label class="field">Mark out of 10<input id="m-score" type="number" min="0" max="10" step="0.1" style="width:130px"></label>
+<p>Mark each part from 0 to 10, in steps of 0.5. In VSTEP, an answer learned by heart gets 0, and one that is off the topic or only copies the question gets 1.</p>
+<div class="row" id="m-parts"><label class="field">Task fulfilment<input type="number" min="0" max="10" step="0.5"></label><label class="field">Organisation<input type="number" min="0" max="10" step="0.5"></label><label class="field">Vocabulary<input type="number" min="0" max="10" step="0.5"></label><label class="field">Grammar<input type="number" min="0" max="10" step="0.5"></label></div>
+<p id="m-total" role="status"></p>
 <div class="row"><label class="field" style="flex:1">Comment for the learner (optional)<textarea id="m-note"></textarea></label></div>
 <p id="m-msg" role="alert"></p>
 <button type="submit" id="m-save">Save mark</button>
@@ -346,7 +348,7 @@ Audio: audio/part-1.mp3
 <div id="view-run" class="wrap" hidden></div>
 <div id="view-teacher" class="wrap" hidden>
 <h1>Teacher view</h1>
-<p>The latest score in each skill for every learner, most recent activity first. “(self)” means the learner typed the score. Choose View to see a learner’s results or enter a Writing or Speaking mark.</p>
+<p>The latest score in each skill for every learner, most recent activity first. “(self)” means the learner typed the score. Choose View to see a learner’s results or enter a Writing or Speaking mark. There, press the name of a test to see the score for each part and the wrong answers.</p>
 <p id="t-msg" role="status"></p>
 <div class="scroll" id="learners-wrap" hidden><table id="learners"></table></div>
 <div id="t-essays" hidden><h2>Writing handed in</h2>
@@ -365,6 +367,7 @@ Audio: audio/part-1.mp3
 <div class="row"><label class="field">Skill<select id="log-skill"><option>Listening</option><option>Reading</option><option selected>Writing</option><option>Speaking</option></select></label><label class="field">Score out of 10<input id="log-score" type="number" min="0" max="10" step="0.1" required></label><label class="field">Date<input id="log-date" type="date" required></label><label class="field" style="flex:1 1 200px">Note<input id="log-note" maxlength="100"></label><button type="submit" id="log-btn">Add score</button></div>
 </form>
 <h2>History</h2>
+<p>Press the name of a test to see the score for each part and the wrong answers. Older results do not have this.</p>
 <p id="empty">Take a test or add a score to start your history.</p>
 <div class="scroll"><table id="history"></table></div>
 </div>
@@ -526,6 +529,7 @@ function openTest(t){
   paint();
 }
 const count=()=>$('answered').textContent=Object.keys(st.a).length+' of '+questions().length+' answered';
+const partName=skill=>skill==='Listening'?'Part ':'Passage ';
 function mark(){
   const qs=questions();let right=0;const per=cur.passages.map(()=>0);let i=0;
   cur.passages.forEach((p,k)=>p.qs.forEach(q=>{if(st.a[++i]===q.a){right++;per[k]++}}));
@@ -551,17 +555,19 @@ function paint(){
     const m=mark(),h=half(m.score),stage=h<4?'Stage 1 (aim for B1)':h<6?'Stage 2 (aim for B2)':'Stage 3 (aim for C1)';
     $('result').replaceChildren(el('h2',{},m.right+' of '+m.total+' correct: '+m.score.toFixed(1)+' out of 10'),
       cur.skill==='Reading'?el('p',{},el('b',{},'Start reading at '+stage+'.')):'',
-      el('p',{},m.per.map((n,i)=>'Passage '+(i+1)+': '+n+'/'+cur.passages[i].qs.length).join(' · ')),
+      el('p',{},m.per.map((n,i)=>partName(cur.skill)+(i+1)+': '+n+'/'+cur.passages[i].qs.length).join(' · ')),
       el('p',{},'A rough placement, not official VSTEP scoring.'+(h>=8.5?' Confirm a C1-range score with a full-difficulty practice test.':'')),
       el('p',{id:'saved'},st.saved?'Saved to your progress.':el('button',{type:'button',textContent:'Save score to progress',onclick:record})));
   }
   tick();
 }
 async function record(){
-  const t=cur,s=st,m=mark();
+  const t=cur,s=st,m=mark(),qs=questions();
   $('saved').textContent='Saving…';
   try{
-    await changeMine(list=>[...list,{id:uidNew('a'),skill:t.skill,name:t.title,score:m.score,right:m.right,total:m.total,at:Date.now()}]);
+    await changeMine(list=>[...list,{id:uidNew('a'),skill:t.skill,name:t.title,score:m.score,right:m.right,total:m.total,at:Date.now(),
+      // one letter per question ("-" for no answer), because 500 results share one document
+      test:t.id,picked:qs.map((q,i)=>s.a[i+1]||'-').join(''),key:qs.map(q=>q.a).join(''),sizes:t.passages.map(p=>p.qs.length)}]);
     s.saved=true;store.set(stateKey(t.id),s);
     if(cur===t)paint();
   }catch(e){
@@ -860,6 +866,19 @@ const WRITING={letter:{name:'Letter or email',min:120},essay:{name:'Essay',min:2
 // learners write this data themselves, so anything the screens could not draw is left out
 const readEssays=list=>(Array.isArray(list)?list:[]).filter(e=>e&&Object.hasOwn(WRITING,e.kind)&&['id','task','text'].every(k=>typeof e[k]==='string')&&Number.isFinite(e.at));
 const essayMark=(id,e)=>(marks[id]||[]).find(m=>m.essay===e.id);
+const CRITERIA=['Task fulfilment','Organisation','Vocabulary','Grammar'];
+// one Writing score from the marks on handed-in work, as VSTEP counts it: (letter + 2 × essay) / 3, rounded to 0.5.
+// It uses the newest marked letter and essay; ids start with the hand-in time, so they sort by it. Other results pass through unchanged
+const results=(list,skill)=>{
+  const newest={};
+  return list.filter(a=>a.skill===skill).map(a=>{
+    const kind=a.teacher&&a.essay&&Object.keys(WRITING).find(k=>WRITING[k].name===a.name);
+    if(!kind)return a;
+    if(!newest[kind]||a.essay>=newest[kind].essay)newest[kind]=a;
+    const{letter,essay}=newest;
+    return letter&&essay?{...a,score:half((letter.score+2*essay.score)/3),from:newest}:{...a,score:newest[kind].score,only:kind};
+  });
+};
 const wordCount=s=>s.trim().split(/\s+/).filter(Boolean).length;
 const essayText=e=>[el('h3',{},'Question'),el('p',{className:'essay',translate:false},e.task),el('h3',{},'Answer ('+wordCount(e.text)+' words)'),el('p',{className:'essay',...EN},e.text)];
 const H={kind:'h-kind',task:'h-task',text:'h-text'};
@@ -895,6 +914,7 @@ function renderWriting(){
   const open=new Set([...$('h-list').querySelectorAll('details[open]')].map(x=>x.id));
   $('h-list').replaceChildren(...mine.map(e=>{const m=essayMark(uid,e);return el('details',{className:'card',id:'h-'+e.id,open:open.has('h-'+e.id)},
     el('summary',{},WRITING[e.kind].name+' · '+day(e.at)+' · '+(m?m.score.toFixed(1)+' '+level(m.score):'Waiting for a mark')),
+    m?.parts&&el('p',{},m.parts.map((n,i)=>CRITERIA[i]+': '+n.toFixed(1)).join(' · ')),
     m?.note&&[el('h3',{},'Teacher’s comment'),el('p',{className:'essay',translate:false},m.note)],essayText(e),
     sure('Delete',()=>update('attempts/'+uid,d=>({...d,essays:(d.essays||[]).filter(x=>x?.id!==e.id)})).catch(()=>$('h-msg').textContent='Could not delete. Try again.')))}));
 }
@@ -907,15 +927,20 @@ function renderMark(){
   mShown=h;
   const m=essayMark(id,e);
   $('m-work').replaceChildren(el('h2',{},(names[id]||'Someone')+': '+WRITING[e.kind].name),el('p',{},el('small',{},'Handed in '+day(e.at)+'. The task asks for at least '+WRITING[e.kind].min+' words.')),...essayText(e));
-  $('m-score').value=m?.score??'';$('m-note').value=m?.note||'';$('m-msg').textContent='';
+  const parts=[...$('m-parts').querySelectorAll('input')],bad=i=>!(i.valueAsNumber>=0&&i.valueAsNumber<=10&&half(i.valueAsNumber)===i.valueAsNumber);
+  const score=()=>parts.reduce((n,i)=>n+i.valueAsNumber,0)/parts.length;
+  // work marked before the four parts existed has one mark only
+  const total=()=>$('m-total').textContent=!parts.some(bad)?'Mark for this piece: '+score().toFixed(1):m&&!m.parts?'Earlier mark: '+m.score.toFixed(1)+'. Fill in all four parts to replace it.':'The mark is the average of the four parts.';
+  parts.forEach((i,n)=>{i.value=m?.parts?.[n]??'';i.oninput=total});total();
+  $('m-note').value=m?.note||'';$('m-msg').textContent='';
   $('m-form').onsubmit=async x=>{
     x.preventDefault();
-    const score=$('m-score').valueAsNumber,note=$('m-note').value.trim();
-    if(!(score>=0&&score<=10)){$('m-msg').textContent='Enter a mark from 0 to 10.';return $('m-score').focus()}
+    const note=$('m-note').value.trim(),wrong=parts.find(bad);
+    if(wrong){$('m-msg').textContent='Give all four parts a mark from 0 to 10, in steps of 0.5.';return wrong.focus()}
     if(note.length>5000)return $('m-msg').textContent='Keep the comment under 5,000 characters.';
     $('m-form').inert=true;$('m-msg').textContent='Saving…';
     try{
-      await change('marks/'+id,l=>[...l.filter(y=>y.essay!==e.id),{id:uidNew('a'),skill:'Writing',name:WRITING[e.kind].name,score:Math.round(score*10)/10,at:Date.now(),essay:e.id,...(note&&{note})}]);
+      await change('marks/'+id,l=>[...l.filter(y=>y.essay!==e.id),{id:uidNew('a'),skill:'Writing',name:WRITING[e.kind].name,score:score(),parts:parts.map(i=>i.valueAsNumber),at:Date.now(),essay:e.id,...(note&&{note})}]);
       if(mShown===h)mShown=null;
       if(location.hash==='#mark-'+h)location.hash='#teacher';
     }catch(y){$('m-msg').textContent='Could not save. Check that you are signed in and online, then try again.'}
@@ -1076,6 +1101,20 @@ $('editor').onsubmit=async e=>{
 };
 
 /* ---------- progress ---------- */
+// score by part and the wrong answers of a saved test. Learners write this data themselves, and older results do not have it
+function breakdown(a){
+  const{picked,key,sizes}=a;
+  if(typeof picked!=='string'||typeof key!=='string'||picked.length!==key.length||!Array.isArray(sizes)||!sizes.every(Number.isInteger))return null;
+  const test=[...BUILTIN,...tests].find(t=>t.id===a.test),qs=test?.passages.flatMap(p=>p.qs)||[];
+  const same=qs.map(q=>q.a).join('')===key; // the teacher may have changed the test since
+  const answer=(i,L)=>el('span',EN,L+(same?'. '+qs[i].o['ABCD'.indexOf(L)]:''));
+  let at=0;
+  const parts=sizes.map((n,k)=>{let right=0;for(const end=at+n;at<end&&at<key.length;at++)right+=picked[at]===key[at];return partName(a.skill)+(k+1)+': '+right+'/'+n});
+  const wrong=[...key].map((L,i)=>picked[i]!==L&&el('li',{value:i+1},same&&el('div',EN,rich(qs[i].q)),
+    el('div',{},...(/[A-D]/.test(picked[i])?[el('span',{},'Answered'),' ',answer(i,picked[i])]:[el('span',{},'Not answered')])),
+    el('div',{},el('span',{},'Right answer'),' ',answer(i,L)))).filter(Boolean);
+  return[el('p',{},parts.join(' · ')),wrong.length?el('ol',{},wrong):el('p',{},'Every answer is right.')];
+}
 function renderProgress(){
   $('p-msg').textContent=online===false?'Sign in to save and see your progress.':online===null?'Loading…':'';
   const others=admin?Object.keys(people).filter(id=>id!==uid):[];
@@ -1087,10 +1126,12 @@ function renderProgress(){
   }
   const list=[...(people[who]||[])].sort((a,b)=>a.at-b.at);
   $('cards').replaceChildren(...SKILLS.map(k=>{
-    const s=list.filter(a=>a.skill===k).map(a=>a.score),last=s[s.length-1],d=last-s[0];
+    const all=results(list,k),now=all[all.length-1],s=all.map(a=>a.score),last=s[s.length-1],d=last-s[0];
     return el('article',{className:'card'},el('h3',{},k),
       s.length?[el('p',{className:'big'},last.toFixed(1),el('small',{},' '+level(last))),
         el('div',{className:'scale','aria-hidden':'true'},el('i',{style:'width:'+last*10+'%'})),
+        now.from&&el('p',{},'Letter '+now.from.letter.score.toFixed(1)+' · '+'Essay '+now.from.essay.score.toFixed(1)+' (counts double)'),
+        now.only&&el('p',{},now.only==='letter'?'Letter only. The full Writing score also needs a marked essay.':'Essay only. The full Writing score also needs a marked letter.'),
         el('p',{},'Best '+Math.max(...s).toFixed(1)+' · '+s.length+(s.length>1?' results · '+(d>=0?'+':'')+d.toFixed(1)+' since first':' result'))]
       :el('p',{},'No score yet'));
   }));
@@ -1102,8 +1143,10 @@ function renderProgress(){
   $('log-btn').textContent=marking?'Save mark':'Add score';
   for(const o of $('log-skill').options)o.hidden=o.disabled=marking&&!['Writing','Speaking'].includes(o.value);
   if($('log-skill').selectedOptions[0]?.disabled??true)$('log-skill').value='Writing';
+  const open=new Set([...$('history').querySelectorAll('details[open]')].map(x=>x.id));
+  const named=a=>{const more=breakdown(a);return more?el('details',{id:'r-'+a.id,open:open.has('r-'+a.id)},el('summary',{},a.name||''),more):a.name||''};
   $('history').replaceChildren(el('tr',{},['Date','Skill','Test or note','Score',''].map(h=>el('th',{},h))),
-    ...[...list].reverse().map(a=>el('tr',{},el('td',{},day(a.at)),el('td',{},a.skill),el('td',{},a.teacher?'Teacher’s mark'+(a.name?': '+a.name:''):a.name||''),el('td',{},Number(a.score).toFixed(1)+(a.total?' ('+a.right+'/'+a.total+')':'')),
+    ...[...list].reverse().map(a=>el('tr',{},el('td',{},day(a.at)),el('td',{},a.skill),el('td',{},a.teacher?'Teacher’s mark'+(a.name?': '+a.name:''):named(a)),el('td',{},Number(a.score).toFixed(1)+(a.total?' ('+a.right+'/'+a.total+')':'')),
       el('td',{},(a.teacher?admin:!marking)?sure('Delete',()=>change((a.teacher?'marks/':'attempts/')+shown,l=>l.filter(x=>x.id!==a.id)).catch(()=>$('p-msg').textContent='Could not delete. Try again.')):''))));
   $('empty').hidden=!!list.length;
 }
@@ -1132,7 +1175,7 @@ function renderTeacher(){
   $('learners').replaceChildren(el('tr',{},['Learner',...SKILLS,'Results','Last activity',''].map(h=>el('th',{},h))),
     ...ids.map(id=>{
       const list=[...people[id]].sort((a,b)=>a.at-b.at),name=names[id]||'Someone';
-      return el('tr',{},el('td',{},name),SKILLS.map(k=>{const a=list.filter(x=>x.skill===k).pop();return el('td',{},a?a.score.toFixed(1)+' '+level(a.score)+(a.teacher||a.total?'':' (self)'):'–')}),
+      return el('tr',{},el('td',{},name),SKILLS.map(k=>{const a=results(list,k).pop();return el('td',{},a?a.score.toFixed(1)+' '+level(a.score)+(a.only?' ('+a.only+' only)':a.teacher||a.total?'':' (self)'):'–')}),
         el('td',{},list.length),el('td',{},day(latest(id))),
         el('td',{},el('button',{type:'button',className:'ghost',textContent:'View','aria-label':'View '+name,onclick(){who=id;location.hash='#progress'}})));
     }));

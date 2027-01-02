@@ -214,6 +214,8 @@ with sync_playwright() as p:
     pg.click('#tabs >> text=My progress')
     pg.wait_for_selector('#history >> text=Listen')
     assert '10.0 (3/3)' in pg.inner_text('#history')
+    pg.click('#history summary')
+    assert 'Part 1: 1/1 · Part 2: 1/1 · Part 3: 1/1' in pg.inner_text('#history') and 'Every answer is right.' in pg.inner_text('#history')
     assert all(pg.evaluate(paused)), 'audio plays on after leaving the test'
     # every score from 0.0 to 10.0, rounded to the nearest 0.5, has exactly one row in the starting stage table
     pg.evaluate("sessionStorage.who = 'u2'")
@@ -240,6 +242,21 @@ with sync_playwright() as p:
         result = pg.inner_text('#result')
         score = float(re.search(r'([\d.]+) out of 10', result)[1])
         assert f'Start reading at {stages(score)[0]} ' in result, result
+
+    # the last result (33 of 40) keeps the score of each passage and the wrong answers, and broken saved data does not break the page
+    pg.evaluate('''() => { const d = JSON.parse(sessionStorage.fs);
+        d['attempts/u2'].list.push({id: 'bad', skill: 'Listening', name: 'Broken', score: 1, at: 1, picked: 'AB', key: 'A', sizes: 'x'}); sessionStorage.fs = JSON.stringify(d) }''')
+    pg.goto(url + '#progress')
+    pg.reload()
+    pg.locator('#history summary').first.click()
+    row = pg.locator('#history details').first
+    assert 'Passage 1: 10/10 · Passage 2: 10/10 · Passage 3: 10/10 · Passage 4: 3/10' in row.inner_text(), row.inner_text()
+    assert row.locator('li').count() == 7 and row.locator('li').first.get_attribute('value') == '34', row.inner_text()
+    assert re.search(r'Answered [A-D]\. \w.*\nRight answer ' + KEY[33] + r'\. \w', row.inner_text()), row.inner_text()
+    pg.evaluate("dispatchEvent(new Event('hashchange'))")
+    assert pg.locator('#history details[open]').count() == 1, 'a redraw closed the open result'
+    assert 'Broken' in pg.inner_text('#history')
+    pg.evaluate('''() => { const d = JSON.parse(sessionStorage.fs); d['attempts/u2'].list.pop(); sessionStorage.fs = JSON.stringify(d) }''')
 
     # a submitted result stays as marked when the teacher later changes the key; a new try uses the new key
     pg.goto(url + '#tests')
@@ -609,12 +626,16 @@ with sync_playwright() as p:
     pg.locator('#essays tr', has_text='Lan').locator('a').click()
     pg.wait_for_selector('#m-work >> text=Dear Minh')
     assert 'See you <i>soon</i>.' in pg.inner_text('#m-work') and '(5 words)' in pg.inner_text('#m-work')
-    for bad in '', '11':
-        pg.fill('#m-score', bad)
+    def parts(*marks):
+        for i, n in enumerate(marks):
+            pg.locator('#m-parts input').nth(i).fill(n)
+    for bad in '', '11', '6.2':
+        parts('6', '6', '6', bad)
         pg.click('#m-save')
-        assert 'Enter a mark from 0 to 10.' in pg.inner_text('#m-msg')
+        assert 'Give all four parts a mark' in pg.inner_text('#m-msg')
     old = len(fs()['marks/u2']['list'])
-    pg.fill('#m-score', '6')
+    parts('7', '6', '6', '5')
+    assert 'Mark for this piece: 6.0' in pg.inner_text('#m-total')
     pg.fill('#m-note', 'Good start.')
     pg.evaluate(redraw)
     assert pg.input_value('#m-note') == 'Good start.', 'a redraw wiped the comment'
@@ -624,19 +645,33 @@ with sync_playwright() as p:
     pg.locator('#essays tr', has_text='Lan').locator('a').click()
     pg.reload()
     pg.wait_for_selector('#m-main', state='visible')
-    assert pg.input_value('#m-score') == '6' and pg.input_value('#m-note') == 'Good start.'
-    pg.fill('#m-score', '6.5')
+    assert [x.input_value() for x in pg.locator('#m-parts input').all()] == ['7', '6', '6', '5'] and pg.input_value('#m-note') == 'Good start.'
+    parts('7', '6.5', '6.5', '6')
     pg.click('#m-save')
     pg.wait_for_selector('#essays >> text=6.5 on track for B2')
     assert len(fs()['marks/u2']['list']) == old + 1, fs()['marks/u2']
+    assert '6.5 on track for B2 (letter only)' in pg.inner_text('#learners'), pg.inner_text('#learners')
+    # Writing = (letter + 2 x essay) / 3, rounded to 0.5, from the newest pieces; an older piece marked later does not count
+    pg.evaluate('''() => { const d = JSON.parse(sessionStorage.fs), l = d['marks/u2'].list, at = Date.now();
+        l.push({id: 'n2', skill: 'Writing', name: 'Essay', essay: 'z2', score: 8, at: at + 1}, {id: 'n1', skill: 'Writing', name: 'Essay', essay: 'a1', score: 2, at: at + 2});
+        sessionStorage.fs = JSON.stringify(d) }''')
+    sign_in('t', '#teacher')
+    pg.wait_for_selector('#learners >> text=7.5 on track for B2')
+    # one mark from before the four parts is kept until all four are filled in
+    pg.evaluate('''() => { const d = JSON.parse(sessionStorage.fs);
+        d['marks/u3'] = {list: [{id: 'o', skill: 'Writing', name: 'Essay', essay: 'e3', score: 5.5, at: 9}]}; sessionStorage.fs = JSON.stringify(d) }''')
+    sign_in('t', '#mark-u3-e3')
+    pg.wait_for_selector('text=Earlier mark: 5.5.')
     sign_in('u2', '#writing')
     pg.click('#h-list >> text=6.5 on track for B2')
     pg.wait_for_selector('#h-list >> text=Good start.')
+    assert 'Task fulfilment: 7.0 · Organisation: 6.5 · Vocabulary: 6.5 · Grammar: 6.0' in pg.inner_text('#h-list')
     pg.click('#h-list >> text=Delete')
     pg.click('#h-list >> text=Confirm delete')
     pg.wait_for_selector('#h-empty', state='visible')
     pg.goto(url + '#progress')
     pg.wait_for_selector('#history >> text=Teacher’s mark: Letter or email')
+    assert 'Letter 6.5 · Essay 8.0 (counts double)' in pg.inner_text('#cards'), pg.inner_text('#cards')
 
     # Vietnamese: the button translates every screen, leaves exam texts and saved data in English, keeps open work, and switches back exactly
     vi = pg.evaluate("VI")
@@ -718,6 +753,7 @@ with sync_playwright() as p:
     pg.click('#log-btn')
     pg.wait_for_selector('text=Đã lưu điểm.')
     assert fs()['attempts/u2']['list'][-1]['skill'] == 'Listening', fs()['attempts/u2']['list'][-1]
+    pg.eval_on_selector_all('#history details', 'd => d.forEach(x => x.open = true)')
     all_vietnamese('my progress')
     sign_in('t', '#teacher')
     pg.wait_for_selector('#essays td')
