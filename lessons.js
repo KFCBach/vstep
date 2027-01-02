@@ -2,8 +2,9 @@
 // A question is [question, right answer, wrong, wrong, wrong]; each answer is "text | why it is right or wrong".
 // The right answer always comes first here; the page shuffles the answers. [A] to [D] answers keep their order.
 // Lessons whose id starts with l- are Listening: each text is the script of audio/<id>-<n>.mp3, where 0 is the example. Change a text, and its recording must be made again.
-// Lessons whose id starts with r- are Reading, w- (letters) and e- (essays) are Writing, and g- are Grammar.
+// Lessons whose id starts with r- are Reading, w- (letters) and e- (essays) are Writing, s- are Speaking, and g- are Grammar.
 // A Writing lesson has a question and a model answer as its example, then a task and a checklist. With a taskLabel the task is a short exercise that is not handed in.
+// A Speaking lesson has the same layout as a Writing lesson. It always has a taskLabel, with the time to prepare and speak, because recordings cannot be handed in.
 // Learners' progress is stored by id: never change or reuse an id. **Two stars** make bold text.
 window.LESSONS = [
 {id: 'r-format', band: 'B1', title: 'How the Reading paper works',
@@ -4158,5 +4159,815 @@ practice: [
 [`There are four minutes left and no conclusion. What is best?`, `Write two clear sentences that finish the argument | A short ending is far better than none.`, `Rewrite the first sentence to make it more elegant | The essay would still have no end.`, `Count the words in every paragraph twice | This uses time and adds nothing.`, `Begin a third body paragraph with a new idea | There is no time to develop it.`],
 [`Which sentence should be cut from an essay on small towns?`, `Towns have existed for thousands of years. | The reader learns nothing that helps the argument.`, `When a small town loses its school, young families follow. | It gives an effect that is special to small towns.`, `A single employer may support half the population of a small town. | It gives a reason why small towns are at risk.`, `Distance from a hospital matters more there than in a city. | It compares small towns with cities.`]]}],
 task: `Some people think that modern life gives us too many choices. To what extent do you agree? Write your essay in 40 minutes.`,
-check: [`The thesis has a view, a limit and a reason`, `Every paragraph adds something new`, `The conclusion goes further than the introduction`, `At least 250 words`]}
+check: [`The thesis has a view, a limit and a reason`, `Every paragraph adds something new`, `The conclusion goes further than the introduction`, `At least 250 words`]},
+
+{id: 's-format', band: 'B1', title: `How the Speaking paper works`,
+seen: `The parts and times come from a university copy of the published exam specification. What is said about marking is our summary of it, and no person has checked it against the original yet.`,
+learn: `The paper takes about **12 minutes** and has **three parts**. Everyone gets the same kind of task, whether they need B1, B2 or C1.
+
+**Part 1** (3 minutes): 3 to 6 questions on two everyday topics, with no preparation. **Part 2** (4 minutes, 1 to prepare): a situation with three options. Choose the best one and say why you do not choose the other two. **Part 3** (5 minutes, 1 to prepare): a talk from a mind map or your own outline, then 1 to 3 questions.
+
+Examiners listen for **grammar, vocabulary, pronunciation, fluency** and how you **develop and link ideas**. An accent is not a problem if you are easy to understand.
+
+Some centres test on a computer, with nobody to answer you. Ask your centre, and practise with a recorder and a clock.`,
+steps: [`Learn what each part asks you to do.`, `Use each preparation minute for short notes, not full sentences.`, `Keep speaking after a small mistake.`, `Record one full practice test every week.`],
+traps: [`Learning whole answers by heart. They rarely fit the question.`, `Speaking about one option only in Part 2.`, `Stopping when a word is missing.`],
+example: {label: `Model answer`, prompt: `Part 1. Let’s talk about your neighbourhood. What do you like about the place where you live?`,
+text: `I like my neighbourhood because it’s quiet but not boring. There’s a small market at the end of the street, so I can buy fresh food every morning. My neighbours are friendly too. Last week, for example, one of them fixed my bicycle and didn’t want any money.`,
+think: `The first sentence answers the question and gives a reason. Then there are two details and one true example. It takes about 20 seconds, which is enough for one Part 1 question.`},
+practice: [
+{text: `**Three students after a practice test**
+
+**An:** In Part 2 I talked about the best option for three minutes. I forgot the other two.
+
+**Binh:** In Part 3 I wrote full sentences during the preparation minute. I finished only one.
+
+**Chi:** In Part 1 I made a mistake with a verb. I corrected it quickly and went on.`, qs: [
+[`What did An forget to do?`, `Say why the other options are not chosen | Part 2 asks for this as well as your choice.`, `Prepare for three minutes before speaking about the options | There is only one minute to prepare.`, `Choose an option | An did choose one.`, `Draw a mind map | The mind map belongs to Part 3.`],
+[`What should Binh write in the preparation minute?`, `A few key words | Short notes leave time to plan the whole talk.`, `The first sentence and the last sentence, word for word | Full sentences take too long.`, `Nothing at all | Notes help you to keep the order.`, `A list of difficult words to impress the examiner | Ideas matter more than rare words.`],
+[`What do we learn from Chi?`, `A quick correction is fine | She fixed it and kept speaking.`, `You should start the whole answer again after every mistake | This wastes time and breaks the flow.`, `Mistakes are not noticed in Part 1 | Grammar is one of the things examiners listen for.`, `You should say sorry | There is no need to apologise.`]]},
+{text: `**Notes about the paper**
+
+Part 1: 3 minutes, everyday topics
+
+Part 2: 4 minutes, three options
+
+Part 3: 5 minutes, a talk and questions`, qs: [
+[`How long do you prepare in Part 1?`, `There is no preparation | You answer straight away.`, `One minute | This is for Part 2 and Part 3.`, `Three minutes | This is the time for the whole of Part 1.`, `As long as you need | The time is fixed.`],
+[`In Part 3, you do not like the ideas in the mind map. What can you do?`, `Use your own outline | The task allows it.`, `Ask for a different topic | The topic does not change.`, `Talk about the situation in Part 2 again, because it was easier | The talk must be about the Part 3 topic.`, `Read the words in the map aloud and stop | The map is a help, not a talk.`],
+[`Your centre tests on a computer. Which practice helps most?`, `Speaking to a recorder with a clock | It is closest to the real situation.`, `Reading model answers silently many times before bed | You need to speak, not only read.`, `Writing full answers in a notebook | Writing does not train your voice.`, `Watching films without sound | You would not practise speaking or listening.`]]}],
+taskLabel: `Record about 1 minute`, task: `Answer these Part 1 questions, one after another, without preparing. (1) Where do you live? (2) What do you like about it? (3) What would you like to change?`,
+check: [`Every answer has a reason or a detail`, `You did not stop for more than five seconds`, `You can understand your own recording easily`]},
+
+{id: 's-extend', band: 'B1', title: `Part 1: answer, reason, detail`,
+seen: `Part 1 has 3 to 6 questions on two topics. The three-step answer is study advice.`,
+learn: `“Yes, I do” is correct English, but it shows very little. Build each answer in three steps: **answer, reason, detail**.
+
+**Answer** the question first. Then say **why**, with “because” or “so”. Then add a **detail**: when, where, who with, or a small example. Three or four sentences are enough.
+
+Use the words of the question, but change the form: “**How often do you cook**?” “**I cook** three or four times a week.”`,
+steps: [`Listen for the question word: how often, why, where, what kind.`, `Answer it in your first sentence.`, `Give one reason.`, `Add one detail from your own life.`, `Stop, and wait for the next question.`],
+traps: [`One-word answers.`, `A long speech that leaves the question.`, `Answering “why” when the question was “how often”.`],
+example: {label: `Model answer`, prompt: `Part 1. Let’s talk about food. How often do you eat out?`,
+text: `I eat out about twice a week, usually on Friday and Sunday. On weekdays I’m too tired to go anywhere, so I cook something simple at home. On Sundays my whole family goes to a noodle shop near the river. We’ve been going there since I was a child, and the owner knows what each of us likes.`,
+think: `“About twice a week” answers “how often” at once. “So” links the reason. The noodle shop is a detail that only this speaker could give, which makes the answer sound real.`},
+practice: [
+{text: `**Question:** “What do you usually do in the evening?”
+
+**A:** Watch TV.
+
+**B:** I usually read or watch a film because I need to relax after work. Last night I watched a film about a lost dog.
+
+**C:** Evening is a part of the day. It comes after the afternoon. Many people like evenings in many countries.
+
+**D:** Yesterday I went to school. I have three sisters.`, qs: [
+[`Which answer is best?`, `B | It answers, gives a reason and adds a detail.`, `A | It answers, but it shows almost no language.`, `C | It talks about evenings but not about the speaker.`, `D | It does not answer the question.`],
+[`Which sentence could make A better?`, `It helps me to relax after a long day. | It adds a reason.`, `TV, TV, and sometimes more TV, every single evening. | It repeats the same idea.`, `Do you watch TV too? | Give your own answer first.`, `I have a red sofa and two lamps. | It does not explain the habit.`],
+[`What is the problem with C?`, `It is long but says nothing personal | The question asks about “you”.`, `It is too short to be marked | It has three sentences.`, `It uses the past tense for a habit that is still true today | It uses the present.`, `It gives too many reasons | It gives no reason.`]]},
+{text: `**Question:** “How do you usually travel to work?”
+
+“(1) ____. (2) ____ my office is only two kilometres from home. (3) ____.”`, qs: [
+[`Which sentence fits (1)?`, `I usually go by bicycle | It answers “how” straight away.`, `I usually leave at seven | It answers “when”.`, `I work in a bank in the centre of a very big city | It answers “where”.`, `Yes, I do | It is not a yes/no question.`],
+[`Which words fit (2)?`, `That’s because | It links the reason to the answer.`, `For example, | The distance is a reason, not an example.`, `But | There is no contrast here.`, `So that | This shows a purpose.`],
+[`Which sentence is the best detail for (3)?`, `When it rains, my brother gives me a lift | It adds something new about the same topic.`, `I go by bicycle because I go by bicycle every day | It repeats the answer.`, `Bicycles have two wheels | Everybody knows this.`, `My favourite food is fried rice with eggs and vegetables | It is a different topic.`]]}],
+taskLabel: `Record about 1 minute`, task: `Answer each question in three or four sentences. (1) How often do you use the internet? (2) What kind of music do you like? (3) Who do you spend the most time with?`,
+check: [`The first sentence answers the question`, `One reason and one detail in every answer`, `About 20 seconds for each question`]},
+
+{id: 's-everyday', band: 'B1', title: `Part 1: likes, habits and choices`,
+seen: `A university sample asks about favourites, preferences, how you do something and opinions. Other types come from practice sites.`,
+learn: `Most Part 1 questions belong to a few types. If you know the type, you know the grammar.
+
+**Likes:** “I’m really into…, I’m not very keen on…” + -ing. **Habits:** present simple with usually, once a week. Say “I **am used to** getting up early” only for something that feels normal to you.
+
+**A or B?** Choose one: “I’d rather **live** in a village **than** in a city”, “I prefer **tea to coffee**”. Then give a reason. **Would you…?** Use “would”: “I’d probably…”`,
+steps: [`Name the type: like, habit, choice, opinion or “would”.`, `Begin with the phrase for that type.`, `For a choice, say why it is better for you.`],
+traps: [`“I very like music”: say “I really like music”.`, `“I prefer tea than coffee”: say “to coffee”.`, `Answering “both” with no reason.`],
+example: {label: `Model answer`, prompt: `Part 1. Let’s talk about shopping. Do you prefer shopping online or in a shop?`,
+text: `I’d rather go to a real shop, especially for clothes. When I buy online, the size is often wrong, and sending things back takes a week. In a shop I can try everything on. I do order books online, though, because they’re cheaper and it doesn’t matter what size they are!`,
+think: `The choice comes first, with “I’d rather” + base verb. The reason is a real problem. “I do order books online, though” adds a small exception, so the answer is clear and still natural.`},
+practice: [
+{text: `**From learners’ answers**
+
+(1) “I very like cooking.”
+
+(2) “I prefer football than tennis.”
+
+(3) “I’d rather to stay at home.”`, qs: [
+[`How should sentence 1 be corrected?`, `I really like cooking. | “Really” goes before the verb.`, `I like very cooking. | “Very” cannot go before “cooking” here.`, `I am very like cooking. | “Like” is a verb here, so “am” is wrong.`, `I very much cooking like. | The word order is wrong.`],
+[`Which word is right in sentence 2?`, `to | We say “prefer A to B”.`, `from | “Prefer” does not take “from”.`, `more | This is not the pattern.`, `over than | These words do not go together.`],
+[`How should sentence 3 be corrected?`, `I’d rather stay at home. | After “I’d rather”, use the base verb.`, `I’d rather staying at home. | “Rather” does not take -ing.`, `I rather to stay at home. | “Would” is missing, and “to” is wrong.`, `I’d rather stayed at home. | For yourself, use the base verb.`]]},
+{text: `**Four Part 1 questions**
+
+(a) How often do you exercise?
+
+(b) Would you like to live abroad?
+
+(c) Do you prefer mornings or evenings?
+
+(d) What is your favourite room at home?`, qs: [
+[`Which answer fits (b)?`, `I’d love to, but only for a year or two. | “Would” in the question, “would” in the answer.`, `I lived abroad every summer with my family. | The question is about an imagined future.`, `I like abroad. | “Abroad” is not an object here.`, `I prefer evenings, because it’s cooler and I can think better. | This answers (c).`],
+[`Which answer fits (a)?`, `Three times a week, usually before breakfast. | It gives the frequency.`, `Because it’s good for my health and my mood. | This answers “why”.`, `In the park near my house with two of my friends. | This answers “where” and “who with”.`, `Yes, I am. | The question is not yes/no, and it uses “do”.`],
+[`A learner answers (c) with “Both.” What is the best way to improve it?`, `Say when each one is better | Then “both” has a reason.`, `Say “both” again, but louder and more slowly | It adds no information.`, `Change the topic to something easier | The question must be answered.`, `Say nothing more | One word is too little.`]]}],
+taskLabel: `Record about 1 minute`, task: `Answer these questions. (1) What is your favourite season, and why? (2) Would you rather have a dog or a cat? (3) How do you usually spend your weekends?`,
+check: [`The right phrase for each type of question`, `You made a choice in question 2`, `Present simple for habits`]},
+
+{id: 's-story', band: 'B1', title: `Tell a short story`,
+seen: `The B1 level description asks you to tell a story and say how you felt. In the exam, short stories make good examples in Parts 1 and 3.`,
+learn: `A good story needs only four things: **when and where, what happened, a problem or surprise, how you felt**.
+
+Stay in the **past**. Past simple for the events: “I **opened** the box.” Past continuous for the background: “It **was raining**.” Vietnamese verbs do not change for time, so check the **endings**: walked, wanted, went.
+
+Use a few order words: **first, then, suddenly, in the end**. Finish with the feeling: “I was so relieved.”`,
+steps: [`Say when and where in one sentence.`, `Tell two or three events in order.`, `Give the problem or the surprise.`, `Say how it ended and how you felt.`],
+traps: [`Starting in the past and slipping into the present.`, `Too many small details before anything happens.`, `“I was boring” when you mean “I was bored”.`],
+example: {label: `Model answer`, prompt: `Part 1. Let’s talk about travel. Tell me about a trip you remember well.`,
+text: `Two years ago I went to Sa Pa with three friends. On the second day we were walking in the hills when the fog suddenly came down, and we couldn’t see the path. First we waited, but it got colder. Then we heard a bell. It was a boy with two buffaloes, and he was going home to the next village. He showed us the way, and his mother gave us hot tea. I was frightened at first, but in the end it was the best part of the trip.`,
+think: `The time and place come first. “Were walking” sets the scene, and “came down” is the event. The bell is a small surprise. The last sentence gives two feelings and closes the story.`},
+practice: [
+{text: `**A learner’s story**
+
+(1) Last month I lost my phone on a bus. (2) I was very worry. (3) I go back to the station and ask the driver. (4) He was holding my phone in his hand! (5) ____`, qs: [
+[`How should sentence 2 be corrected?`, `I was very worried. | “Worried” is the adjective for a feeling.`, `I was very worrying. | This means that you made others worry.`, `I very worried. | “Was” is missing.`, `I am very worried. | The story is in the past.`],
+[`How should sentence 3 be corrected?`, `I went back to the station and asked the driver. | Both events are in the past.`, `I went back to the station and ask the driver. | “Ask” needs the past form too.`, `I was going back to the station and asking the driver. | These are finished events, not background.`, `I have gone back to the station and asked the driver. | “Last month” needs the past simple.`],
+[`Which sentence is the best ending?`, `I was so relieved that I bought him a coffee. | It gives the feeling and closes the story.`, `The bus was green and had forty-five seats. | It is a detail with no use here.`, `Phones are very important in modern life today. | It is a general idea, not the end of this story.`, `First, I got on the bus. | This goes back to the beginning.`]]},
+{text: `**Put the story in order**
+
+(a) In the end we ate cold rice by candlelight, and we laughed a lot.
+
+(b) Suddenly all the lights went out.
+
+(c) One evening last summer, my family was cooking dinner for my grandmother’s birthday.
+
+(d) We looked for the candles for ten minutes.`, qs: [
+[`What is the right order?`, `c, b, d, a | Background, surprise, action, ending.`, `b, c, d, a | The listener needs the time and place before the surprise.`, `c, d, b, a | They needed candles only after the lights went out.`, `a, c, b, d | (a) begins with “In the end”.`],
+[`Why does (c) use “was cooking”?`, `It was in progress when the lights went out | It is the background.`, `It happened after the lights went out | The cooking started before.`, `It happens every summer | “One evening” shows one time.`, `It is happening now | “Last summer” is in the past.`],
+[`The examiner asks, “When was the last time you helped someone?” How should you use a story?`, `Give two or three sentences about one real event | This answers “when” and gives a detail.`, `Tell your whole life story from the beginning | Part 1 answers are short.`, `Say that helping people is good | The question asks about one time.`, `Tell the story about the lights and the birthday dinner | Nobody helps anyone in particular in it.`]]}],
+taskLabel: `Record about 1 minute`, task: `Tell a true story about a day when something went wrong. Say when and where it was, what happened, and how you felt at the end.`,
+check: [`Every verb is in the past`, `There is a problem or a surprise`, `The last sentence gives a feeling`]},
+
+{id: 's-plan2', band: 'B1', title: `Part 2: plan in one minute`,
+seen: `Part 2 always gives a situation and three options. A university sample asks you to choose a present. The planning table is study advice.`,
+learn: `You have **one minute** before you speak. Use it to answer three questions: **Who** needs help? **What** matters to them? **Which** option fits best?
+
+Write the three options in a column. Put a tick beside the one you choose and **two key words** for it. Beside each of the others, write **one weak point**. That is your whole plan.
+
+There is no right option. Choose the one you can **talk about most easily**.`,
+steps: [`10 seconds: underline who it is for and what they need.`, `10 seconds: choose.`, `25 seconds: two reasons for your choice.`, `15 seconds: one weak point for each of the others.`],
+traps: [`Spending half a minute on the choice.`, `Reasons that fit anybody, not this person.`, `Planning nothing for the two options you reject.`],
+example: {label: `Model notes`, prompt: `Part 2. Situation: Your cousin, who is 70, has just moved to your city and feels lonely. You want to help him meet people. Three activities are suggested: a gardening club, an online chess group, and a gym. Which is the best choice?`,
+text: `gardening club ✓ – meets same people every week / likes plants, gentle
+
+online chess – at home, still alone
+
+gym – tiring at 70, people don’t talk`,
+think: `The notes have fewer than thirty words, but every option has something. The reasons come from the situation: he is 70, and he is lonely. Each note can become two or three spoken sentences.`},
+practice: [
+{text: `**Situation:** Your class has won a small prize of 2 million dong. Three ways to spend it are suggested: buying books for the class library, having a party, and giving it to a children’s hospital.
+
+**A learner’s notes:** party ✓ – fun! – fun! – everyone likes fun`, qs: [
+[`What is missing from these notes?`, `Weak points of the other two options | You must say why you do not choose them.`, `A choice | The party is chosen.`, `Full sentences that can be read aloud word for word | Notes should be short.`, `The name of the class | It is not needed.`],
+[`Which note is a better second reason for the party?`, `thanks everyone for working together | It is new, and it fits a class that won a prize.`, `more fun than books | It is the same reason again.`, `parties exist in many countries | It does not help the choice.`, `the hospital is far from the school | This is about another option.`],
+[`Which is a fair weak point of the library books?`, `hard to choose titles for everyone | It is a real problem in this situation.`, `books are always boring and nobody reads | It is too general and not fair.`, `good for learning | This is a strong point.`, `I don’t know | It gives no reason.`]]},
+{text: `**Situation:** Your friend Mia has a job interview in another city tomorrow at 8 a.m. Three ways to get there are suggested: a night bus, an early flight, and driving with a colleague tonight.`, qs: [
+[`What matters most to Mia?`, `Arriving on time and not too tired | An interview at 8 a.m. needs both.`, `Seeing beautiful places on the way | She is not on holiday.`, `Meeting as many new people as possible | The situation does not say this.`, `Carrying a lot of luggage | Nothing suggests this.`],
+[`Which note fits this situation best for the early flight?`, `may be late: no second chance | The time of the interview makes this important.`, `planes are big and fast | It says nothing about Mia.`, `I love flying | The choice is for Mia, not for you.`, `airport food is expensive and not very good | It is a small detail here.`],
+[`You have twenty seconds left, and you cannot decide between two options. What should you do?`, `Take the one with more to say | There is no right option.`, `Choose both of them and explain that they are equal | The task asks for one.`, `Wait for the examiner to help you to choose | The choice is yours.`, `Choose none | The task asks you to choose.`]]}],
+taskLabel: `1 minute of notes, then record 1 minute`, task: `For each situation, write notes for one minute. Then record your choice and your reasons in about one minute. (1) Your grandmother wants to learn to use a smartphone. Options: a class, a video course, help from you. (2) A friend needs to save money. Options: moving to a smaller room, cooking at home, finding a weekend job.`,
+check: [`Fewer than thirty words`, `Two reasons for your choice`, `One weak point for each of the others`]},
+
+{id: 's-choose', band: 'B1', title: `Part 2: choose one, reject two`,
+seen: `The published exam specification asks you to argue for the best of three options and explain why the other two are not chosen.`,
+learn: `Give your answer first, then your reasons: “**I think the best choice is…, for two reasons.**” The listener can then follow you easily.
+
+To reject an option politely, **say something good about it, then give the problem**: “A watch **is useful, but** he already has two.”
+
+Link each reason to the **person in the situation**: “because she…, and she needs…” Useful phrases: **The main reason is that…, Another point is…, As for the…, That’s why I’d go for…**`,
+steps: [`Say the situation in one sentence.`, `Give your choice.`, `Explain two reasons, each with a detail.`, `Reject the other two, one at a time.`, `Finish by repeating your choice.`],
+traps: [`“More cheaper”, “more better”.`, `Describing all three options and choosing none.`, `Forgetting one of the two you reject.`],
+example: {label: `Model answer`, prompt: `Part 2. Situation: Your teacher is leaving the school after twenty years. Your class wants to give her something. Three presents are suggested: a photo album, a dinner, and a plant. Which is the best choice?`,
+text: `Our teacher is leaving after twenty years, and we want to give her something special. I think the best choice is a photo album, for two reasons.
+
+The main reason is that it’s personal. Each student can add a picture and write a few words beside it, so nobody else will give her the same present. Another point is that she can keep it. When she misses the school, she can open the album and remember us. It’s also quite cheap, because we can print the photos ourselves.
+
+As for the dinner, it would be a lovely evening, but it’s only one evening. It’s also more expensive, and some students can’t come at night.
+
+The third idea is a plant. Plants look nice, but our teacher travels a lot, so nobody would water it. A plant also doesn’t say anything about our class.
+
+So that’s why I’d go for the photo album. It costs less than a dinner, it lasts longer than a plant, and it really comes from us.`,
+think: `The choice is in the second sentence. Each reason has a detail. Both other options get one good point and one problem. The ending compares all three, so the listener is sure of the choice.`},
+practice: [
+{text: `**From learners’ answers**
+
+(1) “The bus is more cheaper than the taxi.”
+
+(2) “I don’t choose the hotel. It is bad.”
+
+(3) “The tent, the hotel and the flat are all good. Thank you.”`, qs: [
+[`How should sentence 1 be corrected?`, `The bus is much cheaper than the taxi. | “Much” can go before a comparative; “more” cannot.`, `The bus is more cheap than the taxi. | “Cheap” is short, so it takes -er.`, `The bus is cheaper as the taxi. | A comparative takes “than”.`, `The bus is very cheaper than the taxi. | “Very” does not go with a comparative.`],
+[`Which version of sentence 2 is best?`, `The hotel is comfortable, but it’s too far from the beach. | One good point, then an exact problem.`, `The hotel is bad because it is a bad hotel. | It repeats the same idea.`, `I hate the hotel! | It gives no reason.`, `The hotel is comfortable, clean, quiet and very near the beach. | This is a reason to choose it.`],
+[`What is the problem with answer 3?`, `There is no choice | The task asks for the best one.`, `It mentions all three options, which is not allowed | You should mention all three.`, `It ends too politely | “Thank you” is not the problem.`, `It uses the wrong tense | The present is fine.`]]},
+{text: `**Situation:** Your younger brother wants to do a sport after school. He is shy and has weak knees. Options: football, swimming, table tennis.
+
+“I think swimming is the best choice. The main reason is that (4) ____. (5) ____ football, it’s a great team sport, but he would have to run a lot. Table tennis is fun, but (6) ____.”`, qs: [
+[`Which reason fits gap 4 best?`, `it’s gentle on his knees | It comes from the situation.`, `water is good for plants and animals | It has nothing to do with him.`, `I went swimming last weekend with my friends | It is about you, not about him.`, `swimming is swimming | It gives no information.`],
+[`Which words fit gap 5?`, `As for | They move to the next option.`, `Because of | Football is not a cause here.`, `For example | Football is another option, not an example.`, `In the end | The answer is not finished.`],
+[`Which words fit gap 6?`, `he would need a partner, and he’s shy | It is a problem for this boy.`, `it’s cheap and easy to learn at any age | This is another good point after “but”.`, `football is more popular in our country | The sentence is about table tennis.`, `table tennis is a sport | Everybody knows this.`]]}],
+taskLabel: `1 minute to prepare, up to 3 minutes to speak`, task: `Situation: Your friends want to spend a free Saturday together. Three plans are suggested: a picnic by a lake, a day at a shopping centre, and cooking at your house. Which is the best choice?`,
+check: [`Your choice comes in the first two or three sentences`, `Two reasons, each with a detail`, `A clear problem for each of the other two`]},
+
+{id: 's-map', band: 'B1', title: `Part 3: from a mind map to a talk`,
+seen: `The published exam specification gives a topic with a mind map and lets you use your own outline. A university sample asks about the benefits of something.`,
+learn: `The mind map has a topic in the middle and a few words around it, often with an empty space for **your own idea**. It is a list of points. Your job is to turn points into a talk.
+
+For each point, say three things: **the idea, why it is true, an example**. Two or three points said well are better than five points read aloud.
+
+Your own idea must be **new**. If the map says “health”, “it is good for your body” is not new.`,
+steps: [`Number the points in the order you will use them.`, `Write one example word beside each.`, `Add your own idea, if you have one.`, `Say each point as idea, reason, example.`],
+traps: [`Reading the words in the map and stopping after thirty seconds.`, `The same reason for every point.`, `Examples with no person, place or time in them.`],
+example: {label: `Model answer: one point`, prompt: `Part 3. Topic: Keeping a pet can bring many benefits. Mind map: less stress / exercise / responsibility / (your own idea). Develop the point “responsibility”.`,
+text: `The second benefit is responsibility. When you have a pet, another living thing depends on you, so you can’t just forget about it. It needs food, water and clean bedding every day, even when you’re tired. For example, my nephew got a rabbit when he was eight. At first his mother had to remind him every morning. After a month he was getting up early by himself to feed it. Now he’s better at remembering his homework too.`,
+think: `One word from the map became five useful sentences. “So you can’t just forget” gives the reason. The nephew is a real example with a beginning and a result, and the last sentence goes back to the benefit.`},
+practice: [
+{text: `**Topic:** Learning a musical instrument is good for young people.
+
+**Mind map:** relaxation / friendship / memory / (your own idea)
+
+**A learner:** “It is good for relaxation. It is good for friendship. It is good for memory. Thank you.”`, qs: [
+[`What is the main problem?`, `The points are listed, not developed | There is no reason and no example.`, `The learner does not use the map | All three points come from it.`, `The learner speaks for too long about one point | Each point gets one short sentence.`, `The grammar is wrong in every sentence | The sentences are correct.`],
+[`Which sentence develops “friendship” best?`, `When you join a band, you meet people who love the same music. | It explains how friendship grows.`, `Friendship is important, because friends are very important for us. | It goes round in a circle.`, `My guitar cost 1 million dong. | It is not about friendship.`, `Friendship is the second point on the map. | It only names the point.`],
+[`Which is a good “own idea” for this map?`, `It teaches patience | None of the three points says this.`, `It helps you to relax after school | This is already “relaxation”.`, `It helps you to remember things better in class | This is already “memory”.`, `Some instruments are very expensive for young people | This is a problem, but the topic is about what is good.`]]},
+{text: `**Topic:** Travelling by bus has several benefits for a city.
+
+**Notes:** 1 cleaner air – fewer cars – my street at 7 a.m. / 2 cheaper – students / 3 own idea: ____`, qs: [
+[`How could the learner say point 1?`, `If more people take the bus, there are fewer cars, so the air is cleaner. | It links the notes into an idea with a reason.`, `Cleaner air. Fewer cars. My street at 7 a.m. Number two is cheaper. | It reads the notes aloud.`, `The air is air, and cars are cars. | It gives no information.`, `Cleaner air is because fewer cars is. | The grammar does not work.`],
+[`What should come after “so the air is cleaner”?`, `A short example about the street in the morning | The notes have it ready.`, `The closing sentence of the whole talk | Two points are still to come.`, `The same sentence again, more slowly this time | Repeating adds nothing.`, `A question to the examiner about buses | You are giving a talk.`],
+[`Which own idea fits best?`, `Older people can travel without help | It is a new benefit for a city.`, `Students pay less | This is point 2.`, `I don’t like buses because they are slow and crowded | The topic is about benefits.`, `There is less smoke in the streets when people take the bus | This is point 1 again.`]]}],
+taskLabel: `1 minute to prepare, 2 minutes to speak`, task: `Topic: Reading books brings many benefits. Mind map: new words / relaxation / learning about other people / (your own idea). Choose two points and add your own idea.`,
+check: [`Idea, reason and example for each point`, `Your own idea is new`, `You did not read the map aloud`]},
+
+{id: 's-signpost', band: 'B1', title: `Part 3: open, guide and close your talk`,
+seen: `The published exam specification asks for a long turn in front of a listener. These phrases are study advice, not a list from the exam.`,
+learn: `A listener cannot look back at your words, so **tell them where you are**. This also helps you not to get lost.
+
+**Open** with the topic and your plan: “I’m going to talk about…, and I’d like to mention three points.” **Guide:** “First of all, …”, “Another benefit is…”, “This brings me to my last point.” **Close:** “To sum up, … For me, the most important one is…”
+
+**Pause** for a second after each point. The pause is a signpost too.`,
+steps: [`Say the topic in your own words.`, `Say how many points you have.`, `Start each point with a signpost.`, `Keep the last 15 seconds for the ending.`],
+traps: [`Promising three points and giving two.`, `“Firstly” before every point.`, `Ending with “That’s all”.`],
+example: {label: `Model answer`, prompt: `Part 3. Topic: Learning to cook is useful for young people. Mind map: health / money / family / (your own idea).`,
+text: `I’m going to talk about why young people should learn to cook. I’d like to mention three points: health, money and confidence.
+
+First of all, cooking is good for your health. When you make your own food, you know what’s in it, so you can use less salt and sugar. When I lived alone, I ate fast food every day, and I was always tired. After I started cooking, I felt much better.
+
+Another benefit is money. A bowl of noodles near my office costs fifty thousand dong, but I can make it at home for about twenty. If you do that four times a week, you save quite a lot in a month.
+
+This brings me to my last point, which isn’t on the map, and that’s confidence. The first time I cooked for my parents, I was really nervous. They asked for more, and I was so proud! Small successes like this make young people believe in themselves.
+
+To sum up, cooking keeps you healthy, saves money and makes you more confident. For me, the last one is the most important, because you can use it in every part of your life.`,
+think: `The opening promises three points, and the talk gives three. Each one begins with a different signpost. “Which isn’t on the map” shows that the idea is the speaker’s own. The ending does not only repeat: it chooses the most important point and says why.`},
+practice: [
+{text: `**Part of a talk about volunteering**
+
+“(1) ____ why volunteering is good for students. I have two points. (2) ____, you learn new skills. Last year I helped at a book fair, and I learnt to speak to strangers. (3) ____ you make friends. I met my best friend there.”`, qs: [
+[`Which words fit gap 1?`, `I’m going to talk about | They open the talk and name the topic.`, `To sum up, | This belongs at the end.`, `As for | This moves to another option in Part 2.`, `For example, | The talk has not begun yet.`],
+[`Which words fit gap 2?`, `First of all | They start the first point.`, `Finally | There is another point after this one.`, `However | There is no contrast.`, `In the end | This is for the end of a story.`],
+[`Which words fit gap 3?`, `Another good thing is that | They start the second point and join a full clause.`, `First of all, | This has been used for point one.`, `The reason for the book fair is that | It changes the topic.`, `Because of | It cannot be followed by “you make friends”.`]]},
+{text: `**Four endings for the same talk**
+
+**A:** That’s all. I finished.
+
+**B:** To sum up, volunteering teaches you skills and brings you friends. I think the friends matter more, because they stay with you.
+
+**C:** To sum up, volunteering is also good for the environment, and I will explain this now.
+
+**D:** So volunteering is volunteering.`, qs: [
+[`Which ending is best?`, `B | It sums up and gives a final view.`, `A | It stops, but it does not close the talk.`, `C | It starts a new point.`, `D | It says nothing.`],
+[`You are on your second point, and only 20 seconds are left. What is best?`, `Finish the sentence and go to your ending | A short ending is better than none.`, `Speak twice as fast to say the third point | You become hard to understand.`, `Stop speaking and wait for the time to finish | You lose the chance to close.`, `Go back to the opening | The time is almost over.`],
+[`Why should you pause after each point?`, `The listener hears that a new point is coming | The pause works like a new paragraph.`, `It fills the time so that you need to say less | The pause is only about a second.`, `It shows that you have forgotten your words | A short, planned pause sounds confident.`, `The rules of the exam say that you must | No rule says this.`]]}],
+taskLabel: `1 minute to prepare, 3 minutes to speak`, task: `Topic: Doing housework is good for children. Mind map: helping parents / learning skills / being active / (your own idea).`,
+check: [`The opening gives the topic and the number of points`, `A different signpost for each point`, `The ending chooses the most important point`]},
+
+{id: 's-follow', band: 'B1', title: `Part 3: the questions after your talk`,
+seen: `Part 3 ends with 1 to 3 questions, and the first is the easiest. A university sample asks for a preference, a choice with a reason, and “would you rather”.`,
+learn: `After your talk you get up to three questions on the **same topic**. There is no time to prepare, so keep to a simple plan: **opinion, reason, example**.
+
+Give an opinion: “**In my opinion, … / I think … because …**” Agree or disagree politely: “**I agree, because… / I’m not sure about that, because…**” Imagine: “If I **had** more time, I **would**…”
+
+The questions often become **harder**: first about you, then about people in general, then about society. Answer each one as well as you can, even if it is short.`,
+steps: [`Listen: is it about you or about people in general?`, `Give your opinion in the first sentence.`, `Add a reason and an example that was not in your talk.`],
+traps: [`Repeating your talk.`, `“I agree with you” when nobody gave an opinion.`, `“If I have a car, I would…”: say “If I had”.`],
+example: {label: `Model answer`, prompt: `Part 3. Your talk was about the benefits of sport. Question: Would you rather do sport alone or with other people?`,
+text: `I’d rather do sport with other people, because I’m quite lazy on my own. If I had to run alone, I’d stop after five minutes. With friends it’s different. My neighbour and I play badminton on Tuesdays and Thursdays, and when I don’t want to go, she knocks on my door! So for me, a partner is the best way to keep going.`,
+think: `The first sentence makes the choice and gives a reason. “If I had to run alone, I’d stop” is an imagined situation with the right verbs. The neighbour is a new example, not one from the talk.`},
+practice: [
+{text: `**The talk was about learning languages.**
+
+**Question 1:** Which language would you like to learn next?
+
+**Question 2:** Do you think children learn languages better than adults?
+
+**Question 3:** Should every country teach two foreign languages at school?`, qs: [
+[`Which answer fits question 1?`, `I’d like to learn Korean, because I love Korean films. | A choice and a reason.`, `I learnt English when I was a child at primary school. | The question is about the future.`, `Languages are useful for everybody in the world. | It names no language.`, `Yes, I would. | It is not a yes/no question.`],
+[`How does question 2 differ from question 1?`, `It asks about people in general | “Children” and “adults” are not only you.`, `It asks about your childhood | It does not ask about you.`, `It asks for a story in the past with a clear ending | It asks for an opinion.`, `It does not need an opinion | “Do you think” asks for one.`],
+[`Which answer to question 3 is best?`, `I’m not sure, because some schools don’t have enough teachers. | A polite opinion with a reason.`, `I agree with you completely. | The question gave no opinion to agree with.`, `As I said in my talk, learning languages is good for the memory. | It repeats the talk and does not answer.`, `It is a school question. | It gives no opinion.`]]},
+{text: `**From learners’ answers**
+
+(4) “If I have a garden, I would grow tomatoes.” (The learner has no garden.)
+
+(5) “In my opinion is that parks are necessary.”
+
+(6) “I think zoos are bad.” (The learner stops here.)`, qs: [
+[`How should sentence 4 be corrected?`, `If I had a garden, I would grow tomatoes. | It is imagined, so use the past form after “if”.`, `If I would have a garden, I would grow tomatoes. | “Would” does not go after “if” here.`, `If I have a garden, I grew tomatoes. | The two parts do not match.`, `If I had a garden, I grow tomatoes. | The second part needs “would”.`],
+[`How should sentence 5 be corrected?`, `In my opinion, parks are necessary. | After “in my opinion” comes a normal sentence.`, `In my opinion is parks are necessary. | “Is” has no subject.`, `My opinion parks are necessary. | “In” is missing.`, `In my opinion I think that is parks necessary. | The phrase is doubled, and the order is wrong.`],
+[`What should the learner in 6 add?`, `A reason and an example | An opinion alone is too short.`, `The same opinion in louder words | It adds no information.`, `A question for the examiner about other animals | You are the one who answers.`, `The name of every animal in the zoo | A list does not support the opinion.`]]}],
+taskLabel: `No preparation, about 30 seconds each`, task: `Your talk was about the benefits of travelling. Answer: (1) Where would you like to travel next? (2) Is it better to travel alone or with friends? (3) Why do some people prefer to stay at home?`,
+check: [`An opinion in the first sentence`, `A reason and a new example`, `“If I had…, I would…” for imagined ideas`]},
+
+{id: 's-sounds', band: 'B1', title: `Final sounds and word stress`,
+seen: `The published marking guide names single sounds, stress and intonation. Final sounds are often lost by Vietnamese speakers, so we start there.`,
+learn: `In Vietnamese, the last consonant is short and quiet, and there is no final **s**. In English the **last sound carries meaning**: “rice” and “right”, “I work” and “I worked”, “one book” and “two books”.
+
+**-ed** has three sounds: /t/ in **worked**, /d/ in **played**, and an extra syllable /ɪd/ in **wanted** and **needed**, only after t or d. **-s** has three too: /s/ **books**, /z/ **dogs**, /ɪz/ **watches**.
+
+A long word has one **strong syllable**: ho**TEL**, **COM**fortable, eco**NOM**ic. Say it longer, louder and higher. The wrong syllable can make a word hard to recognise.`,
+steps: [`Underline every final s, t, d, k and -ed in your text.`, `Say the last sound a little too strongly when you practise.`, `Highlight a word here and press Translate to hear it.`, `Learn the stress with each new word.`],
+traps: [`“Work-id”: “worked” has one syllable.`, `Leaving out the -s in “she works”.`, `Giving every syllable the same strength.`],
+example: {label: `Model text to read aloud`, prompt: `Read this aloud. Say every final sound, and make the strong syllables longer.`,
+text: `Last week my sister **wanted** to cook for six **guests**. She **looked** at twelve **recipes**, **bought** rice, **eggs** and **vegetables**, and **started** at four o’clock. At seven she **opened** the oven, and the fish was still cold. She **laughed**, **closed** it again and **ordered** noodles from the **hotel** next door.`,
+think: `“Wanted” and “started” have an extra syllable, because they end in t before -ed. “Looked” and “laughed” end in /t/. “Opened”, “closed” and “ordered” end in /d/. “Recipes” has three syllables, with the stress on the first.`},
+practice: [
+{text: `**Words with -ed**
+
+washed – needed – cleaned – visited – stopped – lived`, qs: [
+[`Which word has the sound /ɪd/ at the end?`, `visited | The base verb ends in t.`, `washed | It ends in /t/ and has one syllable.`, `cleaned | It ends in /d/, with no extra syllable.`, `lived | It ends in /d/, with no extra syllable.`],
+[`How many syllables are there in “stopped”?`, `One | The -ed is only the sound /t/.`, `Two | An extra syllable comes only after t or d, and “stop” ends in p.`, `Three | The word is much shorter.`, `None | Every word has at least one.`],
+[`Which pair ends in the same sound?`, `washed, stopped | Both end in /t/.`, `needed, washed | “Needed” ends in /ɪd/, “washed” in /t/.`, `visited, lived | “Lived” has no extra syllable.`, `cleaned, stopped | “Cleaned” ends in /d/, “stopped” in /t/.`]]},
+{text: `**What the listener heard**
+
+(4) A learner said, “I have two cat.”
+
+(5) A learner wanted to say “I like rice”, but the listener heard “I like right”.
+
+(6) A learner said “**HO**tel”, and the listener did not understand.`, qs: [
+[`What was missing in 4?`, `The final /s/ in “cats” | It shows that there is more than one.`, `The first sound of “cat” | The listener heard “cat” clearly.`, `The word “a” | “Two” does not need “a”.`, `The stress on “have” | The problem is the ending.`],
+[`What should the learner in 5 practise?`, `Holding the final /s/ | “Rice” ends in a long, soft hiss; “right” ends in a stop.`, `Speaking faster, so that nobody hears the end | It would be even less clear.`, `Using another food | The same problem would return with other words.`, `The sound /r/ | Both words begin with it.`],
+[`Where is the stress in “hotel”?`, `On the second syllable | We say ho-TEL.`, `On the first syllable | This is what the learner said.`, `On both syllables equally | One syllable is always stronger.`, `There is no stress in short words of two syllables | Two-syllable words have stress too.`]]}],
+taskLabel: `Record about 1 minute`, task: `Read the model text aloud and record it. Then close the text and tell the story again in your own words. Listen to both recordings.`,
+check: [`You can hear every -ed and -s`, `“Wanted” and “started” have two syllables`, `The endings are still there when you speak freely`]},
+
+{id: 's-repair', band: 'B1', title: `When a word is missing`,
+seen: `The level description asks you to describe a word you cannot remember and to correct yourself. The phrases are study advice.`,
+learn: `Everyone forgets words. A good speaker **keeps going**. Describe the thing by its **type, use or opposite**: “It’s a kind of…”, “You use it to…”, “It’s the opposite of…”
+
+To get a few seconds, use a phrase, not silence: “**That’s a good question. Let me think…**”, “**How can I put this?**” One phrase is enough for each answer.
+
+If you hear your own mistake, **fix it once and continue**: “He go… he **goes** there every day.” If there is an examiner and you did not understand, ask: “Sorry, could you say that again?”`,
+steps: [`Do not stop, and do not say the Vietnamese word.`, `Say what type of thing it is.`, `Say what it does, or where you find it.`, `Go back to your idea.`],
+traps: [`Saying “um” again and again.`, `Starting the whole sentence again for a small mistake.`, `“What is this in English?” Nobody will tell you in the exam.`],
+example: {label: `Model answer`, prompt: `Part 1. Let’s talk about your home. What is the most useful thing in your kitchen?`,
+text: `That’s a good question. Let me think… I’d say it’s the… I’ve forgotten the word, but it’s a machine that you use to mix fruit and make juice. I use it every morning. My mother buy… my mother buys fresh mangoes at the market, and in two minutes we have a healthy breakfast. Without it, I’d probably just have coffee.`,
+think: `The speaker does not know “blender”, but the listener understands at once: a machine, its use, an example. “Buy… buys” is fixed in one second. The answer still has a reason and details.`},
+practice: [
+{text: `**Describing missing words**
+
+(1) “It’s a small thing that you use to open a door.”
+
+(2) “It’s the person who repairs the water pipes in your house.”
+
+(3) “It’s, um, the thing, um, you know, the thing.”`, qs: [
+[`Which word is the speaker in 1 looking for?`, `key | It is small, and it opens a door.`, `window | You do not use it to open a door.`, `lift | It is not small.`, `handbag | It may hold the thing, but it opens nothing.`],
+[`How does the speaker in 2 explain the word?`, `By the job that the person does | “The person who repairs…” gives the use.`, `By giving the opposite | There is no opposite here.`, `By spelling it | No letters are given.`, `By using the Vietnamese word | The explanation is in English.`],
+[`What is wrong with 3?`, `It gives no type and no use | The listener cannot guess the word.`, `It is too polite for the exam | Politeness is not the problem.`, `It describes the thing in too much detail | It gives no detail at all.`, `It uses the past tense | There is no past tense here.`]]},
+{text: `**Difficult moments**
+
+(4) You do not know what to say to a question about museums.
+
+(5) You say “Yesterday I see a film”, and you notice the mistake.
+
+(6) The live examiner asks a question, and you do not catch it.`, qs: [
+[`What is best in 4?`, `“I don’t go to museums often, but let me think…” | It gives you time, and it already says something.`, `Ten seconds of silence, then “no” | You show no language.`, `“Next question, please.” | You should try to answer.`, `A long answer about football, which you know well | It does not answer the question.`],
+[`What is best in 5?`, `“I saw a film”, and go on | Fix it once, quickly.`, `“Sorry, sorry, my English is very bad. Can I start again?” | It wastes time and sounds less confident.`, `Stop speaking about the film | The topic is fine.`, `Say “I see a film” again | The mistake stays.`],
+[`What is best in 6?`, `“Sorry, could you say that again?” | It is short and polite.`, `“What?” | It sounds rude.`, `Answer a different question that you have prepared well | The examiner will notice.`, `Smile and wait for the next question | You lose the chance to speak.`]]}],
+taskLabel: `Record about 1 minute`, task: `Describe these things without saying their names: an umbrella, a dentist, a map. Then play the recording to a friend. Can your friend guess all three?`,
+check: [`A type and a use for each thing`, `No Vietnamese words`, `Each mistake is fixed once, then you go on`]},
+
+{id: 's-wider', band: 'B2', title: `Part 1: say more than the basics`,
+seen: `Part 1 questions are the same for every level. What changes is how you answer. The three ways to go further are study advice.`,
+learn: `At B1 you answer with a reason and a detail. At B2 the same answer should show **range**: a comparison, a change over time, or a general remark.
+
+**Then and now:** “I **used to** cook every day, but since I changed jobs I’**ve hardly had** time.” **It depends:** “On weekdays…, **whereas** at weekends…” **People in general:** “I think that’s **true of most people** my age.”
+
+Choose exact words: not “very good” but **convenient, rewarding, peaceful**. One way to go further is enough. A Part 1 answer still takes about 20 to 30 seconds.`,
+steps: [`Answer in the first sentence.`, `Give the reason or detail.`, `Go further once: then and now, it depends, or people in general.`, `Stop on a clear sentence.`],
+traps: [`Turning Part 1 into a two-minute talk.`, `“I’m used to cook” when you mean “I used to cook”.`, `Using “whereas” where nothing is compared.`],
+example: {label: `Model answer`, prompt: `Part 1. Let’s talk about news. How do you usually get the news?`,
+text: `Mostly from my phone, on the way to work. I used to watch the evening news with my parents, and we’d argue about it over dinner, but since I moved out I’ve got into the habit of just reading headlines. It’s convenient, though I do feel I know a little about everything and not much about anything. I suspect that’s true of a lot of people my age.`,
+think: `The answer is in the first sentence. “I used to…, but since I moved out…” shows a change. “Though I do feel…” adds a thoughtful limit, and the last sentence moves from the speaker to people in general. All of this takes less than half a minute.`},
+practice: [
+{text: `**Question:** “Do you enjoy cooking?”
+
+**A:** Yes, I enjoy cooking because it is very good and very fun, and my food is very good.
+
+**B:** I do, although it depends on the day. During the week I just throw something together, whereas on Sundays I’ll happily spend two hours on a soup. It’s the one time I’m not looking at a screen.
+
+**C:** Cooking has a long history. Thousands of years ago, people discovered fire…`, qs: [
+[`What makes B stronger than A?`, `It contrasts two situations and uses exact details | “Whereas” is used for a real contrast.`, `It is a yes, but A is a no | Both say yes.`, `It gives a general history of cooking in the family | It talks about the speaker’s week.`, `It has no reason in it | The last sentence gives one.`],
+[`What is the problem with C?`, `It does not answer the question | It gives a history lesson.`, `It uses the wrong tense for the past | The past simple is correct.`, `It is too personal | It says nothing about the speaker.`, `It contrasts weekdays and Sundays without giving any reason | That is answer B.`],
+[`Which word could replace the first “very good” in A?`, `relaxing | It says in what way cooking is good.`, `nice | It is as empty as “good”.`, `delicious | This describes food, not the activity.`, `well | An adjective is needed here.`]]},
+{text: `**Parts of answers**
+
+(4) “I ____ at the same table as my brother and do homework, but now I study alone.”
+
+(5) “In the city you can find a doctor in ten minutes, ____ in my village it takes an hour.”
+
+(6) “I check my messages before I even get out of bed. ____”`, qs: [
+[`Which words fit 4?`, `used to sit | A past habit that has changed.`, `am used to sit | “Be used to” takes -ing and means that something feels normal.`, `have used to sit | “Used to” has no perfect form.`, `would be sitting | This is not the form for a past habit.`],
+[`Which word fits 5?`, `whereas | It compares two places.`, `because | The village is not the reason.`, `so | There is no result here.`, `unless | This means “if not”.`],
+[`Which sentence moves 6 to people in general?`, `I think a lot of us do that without noticing. | “A lot of us” goes beyond the speaker.`, `Then I brush my teeth, have a coffee and take the bus to work. | It continues the routine.`, `My phone is two years old. | It is a detail about the phone.`, `Messages are messages. | It says nothing.`]]}],
+taskLabel: `About 30 seconds for each answer`, task: `(1) How has your neighbourhood changed? (2) Do you prefer to plan your free time or to wait and see? (3) Is there a skill you would like to have learnt as a child?`,
+check: [`Each answer goes further in one way`, `No “very good” or “very nice”`, `You still stop after about 30 seconds`]},
+
+{id: 's-weigh', band: 'B2', title: `Part 2: weigh the options`,
+seen: `The task is the same as at B1: one situation, three options. The B2 level description asks for advantages and disadvantages and a supported view.`,
+learn: `At B2, do not only list reasons. **Compare** the options with each other and show that you have thought about the other side.
+
+**Concede, then answer:** “**Admittedly**, it costs more, **but** it’ll last for years.” “**Although** the course is shorter, it doesn’t include any practice.” **Compare strength:** “far more useful than”, “not nearly as flexible as”.
+
+Say what would happen: “If they **chose** the café, they’**d have to** book weeks ahead.” Use “although” **or** “but”, never both in one sentence.`,
+steps: [`Say what matters most in this situation.`, `Choose, and give two developed reasons.`, `Admit one weak point of your choice and answer it.`, `Compare each of the other two with your choice.`],
+traps: [`“Although it is cheap, but…”`, `Admitting a weakness and not answering it.`, `Treating the two rejected options as completely useless.`],
+example: {label: `Model answer`, prompt: `Part 2. Situation: A small company wants its twelve new employees to get to know each other. Three activities are suggested: a weekend camping trip, a cooking class, and a quiz evening in a café. Which is the best choice?`,
+text: `What matters most here is that twelve strangers actually talk to each other, so I’d recommend the cooking class.
+
+The main advantage is that people have to work together. If you’re chopping vegetables with someone you’ve never met, you soon start chatting, and it doesn’t feel forced. On top of that, everyone eats the result at the end, which gives them a second chance to talk, this time sitting down. Admittedly, not everybody can cook, but that may even help, because a burnt pancake is a good way to start a conversation.
+
+The camping trip would probably create stronger friendships, since people would spend two whole days together. However, it asks a lot of new staff. Some have children, and others simply wouldn’t feel comfortable sharing a tent with colleagues after one week.
+
+As for the quiz, it’s far easier to organise than the other two. The trouble is that in a quiz, the two people who know the answers do most of the talking, while the rest just listen.
+
+So although the cooking class isn’t the cheapest idea, it’s the one where nobody can hide in a corner. That’s why I’d go for it.`,
+think: `The first sentence sets a standard: people must talk. Every option is then judged by it. “Admittedly…, but…” turns a weakness into a strength. The camping trip and the quiz both get a fair advantage before the problem, and the ending goes back to the standard.`},
+practice: [
+{text: `**From learners’ answers**
+
+(1) “Although the train is slower, but it is safer.”
+
+(2) “Admittedly, the flat is small. Next, I will talk about the house.”
+
+(3) “The online course is not nearly as good than the evening class.”`, qs: [
+[`How should sentence 1 be corrected?`, `Although the train is slower, it is safer. | One linking word is enough.`, `Although the train is slower, however it is safer. | This still has two linking words.`, `Despite the train is slower, it is safer. | “Despite” is followed by a noun or -ing.`, `But the train is slower, although is safer. | The second part has no subject.`],
+[`What is missing in 2?`, `An answer to the weakness | The listener now thinks the flat is a bad choice.`, `A second weakness of the flat, to be completely fair to everyone | One is enough, if you answer it.`, `An apology | There is no need for one.`, `The word “but” after “admittedly,” in the same place | “Admittedly” starts the concession; “but” comes after it.`],
+[`Which word is wrong in 3?`, `than | “Not nearly as good” goes with “as”.`, `nearly | “Not nearly as” is a correct phrase.`, `good | The adjective is correct after “as”.`, `online | The course is online.`]]},
+{text: `**Situation:** A village has money for one project: a library, a football pitch, or a bridge that makes the way to school shorter.
+
+“I’d build the bridge. (4) ____. Admittedly, a pitch would bring young people together, (5) ____. As for the library, (6) ____.”`, qs: [
+[`Which sentence sets a standard for (4)?`, `What matters most is the project that people need every day | All three can now be judged by it.`, `Bridges are made of wood, stone, steel or concrete | It is a fact, not a standard.`, `I have crossed a lot of bridges in my life | It does not help us to choose.`, `There are three projects | It only repeats the task.`],
+[`Which ending fits (5)?`, `but it would be empty during school hours | It answers the concession, using the same standard.`, `and it would also be good for their health and their friendships | This supports the pitch even more.`, `although but it is expensive | Two linking words, and no clear idea.`, `so I’d build the pitch | This changes the choice.`],
+[`Which ending fits (6)?`, `if it were built, children would still have a long walk to it | It compares the library with the bridge.`, `nobody reads books today | It is unfair and too general.`, `it is a building with many books that people can borrow for free | It describes the library but does not judge it.`, `I have nothing to say about it | Both other options need a reason.`]]}],
+taskLabel: `1 minute to prepare, up to 3 minutes to speak`, task: `Situation: A university wants to help first-year students who feel homesick. Three ideas are suggested: a weekly dinner, a partner from the third year, and a free counselling service. Which is the best choice?`,
+check: [`You say what matters most before you choose`, `One weakness is admitted and answered`, `The other two are compared, not only criticised`]},
+
+{id: 's-develop', band: 'B2', title: `Part 3: develop every point`,
+seen: `In the marking guide, as we read it, listing ideas belongs to the lower scores, and relevant details and examples belong to the higher ones.`,
+learn: `At B1, a point is an idea, a reason and an example. At B2, add the **result or the wider meaning**: “As a result…”, “This means that…”, “That matters because…”
+
+Use **different kinds of support**: a personal example, something many people do, a comparison, or a cause and effect. Three personal stories in a row sound less convincing.
+
+Connect the points to each other: “**Closely linked to this is…**”, “**Quite apart from the cost, …**” The talk then sounds like one argument, not three short answers.`,
+steps: [`Put the points in an order that makes sense.`, `Choose a different kind of support for each.`, `After each example, say what it shows.`, `Link the next point to the last one.`],
+traps: [`An example with no conclusion.`, `Inventing percentages and studies.`, `One long point, and then no time for the others.`],
+example: {label: `Model answer`, prompt: `Part 3. Topic: Working from home has benefits for employees. Mind map: saving time / family / comfort / (your own idea).`,
+text: `I’d like to look at why many employees want to work from home, and I’ll concentrate on three benefits: time, family life and, something that isn’t on the map, a wider choice of jobs.
+
+The most obvious benefit is time. In a big city, it’s quite normal to spend an hour on a motorbike in each direction. If you work at home three days a week, you get about six hours back. That’s almost a whole working day, and people can use it to sleep, study or exercise.
+
+Closely linked to this is family life. My sister works for a software company, and since she started working at home, she’s been able to have lunch with her daughter. It sounds like a small thing, but it means that she no longer feels she has to choose between her job and her child.
+
+The last benefit is one that people often forget. When the office doesn’t matter, neither does the address. Someone in a small town can apply for a position that used to be open only to people in the capital. As a result, talented people don’t have to leave home to have a career, and that’s good for their towns as well.
+
+To sum up, working from home gives people time, makes family life easier and opens more doors. It won’t suit every job, of course, but where it’s possible, I think employees gain a great deal.`,
+think: `Each point uses a different kind of support: a simple calculation, a personal example, and a cause with its effect. Each ends with what it shows: “almost a whole working day”, “it means that…”, “as a result”. “Closely linked to this” ties points one and two together.`},
+practice: [
+{text: `**One point from a talk about community gardens**
+
+(1) Community gardens bring neighbours together. (2) In most blocks of flats, people hardly know who lives next door. (3) When they share a garden, they have a reason to meet and something to talk about. (4) In my aunt’s street, for example, two families who had never spoken now look after each other’s children. (5) ____`, qs: [
+[`What does sentence 2 do?`, `It gives the background that makes the point matter | We now see the problem that the garden solves.`, `It gives the example | The example is in sentence 4.`, `It introduces a completely different benefit of gardens | It is about the same point.`, `It closes the talk | The point has only just begun.`],
+[`Which sentence fits best at (5)?`, `So a few vegetables can turn strangers into friends. | It says what the example shows.`, `My aunt is fifty-two and works in a hospital near the river. | It is a detail with no purpose.`, `Scientists say that 93% of gardens make friends. | Do not invent numbers.`, `In my uncle’s street there is also a garden. | It is a second example with no conclusion.`],
+[`The next point is “fresh food”. Which link is best?`, `Quite apart from the friendships, people also eat better. | It closes one point and opens the next.`, `Firstly, fresh food. | This is the second point.`, `However, fresh food is also a benefit. | “However” shows a contrast, and there is none.`, `Number two on the mind map that I have here is fresh food. | It reads the map aloud.`]]},
+{text: `**Plan for a talk: “Museums are useful for a city”**
+
+Point 1: tourists – my trip to Hoi An
+
+Point 2: education – my school trip in 2015
+
+Point 3: own idea – my visit last week`, qs: [
+[`What is the weakness of this plan?`, `All three points use personal trips as support | Use different kinds of support.`, `It has too few points | Three is enough.`, `There is an own idea in it, which is not allowed in the exam | It is allowed.`, `The topic is missing | It is in the title.`],
+[`Which support would be better for point 1?`, `Visitors who stay longer also pay for hotels and meals | It is cause and effect, and it fits a city.`, `I took many beautiful photos when I was there | It is still a personal trip.`, `Tourists are people who travel to other places for pleasure | It is a definition.`, `I like tourists | It does not support the point.`],
+[`Which is a real own idea for point 3?`, `Old buildings are saved when they become museums | It is new, and it is good for the city.`, `Museums teach children about history | This is point 2.`, `My visit last week was pleasant because it was raining outside | It is an event, not a benefit for the city.`, `Foreign visitors spend money | This is point 1.`]]}],
+taskLabel: `1 minute to prepare, 3 minutes to speak`, task: `Topic: Learning to manage money early is important for young people. Mind map: independence / avoiding debt / planning for the future / (your own idea).`,
+check: [`Three points with three different kinds of support`, `Every example ends with what it shows`, `The points are linked to each other`, `No invented numbers`]},
+
+{id: 's-why', band: 'B2', title: `Part 3 questions: causes, effects, solutions`,
+seen: `A university guide shows questions about problems, “should” and government policy. In the published plan, the second question is aimed at B2.`,
+learn: `After the easy question come questions about **people and society**: Why does this happen? What are the effects? What should be done? Speak about groups: **many young people, parents, local authorities**.
+
+**Cause:** “One reason is that…”, “This is largely **due to**…” **Effect:** “This **leads to**…”, “As a consequence, …” **Solution:** “One thing the city **could** do is…”, “Parents **should be encouraged to**…”
+
+One cause explained well is better than four causes named. Say **how** the cause works, step by step.`,
+steps: [`Decide: cause, effect or solution?`, `Give one main idea about a group of people.`, `Explain how it works, step by step.`, `Add a limit or a short ending.`],
+traps: [`Giving solutions when the question asks for causes.`, `“Due to people are busy”: say “because people are busy”.`, `“The government should solve this problem”, with no idea how.`],
+example: {label: `Model answer`, prompt: `Part 3. Your talk was about the benefits of public transport. Question: Why do so many people still prefer to use their own vehicle?`,
+text: `I think the main reason is that public transport isn’t reliable enough yet. If your bus is twenty minutes late once, that’s annoying, but if you can never be sure, you can’t plan your morning. So people buy a motorbike, and once they’ve paid for it, they use it for everything, even a trip to the corner shop. Then there are fewer passengers, and the bus company runs fewer buses, which makes the problem worse. Of course, comfort plays a part too, but if the buses came every five minutes, I’m sure a lot of people would change their minds.`,
+think: `The question asks “why”, and the whole answer is about causes. One cause is followed step by step: late buses, a motorbike, fewer passengers, fewer buses. “Of course, comfort plays a part too” shows that the speaker knows it is not the only cause.`},
+practice: [
+{text: `**Question:** “What are the effects of spending too much time on social media?”
+
+**A:** People should turn off their phones at night, and schools should teach them how.
+
+**B:** One effect is that people compare themselves with others all the time. They only see the best moments of other people’s lives, so their own life begins to look dull, and that can make them unhappy.
+
+**C:** There are effects on health, eyes, sleep, friends, study, money and time.`, qs: [
+[`Which answer is best?`, `B | One effect is explained step by step.`, `A | It gives solutions, not effects.`, `C | It lists seven things and explains none.`, `A and C together | A would still be off the question.`],
+[`How does B show the steps?`, `With “so” and “that can make them” | They show one thing leading to another.`, `With numbers and a study from a university | There are no numbers in B.`, `By telling a story from the speaker’s own childhood | B speaks about people in general.`, `By repeating “one effect” | It is said only once.`],
+[`How could C be improved quickly?`, `Keep one effect and explain it | Depth is better than a list.`, `Add three more effects to make the answer longer | The list would only grow.`, `Say the list more slowly and with more feeling | The content is still a list.`, `Begin with “In my opinion” | This does not develop anything.`]]},
+{text: `**From learners’ answers**
+
+(4) “Many children are overweight due to they eat too much sugar.”
+
+(5) “The government should solve the traffic problem.”
+
+(6) “This leads that young people leave the village.”`, qs: [
+[`How should 4 be corrected?`, `…because they eat too much sugar. | “Because” is followed by a full clause.`, `…because of they eat too much sugar. | “Because of” is followed by a noun.`, `…due to eat too much sugar. | “Due to” is followed by a noun or -ing.`, `…due they eat too much sugar. | “Due” cannot stand alone here.`],
+[`Which addition helps 5 most?`, `For example, it could make buses free before 7 a.m. | It says exactly what could be done.`, `The traffic problem is a very serious problem that we must solve now. | It repeats the problem.`, `The government is responsible for everything. | It gives no idea how.`, `I hate traffic. | It is a feeling, not a solution.`],
+[`How should 6 be corrected?`, `This leads young people to leave the village. | “Lead somebody to do something”.`, `This leads to young people leave the village. | After “to” you need “leaving”.`, `This is lead young people leave the village. | The verb forms are wrong.`, `This leads for young people to leaving the village. | “Lead” does not take “for” here.`]]}],
+taskLabel: `No preparation, about 40 seconds each`, task: `Your talk was about the benefits of city life. Answer: (1) Why do young people move to big cities? (2) What effect does this have on the villages they leave? (3) What could be done to keep young people in the countryside?`,
+check: [`You gave a cause, then an effect, then a solution`, `Each idea is explained in two or three steps`, `The solution says who does what`]},
+
+{id: 's-flow', band: 'B2', title: `Keep talking: rephrase and correct`,
+seen: `In the marking guide, as we read it, short hesitation and some self-correction still belong to good scores. The phrases are study advice.`,
+learn: `Fluent does not mean fast. It means **long stretches without broken sentences**. Pause **between ideas**, not in the middle of a phrase.
+
+Buy time with something **useful**: say the question again in other words (“Whether rich people are happier… well, …”), or say what kind of answer is coming (“There are two sides to this.”).
+
+If a sentence goes wrong, **change direction**: “**What I mean is…**”, “**Or rather, …**”, “**Let me put it another way.**” If you do not know the exact word, use a wider one: “a skin problem” for “eczema”.`,
+steps: [`Start with a short, easy sentence.`, `Pause after an idea, and breathe.`, `Correct a mistake only if it changes the meaning or takes one second.`, `Record yourself and count the long silences.`],
+traps: [`The same filler ten times: “you know”, “like”, “actually”.`, `Correcting every small thing.`, `Speaking faster when you are nervous.`],
+example: {label: `Model answer`, prompt: `Part 3. Question: Do you think money makes people happier?`,
+text: `Whether money makes people happier… well, there are two sides to this. If you’re worried about the rent, then yes, more money would take away a lot of stress. But above a certain point I don’t think it changes much. My old boss, for instance, was extremely wealthy, and he was always… how shall I put it… he could never switch off. He’d answer emails at his son’s birthday party. So money can remove problems, or rather, it can remove some problems, but it doesn’t give you the time to enjoy your life.`,
+think: `Repeating the question and “there are two sides to this” give the speaker several seconds, and both are useful to the listener. The speaker does not find “workaholic”, so “he could never switch off” does the job. “Or rather” makes the idea more exact.`},
+practice: [
+{text: `**Three ways to say the same thing** ( / = a pause )
+
+**A:** I think that / cities are noisy / but / people stay there / because of the / jobs.
+
+**B:** I think / that cities are / noisy but people / stay there because / of the jobs.
+
+**C:** I think cities are noisy, / but people stay there because of the jobs.`, qs: [
+[`Which is the easiest to follow?`, `C | The pause comes between two ideas.`, `A | There are pauses before “but” and “jobs” that break the phrases.`, `B | The pauses cut phrases such as “are noisy”.`, `All three are the same | The words are the same, but the pauses are not.`],
+[`What should the speaker of B practise?`, `Saying groups of words that belong together | “Because of the jobs” is one group.`, `Speaking with no pauses at all for a whole minute | Pauses between ideas help.`, `Using shorter words, such as “big” and “bad” | The words are not the problem.`, `Speaking louder | The problem is where the pauses come.`],
+[`Where would a pause be worst in “My brother works in a hospital, so he’s often tired”?`, `between “a” and “hospital” | These two words belong together.`, `after “hospital” | This is a natural place.`, `before “so” | It is the same natural place.`, `after “tired” | The sentence ends here.`]]},
+{text: `**Difficult moments**
+
+(4) You say, “Most people can’t afford a house,” but you meant “many young people”.
+
+(5) You do not know the word “landlord”.
+
+(6) The question is “Is competition good for children?” and your mind is empty.`, qs: [
+[`What is best in 4?`, `“…or rather, many young people can’t.” | It makes the idea exact without stopping.`, `“Sorry, that was wrong. Please forget my last answer.” | There is no need to apologise.`, `Say nothing about it, although the meaning is now different | Here the correction matters.`, `Start the whole talk again from the beginning | One phrase is enough.`],
+[`What is best in 5?`, `“the person who owns the flat” | The listener understands at once.`, `Stop and try to remember the word for ten seconds | The silence costs more than the word.`, `Use the Vietnamese word and continue | The listener may not know it.`, `“the house man” | This is not clear.`],
+[`What is best in 6?`, `“Whether competition helps children… I’d say it depends on the age.” | It buys time and begins the answer.`, `“You know, like, actually, it’s, like, you know…” | These words give nothing to the listener.`, `“This is a very interesting and very important question for all of us today.” | It is long and empty.`, `“No comment.” | You should try to answer.`]]}],
+taskLabel: `The same answer three times: 90, 60, 45 seconds`, task: `Answer this question in 90 seconds: Is it better to live near your family or to live far away? Then give the same answer in 60 seconds, and again in 45. Keep the main ideas each time.`,
+check: [`You pause between ideas, not inside phrases`, `No filler more than twice`, `The third version is clear, not only fast`]},
+
+{id: 's-stress', band: 'B2', title: `Sentence stress and linking`,
+seen: `The published marking guide names stress and intonation as well as single sounds. The exercises are our own.`,
+learn: `In Vietnamese every syllable has about the same weight. In English some words are **strong** and the others are short and quick. Stress the **words that carry meaning**: nouns, main verbs, adjectives, adverbs, “not”.
+
+Small words are weak: **to, of, a, the, and, can, was**. “I can **SWIM**” (weak “can”), but “I **CAN’T SWIM**”. If you stress “can”, people may hear “can’t”.
+
+**Link** a final consonant to a vowel that follows: “pick‿it‿up”, “an‿hour‿ago”. This also helps you to keep the final sound.`,
+steps: [`Mark the three or four strongest words in a sentence.`, `Say only those words, with a steady beat.`, `Add the small words, keeping the same beat.`, `Link consonant to vowel.`],
+traps: [`Stressing every word.`, `Dropping small words completely. They are weak, not gone.`, `Linking so much that final sounds disappear.`],
+example: {label: `Model text to read aloud`, prompt: `Read this aloud. Stress the words in bold, and say the other words quickly.`,
+text: `I’d **recommend** the **evening** class. It’s **not** the **cheapest** option, but the **teacher** is **excellent**, and you can **practise** with **other** people. An **online** course is **easy** to **start**, but it’s even **easier** to **give** it **up**.`,
+think: `The strong words alone tell the message: recommend, evening, not cheapest, teacher excellent. “Can” is weak in “you can practise”. Link “it’s‿even”, “an‿online”, “give‿it‿up”.`},
+practice: [
+{text: `**Sentences to say**
+
+(1) “The best thing to do is to talk to your teacher.”
+
+(2) “She can drive, but she can’t park.”
+
+(3) “I lived in Hue for a year.”`, qs: [
+[`Which words are normally strong in 1?`, `best, thing, talk, teacher | They carry the message.`, `the, to, is, to, to, your | These are the small, weak words.`, `every word | Then nothing stands out.`, `only “is” | It carries little meaning here.`],
+[`How should “can” and “can’t” sound in 2?`, `“can” weak, “can’t” strong | The stress helps the listener to hear the difference.`, `“can” strong, “can’t” weak | The listener may hear the opposite.`, `both weak and very short, so that they sound exactly the same | The meaning would be lost.`, `both silent | Small words never disappear.`],
+[`Which words in 3 link together?`, `lived‿in | A final consonant meets a vowel.`, `I‿lived | “Lived” begins with a consonant.`, `Hue‿for | “For” begins with a consonant.`, `a‿year | “Year” begins with a consonant sound.`]]},
+{text: `**What went wrong?**
+
+(4) A learner says each word with the same strength, like a list.
+
+(5) A learner says, “I want go beach,” because small words are “weak”.
+
+(6) A learner says “pick it up” as “pi’ i’ uh”.`, qs: [
+[`What should the learner in 4 do first?`, `Choose the key words and make them longer and louder | The others become shorter by themselves.`, `Speak faster from the beginning to the end of every sentence | Every word would still be equal.`, `Pause after every word | This makes the list effect stronger.`, `Use more small words | The number of words is not the problem.`],
+[`What is the mistake in 5?`, `Weak words were left out | Say “I want to go to the beach”, with quick “to” and “the”.`, `Strong words were left out | “Want”, “go” and “beach” are there.`, `The stress is on the wrong syllable of “beach” | “Beach” has only one syllable.`, `The words are linked too much | The problem is missing words.`],
+[`How can the learner in 6 keep the final sounds?`, `Move each one to the next word: “pi-ki-tup” | Linking keeps the consonant alive.`, `Leave them out, because native speakers never say them | They link them; they do not drop them.`, `Add a vowel after each one: “pick-uh it-uh up-uh” | This adds syllables that do not exist.`, `Use a different verb, such as “take” | The same sounds return in other phrases.`]]}],
+taskLabel: `Record about 2 minutes`, task: `Read the model text aloud twice: first with a clap on every strong word, then without clapping. After that, record your own advice to a friend about the best way to learn English, with the same rhythm.`,
+check: [`You can hear three or four strong words in each sentence`, `“Can” is weak and “can’t” is strong`, `Final sounds are linked, not lost`]},
+
+{id: 's-abstract', band: 'C1', title: `Part 1: make a small question interesting`,
+seen: `Part 1 questions stay simple at every level, so the C1 part is only in your answer. The advice is ours.`,
+learn: `At C1 you do not need a longer answer. You need a more **precise** one: a clear position, an exact detail and a **closing remark** that says something new.
+
+**Qualify:** “**on the whole**”, “**more often than not**”, “**up to a point**”. **Stress one thing:** “**What** I value most **is**…”, “**It’s** the silence **that** I miss.” **Close:** “…, **which probably says more about me than about the city**.”
+
+Keep the tone **natural**. Part 1 is conversation. “Moreover” and “in conclusion” sound like an essay.`,
+steps: [`Take a position, with a limit if you need one.`, `Support it with one exact detail.`, `Close with a remark that the listener did not expect.`],
+traps: [`Rare words that do not fit a conversation.`, `A closing remark that only repeats the first sentence.`, `“What I like it is…”: say “What I like is…”`],
+example: {label: `Model answer`, prompt: `Part 1. Let’s talk about your daily journey. Do you enjoy your journey to work or school?`,
+text: `On the whole I do, which surprises people, because it takes fifty minutes. What I enjoy isn’t the traffic, obviously; it’s the fact that nobody can ask me for anything. I’ve listened to entire novels on that bus. In fact, when I was offered a job five minutes from my flat last year, one of the things that put me off was losing that time. I suppose it’s the only part of the day that really belongs to me.`,
+think: `“On the whole” limits the claim. “What I enjoy isn’t…; it’s…” puts the stress on one idea. The job offer is an exact detail that proves it, and the last sentence explains the real reason instead of repeating the first. The words themselves are simple.`},
+practice: [
+{text: `**Question:** “Do you like living near your family?”
+
+**A:** I do, up to a point. My mother lives two floors below us, so there’s always soup when one of us is ill, but there’s also always an opinion about the curtains. What I’ve learnt is to lock the door, and to open it quickly when she rings.
+
+**B:** Moreover, living in close proximity to one’s relatives is of paramount importance. In conclusion, it is highly beneficial.
+
+**C:** Yes, I like it very much, because I love my family, and my family loves me.`, qs: [
+[`Why is A the strongest?`, `It takes a limited position and proves it with exact details | The soup and the curtains show both sides.`, `It uses the rarest words of the three | Its words are simple.`, `It does not take a position | “Up to a point” is a position.`, `It tells the listener everything about the speaker’s mother and her flat | It chooses two details.`],
+[`What is the problem with B?`, `The style is an essay’s, and nothing in it is personal | Part 1 is a conversation about you.`, `The grammar is wrong in both sentences | The grammar is correct.`, `It says that families are not important | It says the opposite.`, `It is too informal | It is much too formal.`],
+[`Which closing remark would improve C?`, `Though I suspect we love each other more with a street between us. | It adds a new and personal idea.`, `So that is why I like living near my family very much indeed. | It repeats the first sentence.`, `Families are found in every country. | It is a general fact.`, `Thank you for your question. | It adds nothing.`]]},
+{text: `**From learners’ answers**
+
+(4) “What I like it is the quiet.”
+
+(5) “It’s the people who makes this town special.”
+
+(6) “I always, never, ever eat breakfast at home.” (The learner does eat at home on some days.)`, qs: [
+[`How should 4 be corrected?`, `What I like is the quiet. | “What” already means “the thing that”.`, `What do I like is the quiet. | This is not a question.`, `That I like is the quiet. | “What” is needed.`, `What I like it, the quiet. | “It” is still extra, and the verb is missing.`],
+[`How should 5 be corrected?`, `It’s the people who make this town special. | The verb agrees with “people”.`, `They’re the people who makes this town special. | The verb is still singular.`, `It’s the people make this town special. | “Who” or “that” is needed here.`, `It’s the people which make this town special. | For people, use “who” or “that”.`],
+[`Which phrase fits the truth in 6?`, `More often than not, I skip breakfast. | It means “usually”, and it leaves room for exceptions.`, `I have never eaten breakfast at home in my whole life. | This is not true.`, `Without exception, I skip breakfast. | There are exceptions.`, `I skip breakfast no matter what happens at home or at work. | This allows no exceptions either.`]]}],
+taskLabel: `About 30 seconds for each answer`, task: `(1) What kind of weather do you like? (2) Do you keep old things? (3) Is there a sound that reminds you of your childhood?`,
+check: [`A position with an honest limit`, `One detail that only you could give`, `The closing remark says something new`, `It still sounds like conversation`]},
+
+{id: 's-standards', band: 'C1', title: `Part 2: judge all three by the same standards`,
+seen: `The task does not change at C1. Using the same two standards for all three options is study advice.`,
+learn: `A strong C1 answer is an **argument**, not a list. Name **two standards** that the situation itself demands, then judge **every** option by both.
+
+“**Two things seem to me decisive here: … and …**” “**On both counts, …**” “**It does well on the first, but falls short on the second.**”
+
+Then answer the **strongest objection** to your choice: “**You could argue that…, and that’s a fair point. Even so, …**” You may also add a condition: “**provided that** someone checks it every week”.`,
+steps: [`In the preparation minute, write two standards and give each option + or –.`, `Name the standards and your choice.`, `Judge your choice, then the other two, by both.`, `Raise the strongest objection and answer it.`],
+traps: [`Standards that fit any situation, such as “good” and “cheap”.`, `Judging one option by price and another by fun.`, `An objection that nobody would make.`],
+example: {label: `Model answer`, prompt: `Part 2. Situation: Your town wants to reduce the amount of plastic that people throw away. Three measures are suggested: a tax on plastic bags, lessons in schools, and free water points in the streets. Which is the best choice?`,
+text: `Two things seem to me decisive here: how soon the measure would change people’s behaviour, and whether the change would last once the town stopped talking about it. On both counts, I’d choose the tax on plastic bags.
+
+It works fast because it reaches people at the exact moment they make the decision. You’re standing at the till, you’re asked to pay a little extra, and you remember the bag you’ve got at home. And it lasts, because the reminder comes back every time you shop.
+
+The lessons do well on the second count. Children who grow up caring about waste may well care for life. But the effect is slow; we’d be waiting ten years for today’s pupils to do the family shopping.
+
+With the water points it’s the other way round. They’d be popular from the first week, particularly in summer, but they deal with one kind of plastic only, and they’re useful just as long as somebody keeps them clean. I’m not convinced that would still be happening in three years.
+
+Now, you could argue that a tax hits poorer families hardest, and that’s a fair point. Even so, nobody has to pay it: a cloth bag solves the problem, and the town could give one to every household on the first day.
+
+So, provided that it starts with those free bags, the tax is the only one of the three that is both quick and lasting.`,
+think: `The standards come from the situation: a town that wants less waste, now and later. Each option is judged by both, and “with the water points it’s the other way round” makes the comparison easy to hear. The objection is a serious one, and the answer to it becomes a condition in the last sentence.`},
+practice: [
+{text: `**Situation:** A hospital wants to make waiting less stressful for patients. Options: a screen that shows the waiting time, a small garden, volunteers who talk to people.
+
+**Notes of learner A:** standards: reaches every patient / works on a busy day
+
+**Notes of learner B:** standards: nice / not expensive`, qs: [
+[`Why are A’s standards better?`, `They come from this situation | A hospital is busy, and all kinds of patients are waiting.`, `They are longer and use more difficult words | Length is not the point.`, `They show that money never matters in any decision like this | They do not say this.`, `They can be used for any topic | That is true of B’s standards.`],
+[`By A’s standards, what can be said against the garden?`, `Patients who cannot walk would hardly use it | It does not reach everyone.`, `Gardens are usually green and pleasant places to sit in | This is not against it, and it uses no standard.`, `The garden is more boring than a screen with films | “Boring” is not one of A’s standards.`, `The speaker has never liked gardens | A personal taste is not a standard.`],
+[`Learner A chooses the screen. Which objection is the strongest?`, `A patient who sees “three hours” may feel worse. | It attacks the aim itself: less stress.`, `Some people prefer blue screens to black ones. | It is a small matter.`, `Screens were invented a long time ago in another country. | It is not an objection.`, `The garden is also a good idea, and so are the volunteers. | It says nothing against the screen.`]]},
+{text: `**Parts of an answer**
+
+“(4) ____: how many people it helps, and how long it lasts. The concert (5) ____, but falls short on the second: by Monday it’s over. (6) ____ that a playground needs repairs, and that’s a fair point. Even so, children would use it every day for years.”`, qs: [
+[`Which words fit gap 4?`, `Two things seem to me decisive | They name the standards.`, `There are two options | The options are the concert and the playground, not these.`, `To sum up my whole talk | The argument is just beginning.`, `I have two questions for you | The speaker is not asking.`],
+[`Which words fit gap 5?`, `does well on the first | “But falls short on the second” completes the contrast.`, `falls short on both counts | Then “but” would make no sense.`, `is the first | It is not about order.`, `does well on both counts | The next words say that it does not.`],
+[`Which words fit gap 6?`, `You could argue | They introduce an objection fairly.`, `It is completely wrong | The speaker then says it is a fair point.`, `Provided | This gives a condition, not an objection.`, `I’d recommend | This gives a choice.`]]}],
+taskLabel: `1 minute to prepare, up to 3 minutes to speak`, task: `Situation: A newspaper that is losing readers can afford one change: a free website, a weekend magazine with longer stories, or a phone app with short videos. Which is the best choice?`,
+check: [`Two standards that come from the situation`, `All three options are judged by both`, `The strongest objection is raised and answered`]},
+
+{id: 's-complex', band: 'C1', title: `Part 3: a complex talk with a real ending`,
+seen: `In the marking guide, as we read it, the highest scores mention ideas developed in depth, a tight structure and a suitable conclusion.`,
+learn: `Give your talk **one controlling idea**, and let every point serve it. “Travel has three benefits” is a list. “Travel is worth it **because it makes us uncomfortable**” is an idea.
+
+Order the points so that they **grow**: from the obvious to the surprising, or from one person to all of society. Use turns that show the relation: “**That alone would be reason enough, but…**”, “**What is less often noticed is…**”
+
+**The ending** should answer “So what?” Return to the controlling idea, add a limit or a consequence, and **stop**. Do not list your points again.`,
+steps: [`Find the idea that connects the points in the map.`, `Order the points so that the strongest comes last.`, `Write the last sentence during the preparation minute.`, `Keep one thing from the opening and return to it at the end.`],
+traps: [`A controlling idea that is announced and then forgotten.`, `“In conclusion” followed by the same list.`, `Long sentences that you cannot finish.`],
+example: {label: `Model answer`, prompt: `Part 3. Topic: Learning about the past is important. Mind map: understanding the present / avoiding mistakes / identity / (your own idea).`,
+text: `When people defend the study of history, they usually say that it teaches us facts. I’d like to suggest that it does something more useful: it teaches us to doubt what seems natural.
+
+Take the world around us. We tend to think that the way we live now is simply the way things are. Then you find out that your grandparents’ street had no electricity, or that weekends are a fairly recent invention, and suddenly the present looks less like nature and more like a set of decisions. That alone would be reason enough to open a history book.
+
+It also bears on the idea of avoiding mistakes. I don’t believe that history repeats itself neatly, so it can’t give us instructions. What it can do is make us suspicious. Once you’ve read about a few projects that everybody was sure would work, you ask better questions about the next one.
+
+What is less often noticed is what this does for identity. We’re inclined to treat our traditions as if they’d always existed. My family, for example, was very proud of an old recipe, until an aunt admitted that she’d found it in a magazine in 1985. Oddly enough, we like it even more now. Knowing where something really comes from doesn’t destroy it; it allows you to choose it.
+
+So I’d say that the past matters, not because it tells us what to do, but because it shows us that things could have been different. And if they could have been different then, they can be different now. That, for me, is worth more than any number of dates.`,
+think: `One idea, doubting what seems natural, runs through all three points, and the points grow from the street to the family to the future. The links show relations: “It also bears on…”, “What is less often noticed…” The ending does not list the points again; it draws a consequence, and “any number of dates” returns to the “facts” of the opening.`},
+practice: [
+{text: `**Topic:** Silence is valuable in modern life. **Mind map:** better concentration / health / listening to others / (your own idea)
+
+**Four openings**
+
+**A:** Silence has three benefits: concentration, health and listening.
+
+**B:** We usually think of silence as something missing. I’d like to argue that it’s something we have to make.
+
+**C:** Nowadays, in our modern society, silence is a very hot topic all over the world.
+
+**D:** I don’t like noise, and my neighbour has a dog.`, qs: [
+[`Which opening gives a controlling idea?`, `B | Every point can now show how silence is made, and why.`, `A | It is a clear list, but there is no idea that connects it.`, `C | It would fit any topic.`, `D | It is an example with no idea yet.`],
+[`Which order grows best?`, `concentration, health, listening to others | It moves from my work to my body to other people.`, `listening to others, listening to music, listening to the teacher, concentration | Two of these are not on the map, and they overlap.`, `any order, because the listener cannot see it | The listener hears whether it grows.`, `all three at the same time | They would not be developed.`],
+[`Which ending fits opening B?`, `So if we want silence, we’ll have to plan it, as we plan a meal. | It returns to “something we have to make”.`, `In conclusion, silence is good for concentration, good for health and good for listening. | It is only the list.`, `Another important benefit of silence is that it is completely free of charge. | It starts a new point.`, `That’s everything on the map. | It stops, but it does not end the argument.`]]},
+{text: `**Parts of a talk about failure**
+
+(4) “Failure shows you what doesn’t work. ____, but it also shows other people that you dared to try.”
+
+(5) “____ is how kind people become after they’ve failed themselves.”
+
+(6) The speaker has 30 seconds left. The ending in the notes is: “not the opposite of success – the price of it”.`, qs: [
+[`Which words fit gap 4?`, `That alone would be useful | They accept the first idea and lead to a bigger one.`, `That is completely wrong | The speaker does not reject the first idea.`, `For example, a test | After an example, “but it also” does not follow.`, `In conclusion | The argument is still growing.`],
+[`Which words fit gap 5?`, `What is less often noticed | They start a surprising point, and the grammar fits “is how…”.`, `Less people notice it | Then the sentence has two main verbs.`, `Secondly | An adverb cannot be the subject of “is”.`, `Not noticing | The meaning would be different and unclear.`],
+[`What should the speaker in 6 do?`, `Finish the point and say the prepared ending calmly | This is why the last sentence was written first.`, `Add one more example, because examples always make a talk better | There would be no time for the ending.`, `Leave out the ending, because the listener already knows the topic | The ending gives the talk its meaning.`, `Read the notes aloud exactly as they are | Notes are not sentences.`]]}],
+taskLabel: `1 minute to prepare, 3 minutes to speak`, task: `Topic: Small habits can change a person’s life. Mind map: health / relationships / learning / (your own idea).`,
+check: [`One controlling idea that you can say in one sentence`, `The points grow and do not repeat`, `The ending answers “So what?”`]},
+
+{id: 's-careful', band: 'C1', title: `Part 3 questions: careful claims`,
+seen: `In the published plan, the last follow-up question is aimed at C1. We have seen few real ones, so the question types here are partly our guess.`,
+learn: `The hardest question is often about **values, causes or the future**. Nobody expects you to know the answer. Show that you can **think aloud** in an orderly way.
+
+Match your words to how **sure** you are: “is **bound to**” (certain), “may **well**” (likely), “I **doubt** whether” (unlikely), “it’s **hard to say**, but…”. “Everyone will…” is easy to attack.
+
+**Divide the question** if it is too big: “It depends on what we mean by…”, “I’d separate two things here.” Then take a position. An answer that only says “it depends” is not finished.`,
+steps: [`Ask yourself: values, causes or the future?`, `Divide the question, or define one word in it.`, `Take a position, exactly as strong as your reasons.`, `Give the other side one sentence, and close.`],
+traps: [`So many “maybe”s that no opinion is left.`, `“The technology will absolutely replace all teachers.”`, `Defining a word and then not using the definition.`],
+example: {label: `Model answer`, prompt: `Part 3. Your talk was about the benefits of technology in education. Question: To what extent will teachers still be needed in the future?`,
+text: `I think it depends on what we mean by teaching, so I’d separate two things. If teaching means explaining a rule and checking the answers, machines are bound to take over a good deal of it, and in some places they already have. But there’s another side, which is noticing that the quiet boy in the corner has stopped trying, and knowing what to say to him. I doubt whether a program will do that well any time soon, and even if it did, I’m not sure he’d care in the same way, because part of what helps is that a real person has taken the trouble. So my guess is that there may well be fewer teachers, but the ones who remain will matter more, not less.`,
+think: `The big question is divided in two, and each half gets its own level of certainty: “bound to”, “I doubt whether”, “may well”. “Even if it did” meets an objection before anyone raises it. The last sentence takes a clear position, so the answer does not stop at “it depends”.`},
+practice: [
+{text: `**Question:** “Will people still read printed books in fifty years?”
+
+**A:** It’s hard to say. Maybe yes, maybe no. It depends on many things. Who knows?
+
+**B:** No. In fifty years there will be absolutely no printed books anywhere on earth.
+
+**C:** I suspect they will, though for different reasons. For plain information, paper is bound to lose. But a book is also an object that people give, keep and lend, and that may well survive, rather as candles survived electric light.`, qs: [
+[`What is the weakness of A?`, `It is careful, but it takes no position | The listener learns nothing about the speaker’s view.`, `It is far too certain about the future | It is not certain at all.`, `It answers a question about the past | It is about the future, but it is empty.`, `It uses words that are too formal for the speaking exam | The words are informal.`],
+[`What is the weakness of B?`, `One single book would prove it wrong | The claim is stronger than any reason for it.`, `It does not answer the question that was asked | It answers, with “No”.`, `It is too careful | It is not careful at all.`, `It divides the question into too many small parts | It does not divide it.`],
+[`How does C use certainty?`, `A different level for each half of the question | “Bound to” for information, “may well” for the object.`, `The same level from the first word to the last | The levels change.`, `No certainty, because it is only a comparison with candles | The comparison supports a claim.`, `It avoids the future completely and speaks about electric light | It speaks about both.`]]},
+{text: `**Make the claim fit**
+
+(4) The speaker has strong reasons: “With so many new flats being built, the traffic ____ get worse.”
+
+(5) The speaker thinks it is unlikely: “____ people will give up their cars for this.”
+
+(6) “Is success a matter of luck?” – “____”`, qs: [
+[`Which words fit 4?`, `is bound to | They mean “it is almost certain”.`, `might possibly perhaps | Three weak words hide a strong reason.`, `is bound | “To” is missing before “get”.`, `is unlikely to | This is the opposite meaning.`],
+[`Which words fit 5?`, `I doubt whether | They show that the speaker thinks it is unlikely.`, `I have no doubt that | This means that the speaker is sure.`, `I doubt about | “Doubt” takes no “about” before a clause.`, `There is every chance that | This means that it is likely.`],
+[`Which beginning is best for 6?`, `I’d separate getting a chance from using it. Luck decides the first, work the second. | It divides the question and takes a position.`, `It depends. | It is a start, but there is nothing after it.`, `The dictionary says that success is “the achievement of an aim”, and luck is “chance”. | Definitions alone do not answer.`, `Success is always only hard work and nothing else. | It is easy to attack.`]]}],
+taskLabel: `No preparation, about 1 minute each`, task: `Your talk was about the benefits of living in a multicultural city. Answer: (1) Why are some people afraid of change? (2) Should a city protect its traditions, or let them disappear? (3) Will cities around the world become more and more alike?`,
+check: [`Every question is divided, or one word is defined`, `The level of certainty fits the reasons`, `You never stop at “it depends”`]},
+
+{id: 's-meaning', band: 'C1', title: `Stress and intonation for meaning`,
+seen: `In the marking guide, as we read it, the highest pronunciation scores mention stress and intonation that show meaning. The exercises are our own.`,
+learn: `At C1 your voice should **show the argument**. Move the strongest stress, and the meaning changes: “**I** didn’t say he was late” (someone else did), “I didn’t say **HE** was late” (another person was).
+
+**Contrast:** stress the two words that differ: “It’s not the **price**, it’s the **time**.” **Old and new:** information already mentioned becomes weak; the new word is strong.
+
+**Rising or falling:** the voice usually **falls** when an idea is finished, and stays up or **rises** a little when more is coming: “They’re cheap ↗, they’re quick ↗, and they’re safe ↘.”`,
+steps: [`Find the one word that carries the point of the sentence.`, `Say it longer, higher and clearer.`, `Let words that were already mentioned become weak.`, `Let your voice fall at the end of each finished idea.`],
+traps: [`The same tune for every sentence.`, `Always stressing the last word, even when it is old information.`, `Rising at the end of every statement, so that you sound unsure.`],
+example: {label: `Model text to read aloud`, prompt: `Read this aloud. The strongest word in each part is in bold. ↗ means that your voice stays up, ↘ that it falls.`,
+text: `People say the library is too **small** ↘. I don’t think **size** is the problem ↘. The problem is the **opening** hours ↘. It’s **closed** when students are **free** ↗, and it’s **open** when they’re in **class** ↘. So before we build a **bigger** one ↗, why don’t we try opening **this** one in the **evening** ↘?`,
+think: `“Size” is strong because it is rejected, and “opening” because it replaces it. “Problem” is weak the second time, because it is old information. “Closed – free” and “open – class” are two contrasts. “Bigger” is set against “this”, so the listener hears the argument in the voice as well as in the words.`},
+practice: [
+{text: `**One sentence, different meanings** (the word in capitals is the strongest)
+
+(1) “I thought YOU were cooking tonight.”
+
+(2) “I thought you were cooking TONIGHT.”
+
+(3) “We don’t need more TIME. We need more ____.”`, qs: [
+[`What does the speaker mean in 1?`, `You, and not somebody else | The stress sets “you” against another person.`, `Tonight, and not tomorrow | This is the meaning of sentence 2.`, `Cooking, and not ordering food from a restaurant | Then “cooking” would be the strongest word.`, `The speaker is not sure what dinner is | There is no sign of this.`],
+[`Which situation fits sentence 2?`, `The other person planned to cook tomorrow | “Tonight” is set against another day.`, `Another person is already in the kitchen | This fits sentence 1.`, `They have decided to go to a restaurant instead of cooking | This would put the stress on “cooking”.`, `Nobody is hungry | It has nothing to do with the stress.`],
+[`The new word in 3 is “people”. How should the second sentence sound?`, `“We need more PEOPLE.” | The new word is set against “time”.`, `“We need MORE people.” | “More” was already mentioned.`, `“WE need more people.” | This would compare us with others.`, `“We need more people”, with every word equally weak and flat | The contrast would be lost.`]]},
+{text: `**Parts of a talk**
+
+(4) “The course is short, it’s cheap, and it’s close to home.”
+
+(5) “My sister has a shop. It’s a small shop, but it’s a busy shop.”
+
+(6) A speaker says, “I strongly believe this is the best solution”, with the voice rising at the end.`, qs: [
+[`How should the voice move in 4?`, `up, up, down | It falls only when the list is finished.`, `down, down, up | The ending would sound unfinished.`, `up, up, up | The listener would wait for more.`, `completely flat from beginning to end | The listener could not hear the structure.`],
+[`Which words are strongest in the second sentence of 5?`, `small, busy | “Shop” is old information by then.`, `shop, shop | It is repeated, so it becomes weak.`, `it’s, it’s, a, a | These small words stay weak.`, `but | It links the two; the contrast is in the adjectives.`],
+[`What is the effect in 6?`, `The voice sounds unsure, although the words are strong | A strong claim needs a falling voice.`, `The voice sounds very strong and sure, because it goes up | A rise at the end often sounds like a question.`, `There is no effect, because only words carry meaning | The voice carries meaning too.`, `The speaker sounds angry | A rise alone does not show anger.`]]}],
+taskLabel: `Record about 2 minutes`, task: `Read the model text aloud until the contrasts are easy to hear. Then, in your own words, record an argument of about one minute that begins: “People say young people don’t read. I don’t think that’s the problem.”`,
+check: [`One word stands out in each sentence`, `Words already mentioned are weak`, `Your voice falls at the end of finished ideas`]}
 ];

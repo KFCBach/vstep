@@ -362,11 +362,13 @@ with sync_playwright() as p:
     read = [l for l in lessons if l['id'].startswith('r-')]
     write = [l for l in lessons if l['id'].startswith(('w-', 'e-'))]
     grammar = [l for l in lessons if l['id'].startswith('g-')]
-    groups = hear, read, write, grammar
+    speak = [l for l in lessons if l['id'].startswith('s-')]
+    groups = hear, read, write, speak, grammar
     assert all(groups) and sum(map(len, groups)) == len(lessons)
     # a model letter or essay is as long as the exam asks
-    for l in write:
+    for l in write + speak:
         assert l['task'] and l['check'] and l['example']['label'] and l['example']['prompt'], l['id']
+        assert l in write or l['taskLabel'], l['id']
         if 'taskLabel' not in l:
             assert len(l['example']['text'].split()) >= (120 if l['id'].startswith('w-') else 250), l['id']
     clips = {f"{l['id']}-{n}.mp3" for l in hear for n in range(len(l['practice']) + 1)}
@@ -677,7 +679,7 @@ with sync_playwright() as p:
     # Vietnamese: the button translates every screen, leaves exam texts and saved data in English, keeps open work, and switches back exactly
     vi = pg.evaluate("VI")
     keys = [s for l in lessons for s in (l['title'], l['seen'], *l['learn'].split('\n\n'), *l['steps'], *l['traps'], l['example']['think'],
-            *([l['example']['label'], *l['check']] if l in write else []), *([l['taskLabel']] if 'taskLabel' in l else []),
+            *([l['example']['label'], *l['check']] if 'task' in l else []), *([l['taskLabel']] if 'taskLabel' in l else []),
             *(o.split(' | ')[1] for q in [*([l['example']['q']] if 'q' in l['example'] else []), *(q for part in l['practice'] for q in part['qs'])] for o in q[1:]))]
     assert not (gone := [k for k in keys if k not in vi]), f'no Vietnamese in vi.js for: {gone[:3]}'
     for k, v in vi.items():
